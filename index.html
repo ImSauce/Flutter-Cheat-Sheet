@@ -464,6 +464,60 @@ select.bd-act{font-family:inherit;font-weight:600;min-width:150px;cursor:pointer
 @media(prefers-reduced-motion:reduce){.bn.added,.bn.gone,.bn.swap,.bn.stag,.tn-new,.bn.added .pfill,.bn.ok,.bd-screen.ok,#bd-code .bl.fresh,.bd-pal .chip,.bd-empty i{animation:none!important}.bd-rig,.bd3 .bn,.bd-stage::after{transition:none!important}}
 
 </style>
+<style>
+/* activities tab */
+header .tabs{flex-wrap:wrap}
+.ac-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#activities .steps,.ac-view{display:flex;gap:6px;flex-wrap:wrap}
+#activities .steps button{width:38px;height:38px;border-radius:8px;border:2px solid var(--line);background:var(--surface);font-weight:700}
+#activities .steps button.ok{background:#1d7a4d;border-color:#1d7a4d;color:#fff}
+#activities .steps button[aria-current=step]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue)}
+.ac-view button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 12px;font-size:.88rem}
+.ac-view button[aria-pressed=true]{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+#activities .lab.noout{grid-template-columns:minmax(0,1fr)!important}
+.lab.noout>.ac-out,.lab.noout>.split-h{display:none}
+.ac-view button{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0}
+.ac-view svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac-back{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 14px;margin-bottom:14px}
+#ac-pick .card{text-align:left;align-items:flex-start;cursor:pointer}
+#ac-pick .card:hover{border-color:var(--blue)}
+#ac-pick .card span{color:var(--mute)}
+#ac-pick progress{width:100%;margin:12px 0 4px;accent-color:#1d7a4d}
+#activities .ac-out{overflow:auto;height:620px}
+#ac-con{overflow:visible}
+#ac-phone{padding:14px 10px 4px;text-align:center}
+.ac-ph{zoom:.75;position:relative;width:216px;height:396px;margin:0 auto;border:8px solid #0c1319;border-radius:30px;background:#fff;overflow:hidden}
+.ac-ph div{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;color:#17212b;font-size:13px;line-height:1.3}
+.ac-ph .new{outline:3px solid #ffd23f;outline-offset:-3px;animation:acNew .6s ease-out}
+.ac-ph .tap{cursor:pointer}
+@keyframes acNew{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ac-ph .new{animation:none}}
+.ac-cap{font-size:.82rem;color:var(--mute);margin:6px auto 0}
+.ac-term{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--code);color:var(--codeink);font:12px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.ac-term b{color:#ff8a68}
+.ac-mark{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#1d7a4d;color:#fff;font-size:34px;font-weight:800}
+.ac-mark.no{background:#c9482a}
+@media(min-width:861px){.ac-wrap.side:not(.noins){display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px}
+.ac-wrap.side>.ac-top{margin:0;height:620px;overflow:auto}}
+.ac-top{margin-bottom:16px}.ac-top h3{font-size:1.2rem}.ac-top li{margin-bottom:8px}
+.ac-top code{background:var(--code);color:var(--codeink);border-radius:5px;padding:1px 6px;font-size:.82rem}
+.ac-why{color:var(--mute);font-size:.88rem}
+#activities .ac-codep,#activities .ac-out{padding:0;overflow:hidden;display:flex;flex-direction:column;height:620px}
+.ac-scroll{flex:1;min-height:0;overflow:auto;background:var(--code)}
+.ac-in{display:grid;min-width:100%;width:max-content;min-height:100%}
+#ac-hl,#ac-code{grid-area:1/1;margin:0;border:0;border-radius:0;font:400 13px/1.7 "JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;white-space:pre;tab-size:2;letter-spacing:0}
+#ac-hl{padding:12px 0;overflow:visible;background:none;color:var(--codeink)}
+#ac-hl .ln{display:block;padding-right:40px;min-height:1.7em}
+#ac-hl i{display:inline-block;width:42px;margin-right:14px;text-align:right;color:#5d7487;font-style:normal}
+#ac-hl .hl{background:rgba(255,210,63,.2);box-shadow:inset 3px 0 #ffd23f}
+#ac-code{width:100%;height:100%;padding:12px 40px 12px 56px;resize:none;overflow:hidden;background:transparent;color:transparent;caret-color:#fff}
+.ac-bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.ac-bar button,#ac-con button{border:1px solid var(--line);border-radius:8px;padding:5px 14px}
+.ac-bar #ac-chk,#ac-con button{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+#ac-con{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+#ac-con .p{color:#2e9e64}#ac-con .f{color:var(--c5)}
+@media(max-width:860px){#activities .ac-out{height:320px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -475,6 +529,7 @@ select.bd-act{font-family:inherit;font-weight:600;min-width:150px;cursor:pointer
 <button role="tab" data-tab="widgets" aria-selected="false">Widgets</button>
 <button role="tab" data-tab="tutorial" aria-selected="false">Tutorial</button>
 <button role="tab" data-tab="builder" aria-selected="false">Builder</button>
+<button role="tab" data-tab="activities" aria-selected="false">Activities</button>
 </div>
 </header>
 
@@ -705,6 +760,26 @@ ElevatedButton(
   </div>
  </div>
  <pre id="bd-code" aria-label="Generated Flutter code (read only)"></pre>
+</div>
+</section>
+
+<section id="activities" hidden>
+<h2>Activities</h2>
+<div class="grid" id="ac-pick" aria-label="Activities list"></div>
+<div id="ac-play" hidden>
+<button class="ac-back" id="ac-back">&larr; All activities</button>
+<div class="ac-tools"><div class="steps" id="ac-steps" role="group" aria-label="Challenge steps"></div>
+<div class="ac-view"><button id="ac-side"></button><button id="ac-tins"></button><button id="ac-tout"></button></div></div>
+<div class="ac-wrap" id="ac-wrap">
+<div class="panel ac-top" id="ac-ins"></div>
+<div class="lab">
+ <div class="panel ac-codep">
+  <div class="ac-scroll" id="ac-scroll"><div class="ac-in"><pre id="ac-hl" aria-hidden="true"></pre><textarea id="ac-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="main.dart"></textarea></div></div>
+  <div class="ac-bar"><button id="ac-chk">Check my code</button><button id="ac-sol">Show solution</button><button id="ac-rst">Reset</button></div>
+ </div>
+ <div class="panel ac-out"><div id="ac-phone"></div><div id="ac-con" aria-live="polite"></div></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -2242,6 +2317,514 @@ document.querySelectorAll('pre:not([id])').forEach(function(p){if(!p.children.le
  ['input','change','click','pointerup'].forEach(function(e){document.addEventListener(e,function(){setTimeout(all,0)},true)});
  document.addEventListener('pointermove',function(){requestAnimationFrame(all)},true);
  addEventListener('load',all);
+})();
+</script>
+<script>
+(function(){
+/* line format: lab number | code. A lab's starter file is every line from earlier labs. */
+var RAW = `1|import 'package:flutter/material.dart';
+1|
+2|void main() {
+2|  runApp(const CounterApp());
+2|}
+3|
+3|class CounterApp extends StatelessWidget {
+3|  const CounterApp({super.key});
+3|
+3|  @override
+3|  Widget build(BuildContext context) {
+4|    return MaterialApp(
+4|      title: 'Counter',
+5|      theme: ThemeData(
+5|        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+5|        useMaterial3: true,
+5|      ),
+6|      home: const CounterPage(title: 'Flutter Demo Home Page'),
+4|    );
+3|  }
+3|}
+7|
+7|class CounterPage extends StatefulWidget {
+7|  const CounterPage({super.key, required this.title});
+7|
+7|  final String title;
+7|
+7|  @override
+7|  State<CounterPage> createState() => _CounterPageState();
+7|}
+8|
+8|class _CounterPageState extends State<CounterPage> {
+8|  int _counter = 0;
+8|
+8|  void _incrementCounter() {
+8|    setState(() {
+8|      _counter++;
+8|    });
+8|  }
+9|
+9|  @override
+9|  Widget build(BuildContext context) {
+9|    return Scaffold(
+10|      appBar: AppBar(
+10|        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+10|        title: Text(widget.title),
+10|      ),
+11|      body: Center(
+11|        child: Column(
+11|          mainAxisAlignment: MainAxisAlignment.center,
+11|          children: <Widget>[
+11|            const Text('You have pushed the button this many times:'),
+11|            Text(
+11|              '$_counter',
+11|              style: Theme.of(context).textTheme.headlineMedium,
+11|            ),
+11|          ],
+11|        ),
+11|      ),
+12|      floatingActionButton: FloatingActionButton(
+12|        onPressed: _incrementCounter,
+12|        tooltip: 'Increment',
+12|        child: const Icon(Icons.add),
+12|      ),
+9|    );
+9|  }
+8|}`;
+var L = RAW.split('\n').map(function(l){var i=l.indexOf('|');return {n:+l.slice(0,i),c:l.slice(i+1)}});
+function file(n){ return L.filter(function(l){return l.n<=n}).map(function(l){return l.c}).join('\n'); }
+
+/* [title, objective, [[story, why, [key lines]]...]] — «x» marks code */
+var LABS = [
+["Import Flutter’s widgets","Load the library that contains every widget you will use.",[
+ ["Import «package:flutter/material.dart».","Dart only knows names you import.",["import 'package:flutter/material.dart';"]]]],
+["Start the program","Run a widget as the root of the app. Your editor will flag «CounterApp» until lab 3.",[
+ ["Create a «void main()» function.","Every Dart program starts in main.",["void main() {"]],
+ ["Inside it, call «runApp(const CounterApp());».","runApp makes one widget the root of the screen.",["runApp(const CounterApp());"]]]],
+["Create the root widget","Write the widget that will hold the whole app.",[
+ ["Create a class «CounterApp» that extends «StatelessWidget».","Stateless means it holds no changing data.",["class CounterApp extends StatelessWidget {"]],
+ ["Add the constructor «const CounterApp({super.key});».","const lets Flutter reuse it; key lets Flutter track it.",["const CounterApp({super.key});"]],
+ ["Add «@override» and «Widget build(BuildContext context) {».","Flutter calls build to draw the widget.",["@override","Widget build(BuildContext context) {"]]]],
+["Return a MaterialApp","Wrap the app so it has navigation and a theme.",[
+ ["Inside build, «return MaterialApp(» and close it with «);».","Widgets like Scaffold expect a MaterialApp above them.",["return MaterialApp(","    );"]],
+ ["Give it «title: 'Counter',».","The name the system shows for the app.",["title: 'Counter',"]]]],
+["Add a theme","Set app-wide colors once.",[
+ ["Add «theme: ThemeData(» and close it with «),».","One place to restyle the whole app.",["theme: ThemeData(","      ),"]],
+ ["Inside, set «colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),».","One seed color generates a full palette.",["colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),"]],
+ ["Also set «useMaterial3: true,».","Turns on the current Material design.",["useMaterial3: true,"]]]],
+["Set the home screen","Choose the first screen and pass it data.",[
+ ["Add «home: const CounterPage(title: 'Flutter Demo Home Page'),» after the theme. «CounterPage» does not exist until lab 7.","Parents pass data to children through constructors.",["home: const CounterPage(title: 'Flutter Demo Home Page'),"]]]],
+["Create the StatefulWidget","Write the screen whose content changes.",[
+ ["Create «class CounterPage extends StatefulWidget {» below CounterApp.","Stateful means the screen can change.",["class CounterPage extends StatefulWidget {"]],
+ ["Add «final String title;» and the constructor «const CounterPage({super.key, required this.title});».","Widget fields are final; widgets never change once built.",["final String title;","const CounterPage({super.key, required this.title});"]],
+ ["Add «@override» and «State<CounterPage> createState() => _CounterPageState();».","The widget is rebuilt often; its data lives in a separate State object.",["State<CounterPage> createState() => _CounterPageState();"]]]],
+["Create the State class","Store the counter and the function that changes it.",[
+ ["Create «class _CounterPageState extends State<CounterPage> {».","The State object survives rebuilds.",["class _CounterPageState extends State<CounterPage> {"]],
+ ["Add «int _counter = 0;».","The one value that changes.",["int _counter = 0;"]],
+ ["Add «void _incrementCounter() {» that calls «setState(() {» and does «_counter++;» inside.","setState tells Flutter to call build again.",["void _incrementCounter() {","setState(() {","_counter++;"]]]],
+["Return a Scaffold","Build the page layout inside the State class.",[
+ ["Add «@override» and «Widget build(BuildContext context) {» inside _CounterPageState.","build reruns after every setState.",["Widget build(BuildContext context) {"]],
+ ["Add «return Scaffold(» and close it with «);».","Scaffold gives named slots: appBar, body, floatingActionButton.",["return Scaffold(","    );"]]]],
+["Fill the appBar slot","Add the top bar.",[
+ ["Add «appBar: AppBar(» and close it with «),».","Standard place for the title.",["appBar: AppBar(","      ),"]],
+ ["Set «backgroundColor: Theme.of(context).colorScheme.inversePrimary,».","Reads the theme from lab 5.",["backgroundColor: Theme.of(context).colorScheme.inversePrimary,"]],
+ ["Set «title: Text(widget.title),».","widget.title reads data from the widget class.",["title: Text(widget.title),"]]]],
+["Fill the body slot","Show a label and the live number in the center.",[
+ ["Add «body: Center(» with «child: Column(» inside.","Center positions; Column stacks.",["body: Center(","child: Column("]],
+ ["Set «mainAxisAlignment: MainAxisAlignment.center,».","A Column’s main axis is vertical.",["mainAxisAlignment: MainAxisAlignment.center,"]],
+ ["Add «children: <Widget>[» containing «const Text('You have pushed the button this many times:'),».","children holds the stacked widgets.",["children: <Widget>[","const Text('You have pushed the button this many times:'),"]],
+ ["Add a second «Text(» that shows «'$_counter',» and uses «style: Theme.of(context).textTheme.headlineMedium,».","$_counter inserts the value; setState refreshes it.",["Text(","'$_counter',","style: Theme.of(context).textTheme.headlineMedium,"]]]],
+["Add the button","Connect a tap to the function.",[
+ ["Add «floatingActionButton: FloatingActionButton(» and close it with «),».","The Scaffold slot for the main action.",["floatingActionButton: FloatingActionButton(","      ),"]],
+ ["Set «onPressed: _incrementCounter,».","No parentheses: you hand Flutter the function to run later.",["onPressed: _incrementCounter,"]],
+ ["Add «tooltip: 'Increment',» and «child: const Icon(Icons.add),».","Tooltip helps screen readers; Icon is a widget.",["tooltip: 'Increment',","child: const Icon(Icons.add),"]]]],
+["Run and review","No code to write. Run the app, then use the tables to revise.",[]]
+];
+var REVIEW = `<table><tr><th>Command</th><th>Does</th></tr><tr><td><code>flutter create counter</code></td><td>Makes a new project</td></tr><tr><td><code>lib/main.dart</code></td><td>Replace its contents with your file</td></tr><tr><td><code>flutter run</code></td><td>Starts the app</td></tr></table>
+<table><tr><th>Widget tree</th><th>Role</th><th>Lab</th></tr><tr><td>MaterialApp</td><td>Theme and navigation</td><td>4 to 6</td></tr><tr><td>CounterPage</td><td>Holds the title; creates the State</td><td>7</td></tr><tr><td>_CounterPageState</td><td>Holds _counter and _incrementCounter</td><td>8</td></tr><tr><td>Scaffold</td><td>Page layout slots</td><td>9</td></tr><tr><td>AppBar</td><td>Top bar</td><td>10</td></tr><tr><td>Center &gt; Column &gt; Text</td><td>Label and live number</td><td>11</td></tr><tr><td>FloatingActionButton</td><td>Tap target</td><td>12</td></tr></table>
+<table><tr><th>When you tap</th><th>What happens</th></tr><tr><td>1</td><td>onPressed runs _incrementCounter</td></tr><tr><td>2</td><td>setState changes _counter</td></tr><tr><td>3</td><td>Flutter calls build again</td></tr><tr><td>4</td><td>The Text shows the new number</td></tr></table>`;
+
+
+/* add more challenges to this list */
+var ACTS=[{key:'fcl',name:'Counter app',desc:'Build a Flutter counter app from an empty file, one part at a time.',labs:LABS,file:file,review:REVIEW,
+ added:function(n){return L.filter(function(l){return l.n<=n+1}).map(function(l){return l.n===n+1})}}];
+/* short challenges: "0|" lines are the starter, "1|" and up are added in that part */
+function mini(key,name,desc,raw,labs,rows){
+ var L=raw.split('\n').map(function(s){return {n:+s[0],c:s.slice(2)}});
+ var upto=function(n){return L.filter(function(l){return l.n<=n})};
+ return {key:key,name:name,desc:desc,
+  labs:labs.concat([['Run and review','Run your app, then revise with the table.',[]]]),
+  file:function(n){return upto(n).map(function(l){return l.c}).join('\n')},
+  added:function(n){return upto(n+1).map(function(l){return l.n===n+1})},
+  review:'<table><tr><th>You used</th><th>What it does</th></tr>'+rows.map(function(r){return '<tr><td><code>'+r[0]+'</code></td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'}}
+
+ACTS.push(mini('act-profile','Profile card','Layout: arrange an avatar and text in a centered column.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: ProfilePage()));
+0|
+0|class ProfilePage extends StatelessWidget {
+0|  const ProfilePage({super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Profile')),
+1|      body: const Center(
+1|        child: Column(
+1|          mainAxisAlignment: MainAxisAlignment.center,
+1|          children: [
+2|            CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
+2|            SizedBox(height: 16),
+3|            Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+3|            Text('Flutter learner'),
+1|          ],
+1|        ),
+1|      ),
+0|    );
+0|  }
+0|}`,
+[['Center a column','Prepare a place to stack widgets.',[
+ ['Add «body: const Center(» with «child: Column(» inside.','Center places the column in the middle.',['body: const Center(','child: Column(']],
+ ['Inside the Column, add «mainAxisAlignment: MainAxisAlignment.center,» and «children: [». Close every bracket.','This centers the children vertically.',['mainAxisAlignment: MainAxisAlignment.center,','children: [']]]],
+['Add an avatar','Show a round picture area.',[
+ ['In children, add «CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),».','CircleAvatar clips its content to a circle.',['CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),']],
+ ['Below it, add «SizedBox(height: 16),».','An empty box makes a gap.',['SizedBox(height: 16),']]]],
+['Add the text','Show a name and a short description.',[
+ ["Add «Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",'TextStyle changes size and weight.',["Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]],
+ ["Add «Text('Flutter learner'),».",'A Column shows children in order.',["Text('Flutter learner'),"]]]]],
+[['Column','Stacks widgets vertically'],['CircleAvatar','Round avatar'],['SizedBox','Fixed gap'],['TextStyle','Styles text']]));
+
+ACTS.push(mini('act-switch','Light switch','State: flip a switch to change the screen color.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: LightPage()));
+0|
+0|class LightPage extends StatefulWidget {
+0|  const LightPage({super.key});
+0|
+0|  @override
+0|  State<LightPage> createState() => _LightPageState();
+0|}
+0|
+0|class _LightPageState extends State<LightPage> {
+1|  bool isOn = false;
+1|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+2|      backgroundColor: isOn ? Colors.amber : Colors.blueGrey,
+0|      body: Center(
+3|        child: Switch(
+3|          value: isOn,
+3|          onChanged: (value) {
+3|            setState(() {
+3|              isOn = value;
+3|            });
+3|          },
+3|        ),
+0|      ),
+0|    );
+0|  }
+0|}`,
+[['Remember on or off','Store a true or false value.',[
+ ['Inside «_LightPageState», add «bool isOn = false;».','A bool holds true or false.',['bool isOn = false;']]]],
+['React to the value','Pick a color based on the state.',[
+ ['In Scaffold, add «backgroundColor: isOn ? Colors.amber : Colors.blueGrey,».','The ? : operator chooses one of two values.',['backgroundColor: isOn ? Colors.amber : Colors.blueGrey,']]]],
+['Add the switch','Let the user change the state.',[
+ ['In Center, add «child: Switch(» with «value: isOn,».','value decides how the switch looks.',['child: Switch(','value: isOn,']],
+ ['Add «onChanged: (value) {» that calls «setState(() {» and sets «isOn = value;».','setState redraws the screen.',['onChanged: (value) {','setState(() {','isOn = value;']]]]],
+[['bool','True or false'],['a ? b : c','Chooses a value'],['Switch','On and off control'],['setState','Redraws after a change']]));
+
+ACTS.push(mini('act-nav','Two pages','Navigation: open a second page and come back.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: HomePage()));
+0|
+0|class HomePage extends StatelessWidget {
+0|  const HomePage({super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Home')),
+2|      body: Center(
+2|        child: ElevatedButton(
+2|          onPressed: () {
+2|            Navigator.push(
+2|              context,
+2|              MaterialPageRoute(builder: (context) => const DetailPage()),
+2|            );
+2|          },
+2|          child: const Text('Open details'),
+2|        ),
+2|      ),
+0|    );
+0|  }
+0|}
+1|
+1|class DetailPage extends StatelessWidget {
+1|  const DetailPage({super.key});
+1|
+1|  @override
+1|  Widget build(BuildContext context) {
+1|    return Scaffold(
+1|      appBar: AppBar(title: const Text('Details')),
+3|      body: Center(
+3|        child: ElevatedButton(
+3|          onPressed: () {
+3|            Navigator.pop(context);
+3|          },
+3|          child: const Text('Go back'),
+3|        ),
+3|      ),
+1|    );
+1|  }
+1|}`,
+[['Make a second page','Create the page you will open.',[
+ ['At the bottom, create «class DetailPage extends StatelessWidget {» with «const DetailPage({super.key});».','Each page is a widget.',['class DetailPage extends StatelessWidget {','const DetailPage({super.key});']],
+ ["Give it a build method returning a Scaffold with «appBar: AppBar(title: const Text('Details')),».",'The title shows which page you are on.',["appBar: AppBar(title: const Text('Details')),"]]]],
+['Open the page','Add a button on the home page.',[
+ ["In HomePage, add «body: Center(» holding an «ElevatedButton(» labeled with «child: const Text('Open details'),».",'Buttons start actions.',['child: ElevatedButton(',"child: const Text('Open details'),"]],
+ ['In «onPressed», call «Navigator.push(» with «context,» and «MaterialPageRoute(builder: (context) => const DetailPage()),».','push puts a page on top.',['Navigator.push(','MaterialPageRoute(builder: (context) => const DetailPage()),']]]],
+['Go back','Return to the home page.',[
+ ["In DetailPage, add a centered button with «child: const Text('Go back'),».",'The label tells the user what happens.',["child: const Text('Go back'),"]],
+ ['Its «onPressed» calls «Navigator.pop(context);».','pop removes the top page.',['Navigator.pop(context);']]]]],
+[['Navigator.push','Opens a page'],['MaterialPageRoute','Describes the page transition'],['Navigator.pop','Goes back']]));
+
+
+ACTS.push(mini('act-list','Shopping list','Lists: build rows from data.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: ShopPage()));
+0|
+1|const items = ['Milk', 'Eggs', 'Bread'];
+1|
+0|class ShopPage extends StatelessWidget {
+0|  const ShopPage({super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Shopping')),
+2|      body: ListView.builder(
+2|        itemCount: items.length,
+2|        itemBuilder: (context, index) {
+2|          return ListTile(
+3|            leading: const Icon(Icons.shopping_cart),
+2|            title: Text(items[index]),
+2|          );
+2|        },
+2|      ),
+0|    );
+0|  }
+0|}`,
+[['Make the data','Store the items to show.',[["Above the class, add «const items = ['Milk', 'Eggs', 'Bread'];».",'A list holds many values.',["const items = ['Milk', 'Eggs', 'Bread'];"]]]],
+['Build the list','Show one row per item.',[['Add «body: ListView.builder(» with «itemCount: items.length,».','itemCount says how many rows to build.',['body: ListView.builder(','itemCount: items.length,']],['Add «itemBuilder: (context, index) {» that returns a «ListTile(» with «title: Text(items[index]),».','index picks the item for each row.',['itemBuilder: (context, index) {','return ListTile(','title: Text(items[index]),']]]],
+['Add an icon','Decorate every row.',[['In ListTile, add «leading: const Icon(Icons.shopping_cart),».','leading sits at the start of the row.',['leading: const Icon(Icons.shopping_cart),']]]]],
+[['ListView.builder','Builds scrolling rows'],['ListTile','A ready-made row']]));
+
+ACTS.push(mini('act-form','Greeting form','Input: read what the user types.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: GreetPage()));
+0|
+0|class GreetPage extends StatefulWidget {
+0|  const GreetPage({super.key});
+0|
+0|  @override
+0|  State<GreetPage> createState() => _GreetPageState();
+0|}
+0|
+0|class _GreetPageState extends State<GreetPage> {
+1|  final controller = TextEditingController();
+2|  String name = '';
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Greeting')),
+0|      body: Column(
+0|        children: [
+1|          TextField(controller: controller),
+2|          ElevatedButton(
+2|            onPressed: () {
+2|              setState(() {
+2|                name = controller.text;
+2|              });
+2|            },
+2|            child: const Text('Greet'),
+2|          ),
+3|          Text('Hello, $name'),
+0|        ],
+0|      ),
+0|    );
+0|  }
+0|}`,
+[['Add a text field','Let the user type.',[['In the State class, add «final controller = TextEditingController();».','The controller holds the typed text.',['final controller = TextEditingController();']],['In children, add «TextField(controller: controller),».','This connects the field to the controller.',['TextField(controller: controller),']]]],
+['Add a button','Save the text when tapped.',[["Add «String name = '';» to the State class.",'This stores the submitted name.',["String name = '';"]],['Add an «ElevatedButton(» whose «onPressed» uses «setState» to run «name = controller.text;». Label it «Greet».','setState redraws with the new name.',['ElevatedButton(','name = controller.text;',"child: const Text('Greet'),"]]]],
+['Show the greeting','Display the result.',[["Add «Text('Hello, $name'),».",'$name inserts the value.',["Text('Hello, $name'),"]]]]],
+[['TextField','Text input'],['TextEditingController','Reads the input']]));
+
+ACTS.push(mini('act-flex','Flexible boxes','Sizing: share space with Expanded.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: BoxPage()));
+0|
+0|class BoxPage extends StatelessWidget {
+0|  const BoxPage({super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Boxes')),
+1|      body: Row(
+1|        children: [
+2|          Expanded(child: Container(height: 100, color: Colors.red)),
+3|          Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),
+1|        ],
+1|      ),
+0|    );
+0|  }
+0|}`,
+[['Make a row','Place widgets side by side.',[['Add «body: Row(» with «children: [».','Row lays children left to right.',['body: Row(','children: [']]]],
+['Add a red box','Fill the free space.',[['Add «Expanded(child: Container(height: 100, color: Colors.red)),».','Expanded takes the leftover width.',['Expanded(child: Container(height: 100, color: Colors.red)),']]]],
+['Add a wider blue box','Split the space unevenly.',[['Add «Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),».','flex: 2 gets twice the share.',['Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),']]]]],
+[['Row','Horizontal layout'],['Expanded','Shares leftover space'],['flex','Sets the ratio']]));
+
+ACTS.push(mini('act-future','Waiting for data','Async: show a spinner until data arrives.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: LoadPage()));
+0|
+1|Future<String> loadMessage() async {
+1|  await Future.delayed(const Duration(seconds: 2));
+1|  return 'Data loaded';
+1|}
+1|
+1|final message = loadMessage();
+1|
+0|class LoadPage extends StatelessWidget {
+0|  const LoadPage({super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Loading')),
+2|      body: Center(
+2|        child: FutureBuilder<String>(
+2|          future: message,
+2|          builder: (context, snapshot) {
+3|            if (snapshot.connectionState != ConnectionState.done) {
+3|              return const CircularProgressIndicator();
+3|            }
+2|            return Text(snapshot.data ?? '');
+2|          },
+2|        ),
+2|      ),
+0|    );
+0|  }
+0|}`,
+[['Fake a download','Create a value that arrives later.',[["Create «Future<String> loadMessage() async {» that waits with «await Future.delayed(const Duration(seconds: 2));» and does «return 'Data loaded';».",'async functions can wait without freezing the app.',['Future<String> loadMessage() async {','await Future.delayed(const Duration(seconds: 2));',"return 'Data loaded';"]],['Below it, add «final message = loadMessage();».','Starting it once avoids restarting on rebuilds.',['final message = loadMessage();']]]],
+['Show the result','Rebuild when the data arrives.',[['Add a centered «FutureBuilder<String>(» with «future: message,».','FutureBuilder watches the Future.',['child: FutureBuilder<String>(','future: message,']],["Add «builder: (context, snapshot) {» that does «return Text(snapshot.data ?? '');».",'snapshot carries the result.',['builder: (context, snapshot) {',"return Text(snapshot.data ?? '');"]]]],
+['Add a spinner','Tell the user to wait.',[['Before the return, check «if (snapshot.connectionState != ConnectionState.done) {» and «return const CircularProgressIndicator();».','Show progress until the work is done.',['if (snapshot.connectionState != ConnectionState.done) {','return const CircularProgressIndicator();']]]]],
+[['Future','A value that arrives later'],['async / await','Waits for it'],['FutureBuilder','Rebuilds with the result']]));
+var $=function(i){return document.getElementById('ac-'+i)},A,cur,done,saved,marks=[],ta=$('code');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function rich(s){return s.split(/[«»]/).map(function(p,i){return i%2?'<code>'+dartHi(p)+'</code>':esc(p)}).join('')}
+function store(){try{localStorage.setItem(A.key+'-done',JSON.stringify(done));localStorage.setItem(A.key+'-code',JSON.stringify(saved));localStorage.setItem(A.key+'-cur',cur)}catch(e){}}
+function paint(){$('hl').innerHTML=ta.value.split('\n').map(function(t,i){return '<span class="ln'+(marks[i]?' hl':'')+'"><i>'+(i+1)+'</i>'+(dartHi(t)||' ')+'</span>'}).join('');ta.scrollTop=ta.scrollLeft=0}
+function steps(){$('steps').innerHTML=A.labs.map(function(l,i){var t='Part '+(i+1)+': '+l[0]+(done[i]?' (finished)':'');return '<button data-i="'+i+'" class="'+(done[i]?'ok':'')+'"'+(i===cur?' aria-current="step"':'')+' title="'+t+'" aria-label="'+t+'">'+(i+1)+'</button>'}).join('')}
+/* phone preview: [first part, last part, x, y, w, h, colour, text, css, tappable]; t counts taps */
+var tap=0,PV={
+fcl:{cap:['Import only: nothing on screen yet','main() starts the app: nothing visible yet','The root widget has nothing to draw yet','MaterialApp wraps the app: still blank','Theme colours are set, ready for later','The home screen is chosen (built next)','The screen widget exists but draws nothing','The counter value is stored, not shown yet','Scaffold: the page','AppBar added','Label and number added','Floating button added','Finished: tap + to count'],
+ el:[[9,99,0,0,200,380,'#fef7ff',''],[10,99,0,0,200,56,'#d0bcff','Flutter Demo Home Page'],[11,99,15,150,170,40,'','You have pushed the button this many times:'],[11,99,60,195,80,40,'',function(t){return t},'font-size:28px'],[12,99,134,314,50,50,'#eaddff','+','border-radius:14px;font-size:26px',1]]},
+'act-profile':{cap:['Centered column (dashed)','Avatar and gap added','Name and description added','Finished screen'],
+ el:[[0,99,0,0,200,56,'#eee8f6','Profile'],[1,1,30,70,140,290,'','Column','border:2px dashed #0f766e'],[2,99,68,130,64,64,'#d0bcff','☺','border-radius:50%;font-size:34px'],[3,99,20,215,160,30,'','Your Name','font-size:20px;font-weight:800'],[3,99,20,246,160,22,'','Flutter learner']]},
+'act-switch':{cap:['isOn is stored: nothing visible changes','Background follows isOn','Switch added: tap it','Finished: tap the switch'],
+ el:[[2,99,0,0,200,380,function(t){return t%2?'#ffc107':'#607d8b'},''],[3,99,70,175,60,30,'#eceff1',function(t){return t%2?'○ ●':'● ○'},'border-radius:15px',1]]},
+'act-nav':{cap:['DetailPage exists (not opened yet)','Button added to HomePage','Go back button added to DetailPage','Finished: tap to move between pages'],
+ el:[[0,99,0,0,200,56,'#eee8f6',function(t,n){return n==1||n==3||(n>3&&t%2)?'Details':'Home'}],[2,2,35,170,130,40,'#eaddff','Open details','border-radius:20px'],[3,3,35,170,130,40,'#eaddff','Go back','border-radius:20px'],[4,99,35,170,130,40,'#eaddff',function(t){return t%2?'Go back':'Open details'},'border-radius:20px',1]]}};
+var bar=function(t){return [0,99,0,0,200,56,'#eee8f6',t]};
+var row=function(y,t){return [2,99,0,y,200,48,'#f7f2fa',t,'justify-content:flex-start;padding-left:44px']};
+var cart=function(y){return [3,99,10,y+12,24,24,'','🛒']};
+PV['act-list']={cap:['Items are stored, not shown yet','One row per item','Icons added','Finished list'],el:[bar('Shopping'),row(60,'Milk'),row(112,'Eggs'),row(164,'Bread'),cart(60),cart(112),cart(164)]};
+PV['act-form']={cap:['Text field added','Greet button added','Greeting text added','Finished: tap Greet'],el:[bar('Greeting'),[1,99,15,75,170,40,'#fff','Maya','border-bottom:2px solid #6750a4'],[2,99,55,130,90,36,'#eaddff','Greet','border-radius:18px',1],[3,99,20,180,160,30,'',function(t){return t?'Hello, Maya':'Hello, '}]]};
+PV['act-flex']={cap:['An empty Row: nothing visible','Red box fills the row','Blue box gets twice the width','Finished layout'],el:[bar('Boxes'),[1,1,0,168,200,100,'','Row','border:2px dashed #0f766e'],[2,2,0,168,200,100,'#f44336',''],[3,99,0,168,67,100,'#f44336',''],[3,99,67,168,133,100,'#2196f3','']]};
+PV['act-future']={cap:['The Future is ready, nothing shown yet','Text appears when data arrives','Spinner shows while waiting','Finished: tap to finish loading'],el:[bar('Loading'),[2,2,30,175,140,30,'','Data loaded'],[3,99,30,160,140,60,'',function(t){return t%2?'Data loaded':'◌ Loading…'},'',1]]};
+function phone(){var p=PV[A.key],n=cur+1,box=$('phone');if(!p){box.innerHTML='';return}
+ box.innerHTML='<div class="ac-ph">'+p.el.filter(function(e){return n>=e[0]&&n<=e[1]}).map(function(e){var v=function(x){return typeof x==='function'?x(tap,n):x};
+  return '<div class="'+(e[0]===n?'new ':'')+(e[9]?'tap':'')+'" style="left:'+e[2]+'px;top:'+e[3]+'px;width:'+e[4]+'px;height:'+e[5]+'px;background:'+v(e[6])+';'+(e[8]||'')+'">'+v(e[7])+'</div>'}).join('')+'</div><p class="ac-cap">'+p.cap[cur]+'</p>';
+ [].forEach.call(box.querySelectorAll('.tap'),function(b){b.onclick=function(){tap++;phone()}})}
+/* simulated console: simple checks only, not a Dart compiler */
+function brackets(src){var s=src.replace(/\/\/.*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g,''),st=[],line=1,pair={')':'(',']':'[','}':'{'};
+ for(var i=0;i<s.length;i++){var c=s[i];if(c==='\n')line++;else if('([{'.indexOf(c)>=0)st.push([c,line]);else if(pair[c]){var o=st.pop();if(!o||o[0]!==pair[c])return "line "+line+": unexpected '"+c+"'"}}
+ return st.length?"line "+st[st.length-1][1]+": '"+st[st.length-1][0]+"' is never closed":''}
+function term(src,br,ok){var err=[];
+ if(br)err.push(br);
+ else{if(!/\bvoid main\(/.test(src))err.push("no 'main' method found");
+  (src.match(/\b_?[A-Z]\w*(App|Page|State)\(/g)||[]).forEach(function(m){var x=m.slice(0,-1);if(x!=='MaterialApp'&&!new RegExp('class '+x+'\\b').test(src))err.push("'"+x+"' is not defined yet")});
+  if(/Widget build\(BuildContext context\)\s*\{\s*\}/.test(src))err.push('build() must return a widget');
+  if(/extends State</.test(src)&&!/extends State<[\s\S]*Widget build\(/.test(src))err.push('the State class has no build() yet')}
+ var out='$ flutter run  (simulated)\n'+(err.length?err.map(function(e){return '<b>Error: '+esc(e)+'</b>'}).join('\n'):'Launching lib/main.dart...\nNo problems found by these checks.');
+ if(ok&&err.length)out+='\nYour tasks are correct. Later parts add what is missing.';
+ return '<div class="ac-term">'+out+'</div>'}
+function show(i){cur=i;marks=[];var l=A.labs[i],last=!l[2].length;
+ $('ins').innerHTML='<h3>'+l[0]+'</h3><p>'+rich(l[1])+'</p>'+(last?'<div class="tw">'+A.review+'</div>':'<ol>'+l[2].map(function(s){return '<li>'+rich(s[0])+'<div class="ac-why">Why: '+esc(s[1])+'</div></li>'}).join('')+'</ol>');
+ ta.value=last?A.file(i):(saved[i]!=null?saved[i]:A.file(i));ta.readOnly=last;
+ $('chk').hidden=$('sol').hidden=$('rst').hidden=last;
+ $('con').textContent=last?'Run the finished code with flutter run.':'Results appear here after you check your code.';
+ $('scroll').scrollTop=$('scroll').scrollLeft=0;if(last){var f=document.createElement('button');f.textContent='Finish';f.style.cssText='display:block;margin:14px auto 0';
+  f.onclick=function(){var act=A;f.disabled=true;done[i]=true;store();steps();feedback(true);
+   setTimeout(function(){if(A===act&&cur===i&&!$('play').hidden)menu()},1200)};
+  $('con').appendChild(f);view.noout=false;layout()}
+ paint();tap=0;phone();steps();store()}
+function load(k){A=ACTS[k];cur=0;done={};saved={};
+ try{done=JSON.parse(localStorage.getItem(A.key+'-done')||'{}');saved=JSON.parse(localStorage.getItem(A.key+'-code')||'{}');cur=+localStorage.getItem(A.key+'-cur')||0}catch(e){}
+ $('pick').hidden=true;$('play').hidden=false;show(cur<A.labs.length&&cur>=0?cur:0)}
+function strip(s){return s.replace(/\s+/g,'')}
+$('chk').onclick=function(){var user=strip(ta.value),sol=strip(A.file(cur+1)),all=true,at=cur;
+ var out=A.labs[cur][2].map(function(s,i){var miss=s[2].filter(function(k){var n=strip(k);return user.split(n).length<sol.split(n).length})[0];
+  if(miss)all=false;return '<span class="'+(miss?'f':'p')+'">Task '+(i+1)+': '+(miss?'not done\nMissing: '+dartHiPlain(miss):'passed')+'</span>'}).join('\n');
+ var br=brackets(ta.value);if(br)all=false;out+=term(ta.value,br,all);
+ if(all){done[at]=true;out+='\n\nAll tasks passed.\n<button id="ac-next">Next step</button>'}
+ $('con').innerHTML=out;saved[cur]=ta.value;store();steps();
+ if(all)$('next').onclick=function(){show(at+1)};
+ view.noout=false;layout();feedback(all)};
+var view={side:false,noins:false,noout:false};
+try{Object.assign(view,JSON.parse(localStorage.getItem('ac-view')||'{}'))}catch(e){}
+function layout(){var w=$('wrap'),lab=w.querySelector('.lab');
+ w.classList.toggle('side',view.side);w.classList.toggle('noins',view.noins);
+ $('ins').hidden=view.noins;lab.classList.toggle('noout',view.noout);
+ icon('side','Instructions on left',false,view.side);
+ icon('tins',(view.noins?'Show':'Hide')+' instructions',view.noins);icon('tout',(view.noout?'Show':'Hide')+' output',view.noout);
+ try{localStorage.setItem('ac-view',JSON.stringify(view))}catch(e){}}
+[['side','side'],['tins','noins'],['tout','noout']].forEach(function(p){$(p[0]).onclick=function(){view[p[1]]=!view[p[1]];layout()}});
+function feedback(ok){var m=document.createElement('div'),box=$('con').parentNode;
+ m.className='ac-mark'+(ok?'':' no');m.textContent=ok?'✓':'✕';$('con').prepend(m);box.scrollIntoView({block:'nearest'});box.scrollTop=$('phone').offsetHeight;
+ if(!box.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var c=ok?'46,158,100':'217,83,47';
+ m.animate([{transform:'scale(0) rotate(-90deg)'},{transform:'scale(1.25)',offset:.7},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+ box.animate([{boxShadow:'0 0 0 0 rgba('+c+',.9)'},{boxShadow:'0 0 0 16px rgba('+c+',0)'}],{duration:800});
+ if(ok){var s=$('steps').children[cur];s.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:500})}
+ else[box,$('scroll').parentNode].forEach(function(e){e.animate([0,-10,9,-7,5,-3,0].map(function(x){return {transform:'translateX('+x+'px)'}}),{duration:450})})}
+function dartHiPlain(s){return esc(s)}
+$('sol').onclick=function(){ta.value=saved[cur]=A.file(cur+1);marks=A.added(cur);paint();store()};
+$('rst').onclick=function(){delete saved[cur];store();show(cur)};
+ta.oninput=function(){saved[cur]=ta.value;marks=[];paint();store()};
+ta.onkeydown=function(e){if(e.key==='Tab'&&!e.shiftKey&&!ta.readOnly){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}};
+$('steps').onclick=function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)};
+function menu(){$('play').hidden=true;$('pick').hidden=false;$('pick').innerHTML='';
+ ACTS.forEach(function(a,k){var n=0,total=a.labs.length;
+  try{var o=JSON.parse(localStorage.getItem(a.key+'-done')||'{}');n=Object.keys(o).filter(function(x){return o[x]}).length}catch(e){}
+  var b=document.createElement('button');b.className='card';
+  b.innerHTML='<h3>'+(k+1)+'. '+a.name+'</h3><span>'+a.desc+'</span><progress max="'+total+'" value="'+n+'"></progress><span>'+n+' of '+total+' parts finished</span>';
+  b.onclick=function(){load(k)};$('pick').appendChild(b)})}
+$('back').onclick=menu;
+var ICON={side:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M5.5 8h2M5.5 11h2"/>',
+ tins:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',
+ tout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>'};
+function icon(id,label,off,pressed){var b=$(id);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[id]+(off?'<path d="M3 3l18 18"/>':'')+'</svg>';
+ b.title=label;b.setAttribute('aria-label',label);if(pressed!=null)b.setAttribute('aria-pressed',pressed)}
+layout();menu();
 })();
 </script>
 <script>
