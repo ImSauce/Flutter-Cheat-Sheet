@@ -2329,121 +2329,108 @@ document.querySelectorAll('pre:not([id])').forEach(function(p){if(!p.children.le
 var RAW = `1|import 'package:flutter/material.dart';
 1|
 2|void main() {
-2|  runApp(const CounterApp());
+3|  runApp(const CounterApp());
 2|}
-3|
-3|class CounterApp extends StatelessWidget {
-3|  const CounterApp({super.key});
-3|
-3|  @override
-3|  Widget build(BuildContext context) {
-4|    return MaterialApp(
-4|      title: 'Counter',
-5|      theme: ThemeData(
-5|        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-5|        useMaterial3: true,
-5|      ),
-6|      home: const CounterPage(title: 'Flutter Demo Home Page'),
-4|    );
-3|  }
-3|}
-7|
-7|class CounterPage extends StatefulWidget {
-7|  const CounterPage({super.key, required this.title});
-7|
-7|  final String title;
-7|
-7|  @override
-7|  State<CounterPage> createState() => _CounterPageState();
-7|}
-8|
-8|class _CounterPageState extends State<CounterPage> {
-8|  int _counter = 0;
-8|
-8|  void _incrementCounter() {
-8|    setState(() {
-8|      _counter++;
-8|    });
-8|  }
-9|
-9|  @override
-9|  Widget build(BuildContext context) {
-9|    return Scaffold(
-10|      appBar: AppBar(
-10|        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-10|        title: Text(widget.title),
-10|      ),
-11|      body: Center(
-11|        child: Column(
-11|          mainAxisAlignment: MainAxisAlignment.center,
-11|          children: <Widget>[
-11|            const Text('You have pushed the button this many times:'),
-11|            Text(
-11|              '$_counter',
-11|              style: Theme.of(context).textTheme.headlineMedium,
-11|            ),
-11|          ],
-11|        ),
-11|      ),
-12|      floatingActionButton: FloatingActionButton(
-12|        onPressed: _incrementCounter,
-12|        tooltip: 'Increment',
-12|        child: const Icon(Icons.add),
-12|      ),
-9|    );
-9|  }
-8|}`;
+4|
+4|class CounterApp extends StatelessWidget {
+5|  const CounterApp({super.key});
+5|
+6|  @override
+6|  Widget build(BuildContext context) {
+7|    return MaterialApp(
+8|      title: 'Counter',
+9|      theme: ThemeData(
+10|        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+11|        useMaterial3: true,
+9|      ),
+12|      home: const CounterPage(title: 'Flutter Demo Home Page'),
+7|    );
+6|  }
+4|}
+13|
+13|class CounterPage extends StatefulWidget {
+14|  const CounterPage({super.key, required this.title});
+14|
+14|  final String title;
+14|
+15|  @override
+15|  State<CounterPage> createState() => _CounterPageState();
+13|}
+16|
+16|class _CounterPageState extends State<CounterPage> {
+17|  int _counter = 0;
+17|
+18|  void _incrementCounter() {
+18|    setState(() {
+18|      _counter++;
+18|    });
+18|  }
+19|
+19|  @override
+19|  Widget build(BuildContext context) {
+20|    return Scaffold(
+21|      appBar: AppBar(
+22|        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+23|        title: Text(widget.title),
+21|      ),
+24|      body: Center(
+24|        child: Column(
+25|          mainAxisAlignment: MainAxisAlignment.center,
+26|          children: <Widget>[
+26|            const Text('You have pushed the button this many times:'),
+27|            Text(
+27|              '$_counter',
+27|              style: Theme.of(context).textTheme.headlineMedium,
+27|            ),
+26|          ],
+24|        ),
+24|      ),
+28|      floatingActionButton: FloatingActionButton(
+29|        onPressed: _incrementCounter,
+30|        tooltip: 'Increment',
+30|        child: const Icon(Icons.add),
+28|      ),
+20|    );
+19|  }
+16|}`;
 var L = RAW.split('\n').map(function(l){var i=l.indexOf('|');return {n:+l.slice(0,i),c:l.slice(i+1)}});
 function file(n){ return L.filter(function(l){return l.n<=n}).map(function(l){return l.c}).join('\n'); }
 
 /* [title, objective, [[story, why, [key lines]]...]] — «x» marks code */
 var LABS = [
-["Import Flutter’s widgets","Load the library that contains every widget you will use.",[
- ["Import «package:flutter/material.dart».","Dart only knows names you import.",["import 'package:flutter/material.dart';"]]]],
-["Start the program","Run a widget as the root of the app. Your editor will flag «CounterApp» until lab 3.",[
- ["Create a «void main()» function.","Every Dart program starts in main.",["void main() {"]],
- ["Inside it, call «runApp(const CounterApp());».","runApp makes one widget the root of the screen.",["runApp(const CounterApp());"]]]],
-["Create the root widget","Write the widget that will hold the whole app.",[
- ["Create a class «CounterApp» that extends «StatelessWidget».","Stateless means it holds no changing data.",["class CounterApp extends StatelessWidget {"]],
- ["Add the constructor «const CounterApp({super.key});».","const lets Flutter reuse it; key lets Flutter track it.",["const CounterApp({super.key});"]],
- ["Add «@override» and «Widget build(BuildContext context) {».","Flutter calls build to draw the widget.",["@override","Widget build(BuildContext context) {"]]]],
-["Return a MaterialApp","Wrap the app so it has navigation and a theme.",[
- ["Inside build, «return MaterialApp(» and close it with «);».","Widgets like Scaffold expect a MaterialApp above them.",["return MaterialApp(","    );"]],
- ["Give it «title: 'Counter',».","The name the system shows for the app.",["title: 'Counter',"]]]],
-["Add a theme","Set app-wide colors once.",[
- ["Add «theme: ThemeData(» and close it with «),».","One place to restyle the whole app.",["theme: ThemeData(","      ),"]],
- ["Inside, set «colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),».","One seed color generates a full palette.",["colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),"]],
- ["Also set «useMaterial3: true,».","Turns on the current Material design.",["useMaterial3: true,"]]]],
-["Set the home screen","Choose the first screen and pass it data.",[
- ["Add «home: const CounterPage(title: 'Flutter Demo Home Page'),» after the theme. «CounterPage» does not exist until lab 7.","Parents pass data to children through constructors.",["home: const CounterPage(title: 'Flutter Demo Home Page'),"]]]],
-["Create the StatefulWidget","Write the screen whose content changes.",[
- ["Create «class CounterPage extends StatefulWidget {» below CounterApp.","Stateful means the screen can change.",["class CounterPage extends StatefulWidget {"]],
- ["Add «final String title;» and the constructor «const CounterPage({super.key, required this.title});».","Widget fields are final; widgets never change once built.",["final String title;","const CounterPage({super.key, required this.title});"]],
- ["Add «@override» and «State<CounterPage> createState() => _CounterPageState();».","The widget is rebuilt often; its data lives in a separate State object.",["State<CounterPage> createState() => _CounterPageState();"]]]],
-["Create the State class","Store the counter and the function that changes it.",[
- ["Create «class _CounterPageState extends State<CounterPage> {».","The State object survives rebuilds.",["class _CounterPageState extends State<CounterPage> {"]],
- ["Add «int _counter = 0;».","The one value that changes.",["int _counter = 0;"]],
- ["Add «void _incrementCounter() {» that calls «setState(() {» and does «_counter++;» inside.","setState tells Flutter to call build again.",["void _incrementCounter() {","setState(() {","_counter++;"]]]],
-["Return a Scaffold","Build the page layout inside the State class.",[
- ["Add «@override» and «Widget build(BuildContext context) {» inside _CounterPageState.","build reruns after every setState.",["Widget build(BuildContext context) {"]],
- ["Add «return Scaffold(» and close it with «);».","Scaffold gives named slots: appBar, body, floatingActionButton.",["return Scaffold(","    );"]]]],
-["Fill the appBar slot","Add the top bar.",[
- ["Add «appBar: AppBar(» and close it with «),».","Standard place for the title.",["appBar: AppBar(","      ),"]],
- ["Set «backgroundColor: Theme.of(context).colorScheme.inversePrimary,».","Reads the theme from lab 5.",["backgroundColor: Theme.of(context).colorScheme.inversePrimary,"]],
- ["Set «title: Text(widget.title),».","widget.title reads data from the widget class.",["title: Text(widget.title),"]]]],
-["Fill the body slot","Show a label and the live number in the center.",[
- ["Add «body: Center(» with «child: Column(» inside.","Center positions; Column stacks.",["body: Center(","child: Column("]],
- ["Set «mainAxisAlignment: MainAxisAlignment.center,».","A Column’s main axis is vertical.",["mainAxisAlignment: MainAxisAlignment.center,"]],
- ["Add «children: <Widget>[» containing «const Text('You have pushed the button this many times:'),».","children holds the stacked widgets.",["children: <Widget>[","const Text('You have pushed the button this many times:'),"]],
- ["Add a second «Text(» that shows «'$_counter',» and uses «style: Theme.of(context).textTheme.headlineMedium,».","$_counter inserts the value; setState refreshes it.",["Text(","'$_counter',","style: Theme.of(context).textTheme.headlineMedium,"]]]],
-["Add the button","Connect a tap to the function.",[
- ["Add «floatingActionButton: FloatingActionButton(» and close it with «),».","The Scaffold slot for the main action.",["floatingActionButton: FloatingActionButton(","      ),"]],
- ["Set «onPressed: _incrementCounter,».","No parentheses: you hand Flutter the function to run later.",["onPressed: _incrementCounter,"]],
- ["Add «tooltip: 'Increment',» and «child: const Icon(Icons.add),».","Tooltip helps screen readers; Icon is a widget.",["tooltip: 'Increment',","child: const Icon(Icons.add),"]]]],
-["Run and review","No code to write. Run the app, then use the tables to revise.",[]]
-];
+["Import Flutter’s widgets","Welcome! In this activity you will build the classic Flutter counter app from an empty file, one small step at a time.\n\nThe file on the left starts empty. You type every line yourself.\n\nFlutter keeps its ready-made building blocks, called «widgets», in a library. An «import» line brings that library into your file. Dart only knows the names you import.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from a function called «main». The code inside its curly braces «{ }» runs first.",[["Leave one empty line under the import. Type «void main() {». On the next line, type «}» to close it.",'',["void main() {"]]]],
+["Run your app","«runApp» takes one widget and makes it the whole screen. Your editor will mark «CounterApp» as an error for now. That is fine: you create it in the next step.",[["Between «void main() {» and «}», type «runApp(const CounterApp());».",'',["runApp(const CounterApp());"]]]],
+["Create the CounterApp class","«CounterApp» is the widget that holds the whole app. It is a «StatelessWidget», which means it holds no data that changes.",[["Leave an empty line under «main». Type «class CounterApp extends StatelessWidget {». On the next line, type «}» to close it.",'',["class CounterApp extends StatelessWidget {"]]]],
+["Add a constructor","A constructor is the code that makes a new CounterApp. «const» lets Flutter reuse it, and «key» helps Flutter keep track of it.",[["Inside the class, type «const CounterApp({super.key});».",'',["const CounterApp({super.key});"]]]],
+["Add the build function","Every widget has a «build» function. Flutter calls it to draw the widget. «@override» says you are filling in a function the parent class already has.",[["Leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {», and on the line after that type «}» to close it.",'',["@override","Widget build(BuildContext context) {"]]]],
+["Return a MaterialApp","«MaterialApp» wraps the whole app. It gives it colors and a way to move between pages. Widgets like Scaffold expect a MaterialApp above them.",[["Inside «build», type «return MaterialApp(». On the next line, type «);» to close it.",'',["return MaterialApp(","    );"]]]],
+["Give the app a title","«title» is the name your phone shows for the app, for example in the list of open apps.",[["Right under «return MaterialApp(», type «title: 'Counter',».",'',["title: 'Counter',"]]]],
+["Add a theme","A «theme» sets the colors for the whole app in one place, so you never have to color each widget by hand.",[["Under the «title» line, type «theme: ThemeData(». On the next line, type «),» to close it.",'',["theme: ThemeData(","      ),"]]]],
+["Pick a seed color","«ColorScheme.fromSeed» takes one seed color and makes a full set of matching colors from it.",[["Inside «ThemeData(», type «colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),».",'',["colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),"]]]],
+["Turn on Material 3","«useMaterial3: true» turns on the current Material design look for buttons, bars and text.",[["Under the colorScheme line, type «useMaterial3: true,».",'',["useMaterial3: true,"]]]],
+["Set the home screen","«home» is the first screen the app shows. You pass it a title, the same way you hand a value to a function. That is how a parent widget gives data to its child.\n\nYour editor will mark «CounterPage» as an error until the next step.",[["Under the closing «),» of the theme, type «home: const CounterPage(title: 'Flutter Demo Home Page'),».",'',["home: const CounterPage(title: 'Flutter Demo Home Page'),"]]]],
+["Create the CounterPage class","The counter page changes when you tap, so it is a «StatefulWidget»: a widget whose screen can change.",[["Below the closing «}» of CounterApp, leave an empty line and type «class CounterPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class CounterPage extends StatefulWidget {"]]]],
+["Store the title","A widget's own fields never change once it is built, so they are marked «final». The constructor says a title is «required» when you make a CounterPage.",[["Inside the class, type «const CounterPage({super.key, required this.title});». Leave an empty line, then type «final String title;».",'',["final String title;","const CounterPage({super.key, required this.title});"]]]],
+["Connect the State","Flutter rebuilds widgets often, so the data that changes lives in a separate «State» object. «createState» makes that object.",[["Leave an empty line. Type «@override». On the next line, type «State<CounterPage> createState() => _CounterPageState();».",'',["State<CounterPage> createState() => _CounterPageState();"]]]],
+["Create the State class","The State class keeps data that survives every rebuild. The underscore at the start of its name makes it private to this file.",[["Below CounterPage, leave an empty line and type «class _CounterPageState extends State<CounterPage> {». On the next line, type «}» to close it.",'',["class _CounterPageState extends State<CounterPage> {"]]]],
+["Store the counter","«int» is a whole number. «_counter» is the number shown on screen. It starts at 0.",[["Inside the class, type «int _counter = 0;».",'',["int _counter = 0;"]]]],
+["Make the number go up","To change the number, you call «setState». It changes the value and then tells Flutter to draw the screen again. «_counter++» adds one.",[["Leave an empty line. Type «void _incrementCounter() {». Inside it, type «setState(() {», then «_counter++;» on the next line, then «});». Close the function with «}».",'',["void _incrementCounter() {","setState(() {","_counter++;"]]]],
+["Add the page's build function","This State class needs its own «build» function. Flutter runs it again after every setState.",[["Under «_incrementCounter», still inside «_CounterPageState», leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {», then «}» on the line after.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots: «appBar» for the top bar, «body» for the main area and «floatingActionButton» for the round button.",[["Inside this «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold(","    );"]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the screen.",[["Inside «Scaffold(», type «appBar: AppBar(». On the next line, type «),» to close it.",'',["appBar: AppBar(","      ),"]]]],
+["Color the top bar","«Theme.of(context)» reads the colors from your theme, so the bar matches the seed color you picked.",[["Inside «AppBar(», type «backgroundColor: Theme.of(context).colorScheme.inversePrimary,».",'',["backgroundColor: Theme.of(context).colorScheme.inversePrimary,"]]]],
+["Show the title","«widget.title» reads the title that was passed to CounterPage back on the home screen line.",[["Under the backgroundColor line, type «title: Text(widget.title),».",'',["title: Text(widget.title),"]]]],
+["Center a column","The «body» holds the main content. «Center» puts it in the middle, and «Column» stacks things from top to bottom.",[["Under the AppBar's closing «),», type «body: Center(». Inside it, type «child: Column(». Close each one with «),» on its own line.",'',["body: Center(","child: Column("]]]],
+["Center the column's items","A Column starts at the top. «MainAxisAlignment.center» puts its items in the middle, from top to bottom.",[["Right under «child: Column(», type «mainAxisAlignment: MainAxisAlignment.center,».",'',["mainAxisAlignment: MainAxisAlignment.center,"]]]],
+["Add a label","A Column keeps its items in a list called «children», written with square brackets. The first item is a line of text.",[["Under that, type «children: <Widget>[» and close it with «],». Inside the brackets, type «const Text('You have pushed the button this many times:'),».",'',["children: <Widget>[","const Text('You have pushed the button this many times:'),"]]]],
+["Show the number","«'$_counter'» puts the value of _counter inside the text. Every time setState runs, the new number appears. The style makes it big.",[["Under that Text, type «Text(». On the next lines type «'$_counter',» and «style: Theme.of(context).textTheme.headlineMedium,». Close it with «),».",'',["Text(","'$_counter',","style: Theme.of(context).textTheme.headlineMedium,"]]]],
+["Add the round button","The «floatingActionButton» slot holds the round button in the corner of the screen.",[["Under the body's closing «),», type «floatingActionButton: FloatingActionButton(». On the next line, type «),» to close it.",'',["floatingActionButton: FloatingActionButton(","      ),"]]]],
+["Connect the tap","«onPressed» says what happens when the button is tapped. Write the function name with no «()»: you hand Flutter the function to run later, not run it now.",[["Inside the button, type «onPressed: _incrementCounter,».",'',["onPressed: _incrementCounter,"]]]],
+["Add a tooltip and icon","The tooltip helps screen readers describe the button. The «Icon» draws a plus sign on it.",[["Under onPressed, type «tooltip: 'Increment',» and then «child: const Icon(Icons.add),».",'',["tooltip: 'Increment',","child: const Icon(Icons.add),"]]]],
+["Run and review","No code to write. Run the app, then use the tables to revise.",[]]];
 var REVIEW = `<table><tr><th>Command</th><th>Does</th></tr><tr><td><code>flutter create counter</code></td><td>Makes a new project</td></tr><tr><td><code>lib/main.dart</code></td><td>Replace its contents with your file</td></tr><tr><td><code>flutter run</code></td><td>Starts the app</td></tr></table>
-<table><tr><th>Widget tree</th><th>Role</th><th>Lab</th></tr><tr><td>MaterialApp</td><td>Theme and navigation</td><td>4 to 6</td></tr><tr><td>CounterPage</td><td>Holds the title; creates the State</td><td>7</td></tr><tr><td>_CounterPageState</td><td>Holds _counter and _incrementCounter</td><td>8</td></tr><tr><td>Scaffold</td><td>Page layout slots</td><td>9</td></tr><tr><td>AppBar</td><td>Top bar</td><td>10</td></tr><tr><td>Center &gt; Column &gt; Text</td><td>Label and live number</td><td>11</td></tr><tr><td>FloatingActionButton</td><td>Tap target</td><td>12</td></tr></table>
+<table><tr><th>Widget tree</th><th>Role</th><th>Step</th></tr><tr><td>MaterialApp</td><td>Theme and navigation</td><td>7 to 12</td></tr><tr><td>CounterPage</td><td>Holds the title; creates the State</td><td>13 to 15</td></tr><tr><td>_CounterPageState</td><td>Holds _counter and _incrementCounter</td><td>16 to 18</td></tr><tr><td>Scaffold</td><td>Page layout slots</td><td>19 to 20</td></tr><tr><td>AppBar</td><td>Top bar</td><td>21 to 23</td></tr><tr><td>Center &gt; Column &gt; Text</td><td>Label and live number</td><td>24 to 27</td></tr><tr><td>FloatingActionButton</td><td>Tap target</td><td>28 to 30</td></tr></table>
 <table><tr><th>When you tap</th><th>What happens</th></tr><tr><td>1</td><td>onPressed runs _incrementCounter</td></tr><tr><td>2</td><td>setState changes _counter</td></tr><tr><td>3</td><td>Flutter calls build again</td></tr><tr><td>4</td><td>The Text shows the new number</td></tr></table>`;
 
 
@@ -2464,33 +2451,41 @@ function mini(key,name,desc,raw,labs,rows){
 function st(t,d,x,k){return [t,d,[[x,'',k]]]}
 
 ACTS.push(mini('act-profile','Profile card','Layout: arrange a picture and some text on a screen.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: ProfilePage()));
-0|
-0|class ProfilePage extends StatelessWidget {
-0|  const ProfilePage({super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Profile')),
-1|      body: const Center(
-2|        child: Column(
-3|          mainAxisAlignment: MainAxisAlignment.center,
-4|          children: [
-5|            CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
-6|            SizedBox(height: 16),
-7|            Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-8|            Text('Flutter learner'),
-4|          ],
-2|        ),
-1|      ),
-0|    );
-0|  }
-0|}`,
-[st('Put something in the middle',
- "Welcome! In this activity you will build a profile card, one small step at a time.\n\nThe file on the left already has the setup code. You only add the new lines. The preview on the right shows your screen as it grows.\n\nWhat you see on a phone screen is made of building blocks called «widgets». A widget can be some text, a button, a picture, or an invisible box that arranges other widgets. The first widget you will use is «Center». It puts whatever is inside it in the middle of the screen.",
+`1|import 'package:flutter/material.dart';
+1|
+2|void main() => runApp(const MaterialApp(home: ProfilePage()));
+2|
+3|class ProfilePage extends StatelessWidget {
+4|  const ProfilePage({super.key});
+4|
+5|  @override
+5|  Widget build(BuildContext context) {
+6|    return Scaffold(
+7|      appBar: AppBar(title: const Text('Profile')),
+8|      body: const Center(
+9|        child: Column(
+10|          mainAxisAlignment: MainAxisAlignment.center,
+11|          children: [
+12|            CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
+13|            SizedBox(height: 16),
+14|            Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+15|            Text('Flutter learner'),
+11|          ],
+9|        ),
+8|      ),
+6|    );
+5|  }
+3|}`,
+[
+["Import Flutter’s widgets","Welcome! In this activity you will build a profile card.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «ProfilePage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: ProfilePage()));».",'',["void main() => runApp(const MaterialApp(home: ProfilePage()));"]]]],
+["Create the ProfilePage class","A screen in Flutter is a widget, written as a «class». «ProfilePage» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class ProfilePage extends StatelessWidget {». On the next line, type «}» to close it.",'',["class ProfilePage extends StatelessWidget {"]]]],
+["Give ProfilePage a constructor","A constructor is the code that makes a new «ProfilePage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «ProfilePage» class, type «const ProfilePage({super.key});».",'',["const ProfilePage({super.key});"]]]],
+["Give ProfilePage a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «ProfilePage» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Profile')),».",'',["appBar: AppBar(title: const Text('Profile')),"]]]],
+st('Put something in the middle',
+ "What you see on a phone screen is made of building blocks called «widgets». A widget can be some text, a button, a picture, or an invisible box that arranges other widgets. The first widget you will use is «Center». It puts whatever is inside it in the middle of the screen.",
  "Find the line «appBar: AppBar(title: const Text('Profile')),». Right under it, type «body: const Center(». On the next line, type «),» to close it.",
  ['body: const Center(']),
 st('Stack things in a column',
@@ -2524,39 +2519,48 @@ st('Add a short description',
 [['Center','Puts its child in the middle'],['Column','Stacks widgets from top to bottom'],['children: [ ]','The list of items inside a Column'],['CircleAvatar','A round picture area'],['SizedBox','An invisible box that makes a gap'],['Text and TextStyle','Show words and change how they look']]));
 
 ACTS.push(mini('act-switch','Light switch','State: flip a switch to change the screen color.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: LightPage()));
-0|
-0|class LightPage extends StatefulWidget {
-0|  const LightPage({super.key});
-0|
-0|  @override
-0|  State<LightPage> createState() => _LightPageState();
-0|}
-0|
-0|class _LightPageState extends State<LightPage> {
-1|  bool isOn = false;
+`1|import 'package:flutter/material.dart';
 1|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-8|      backgroundColor: isOn ? Colors.amber : Colors.blueGrey,
-2|      body: Center(
-3|        child: Switch(
-4|          value: isOn,
-5|          onChanged: (value) {
-6|            setState(() {
-7|              isOn = value;
-6|            });
-5|          },
-3|        ),
-2|      ),
-0|    );
-0|  }
-0|}`,
-[st('Remember on or off',
- "Welcome! You will build a screen with a switch. Flip the switch and the color of the whole screen changes.\n\nFirst the app needs a memory. A «variable» is a named box that stores a value. A «bool» is a value that can only be «true» or «false», which is perfect for something that is either on or off.",
+2|void main() => runApp(const MaterialApp(home: LightPage()));
+2|
+3|class LightPage extends StatefulWidget {
+4|  const LightPage({super.key});
+4|
+5|  @override
+5|  State<LightPage> createState() => _LightPageState();
+3|}
+3|
+6|class _LightPageState extends State<LightPage> {
+9|  bool isOn = false;
+9|
+7|  @override
+7|  Widget build(BuildContext context) {
+8|    return Scaffold(
+16|      backgroundColor: isOn ? Colors.amber : Colors.blueGrey,
+10|      body: Center(
+11|        child: Switch(
+12|          value: isOn,
+13|          onChanged: (value) {
+14|            setState(() {
+15|              isOn = value;
+14|            });
+13|          },
+11|        ),
+10|      ),
+8|    );
+7|  }
+6|}`,
+[
+["Import Flutter’s widgets","Welcome! You will build a screen with a switch. Flip the switch and the color of the whole screen changes.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «LightPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: LightPage()));».",'',["void main() => runApp(const MaterialApp(home: LightPage()));"]]]],
+["Create the LightPage class","A screen in Flutter is a widget, written as a «class». «LightPage» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class LightPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class LightPage extends StatefulWidget {"]]]],
+["Give LightPage a constructor","A constructor is the code that makes a new «LightPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «LightPage» class, type «const LightPage({super.key});».",'',["const LightPage({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<LightPage> createState() => _LightPageState();».",'',["State<LightPage> createState() => _LightPageState();"]]]],
+["Create the State class","«_LightPageState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «LightPage», leave an empty line and type «class _LightPageState extends State<LightPage> {». On the next line, type «}» to close it.",'',["class _LightPageState extends State<LightPage> {"]]]],
+["Give _LightPageState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_LightPageState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+st('Remember on or off',
+ "First the app needs a memory. A «variable» is a named box that stores a value. A «bool» is a value that can only be «true» or «false», which is perfect for something that is either on or off.",
  "Inside «_LightPageState», right under the line «class _LightPageState extends State<LightPage> {», type «bool isOn = false;». The name is «isOn», and «= false» means it starts switched off.",
  ['bool isOn = false;']),
 st('Add a body',
@@ -2590,52 +2594,60 @@ st('Change the screen color',
 [['bool','A value that is true or false'],['setState','Tells Flutter to redraw the screen'],['onChanged','Runs when the user flips the switch'],['a ? b : c','If a is true use b, otherwise use c']]));
 
 ACTS.push(mini('act-nav','Two pages','Navigation: open a second page and come back.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: HomePage()));
-0|
-0|class HomePage extends StatelessWidget {
-0|  const HomePage({super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Home')),
-10|      body: Center(
-11|        child: ElevatedButton(
-12|          onPressed: () {
-13|            Navigator.push(
-13|              context,
-14|              MaterialPageRoute(builder: (context) => const DetailPage()),
-13|            );
-12|          },
-11|          child: const Text('Open details'),
-11|        ),
-10|      ),
-0|    );
-0|  }
-0|}
+`1|import 'package:flutter/material.dart';
 1|
-1|class DetailPage extends StatelessWidget {
-1|  const DetailPage({super.key});
+2|void main() => runApp(const MaterialApp(home: HomePage()));
 2|
-2|  @override
-2|  Widget build(BuildContext context) {
-3|    return Scaffold(
-4|      appBar: AppBar(title: const Text('Details')),
-5|      body: Center(
-6|        child: ElevatedButton(
-8|          onPressed: () {
-9|            Navigator.pop(context);
-8|          },
-7|          child: const Text('Go back'),
-6|        ),
-5|      ),
-3|    );
-2|  }
-1|}`,
-[st('Make a second page',
- "Welcome! You will build an app with two pages. A button on the first page opens the second page. A button on the second page brings you back.\n\nThe first page, «HomePage», is already written. First you will make the second page. In Flutter, every page is its own widget, written as a «class». A class is a blueprint that describes one widget. «StatelessWidget» means the page does not change by itself.",
+3|class HomePage extends StatelessWidget {
+4|  const HomePage({super.key});
+4|
+5|  @override
+5|  Widget build(BuildContext context) {
+6|    return Scaffold(
+7|      appBar: AppBar(title: const Text('Home')),
+17|      body: Center(
+18|        child: ElevatedButton(
+19|          onPressed: () {
+20|            Navigator.push(
+20|              context,
+21|              MaterialPageRoute(builder: (context) => const DetailPage()),
+20|            );
+19|          },
+18|          child: const Text('Open details'),
+18|        ),
+17|      ),
+6|    );
+5|  }
+3|}
+8|
+8|class DetailPage extends StatelessWidget {
+8|  const DetailPage({super.key});
+9|
+9|  @override
+9|  Widget build(BuildContext context) {
+10|    return Scaffold(
+11|      appBar: AppBar(title: const Text('Details')),
+12|      body: Center(
+13|        child: ElevatedButton(
+15|          onPressed: () {
+16|            Navigator.pop(context);
+15|          },
+14|          child: const Text('Go back'),
+13|        ),
+12|      ),
+10|    );
+9|  }
+8|}`,
+[
+["Import Flutter’s widgets","Welcome! You will build an app with two pages. A button on the first page opens the second page. A button on the second page brings you back.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «HomePage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: HomePage()));».",'',["void main() => runApp(const MaterialApp(home: HomePage()));"]]]],
+["Create the HomePage class","A screen in Flutter is a widget, written as a «class». «HomePage» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class HomePage extends StatelessWidget {». On the next line, type «}» to close it.",'',["class HomePage extends StatelessWidget {"]]]],
+["Give HomePage a constructor","A constructor is the code that makes a new «HomePage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «HomePage» class, type «const HomePage({super.key});».",'',["const HomePage({super.key});"]]]],
+["Give HomePage a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «HomePage» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Home')),».",'',["appBar: AppBar(title: const Text('Home')),"]]]],
+st('Make a second page',
+ "Your first page, «HomePage», is ready. Now you will make the second page. In Flutter, every page is its own widget, written as a «class». A class is a blueprint that describes one widget. «StatelessWidget» means the page does not change by itself.",
  "At the very bottom of the file, type «class DetailPage extends StatelessWidget {». On the next line, type «const DetailPage({super.key});». Then, on its own line, type «}» to close the class.",
  ['class DetailPage extends StatelessWidget {','const DetailPage({super.key});']),
 st('Describe how it looks',
@@ -2693,33 +2705,41 @@ st('Say which page to open',
 [['Navigator.push','Opens a new page on top'],['Navigator.pop','Closes the top page and goes back'],['MaterialPageRoute','Describes the page to open'],['class ... extends StatelessWidget','A blueprint for one page']]));
 
 ACTS.push(mini('act-list','Shopping list','Lists: build a row for every item in a list.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: ShopPage()));
-0|
-1|const items = ['Milk', 'Eggs', 'Bread'];
+`1|import 'package:flutter/material.dart';
 1|
-0|class ShopPage extends StatelessWidget {
-0|  const ShopPage({super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Shopping')),
-2|      body: ListView.builder(
-3|        itemCount: items.length,
-4|        itemBuilder: (context, index) {
-5|          return ListTile(
-7|            leading: const Icon(Icons.shopping_cart),
-6|            title: Text(items[index]),
-5|          );
-4|        },
-2|      ),
-0|    );
-0|  }
-0|}`,
-[st('Write the shopping items',
- "Welcome! You will build a shopping list. The items live in a list, and Flutter builds one row for each item.\n\nA «list» holds many values together. It is written with square brackets, and the values are separated by commas. Words go inside quotes. «const» means the list will never change.",
+2|void main() => runApp(const MaterialApp(home: ShopPage()));
+2|
+8|const items = ['Milk', 'Eggs', 'Bread'];
+8|
+3|class ShopPage extends StatelessWidget {
+4|  const ShopPage({super.key});
+4|
+5|  @override
+5|  Widget build(BuildContext context) {
+6|    return Scaffold(
+7|      appBar: AppBar(title: const Text('Shopping')),
+9|      body: ListView.builder(
+10|        itemCount: items.length,
+11|        itemBuilder: (context, index) {
+12|          return ListTile(
+14|            leading: const Icon(Icons.shopping_cart),
+13|            title: Text(items[index]),
+12|          );
+11|        },
+9|      ),
+6|    );
+5|  }
+3|}`,
+[
+["Import Flutter’s widgets","Welcome! You will build a shopping list. The items live in a list, and Flutter builds one row for each item.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «ShopPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: ShopPage()));».",'',["void main() => runApp(const MaterialApp(home: ShopPage()));"]]]],
+["Create the ShopPage class","A screen in Flutter is a widget, written as a «class». «ShopPage» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class ShopPage extends StatelessWidget {». On the next line, type «}» to close it.",'',["class ShopPage extends StatelessWidget {"]]]],
+["Give ShopPage a constructor","A constructor is the code that makes a new «ShopPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «ShopPage» class, type «const ShopPage({super.key});».",'',["const ShopPage({super.key});"]]]],
+["Give ShopPage a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «ShopPage» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Shopping')),».",'',["appBar: AppBar(title: const Text('Shopping')),"]]]],
+st('Write the shopping items',
+ "A «list» holds many values together. It is written with square brackets, and the values are separated by commas. Words go inside quotes. «const» means the list will never change.",
  "Under the «void main()» line, leave one empty line. Then type «const items = ['Milk', 'Eggs', 'Bread'];».",
  ["const items = ['Milk', 'Eggs', 'Bread'];"]),
 st('Add a scrolling list',
@@ -2749,48 +2769,59 @@ st('Add an icon',
 [['List','Holds many values in square brackets'],['ListView.builder','Builds a scrolling row for each item'],['index','The number of the current row, starting at 0'],['ListTile','A ready-made row']]));
 
 ACTS.push(mini('act-form','Greeting form','Input: read what the user types.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: GreetPage()));
-0|
-0|class GreetPage extends StatefulWidget {
-0|  const GreetPage({super.key});
-0|
-0|  @override
-0|  State<GreetPage> createState() => _GreetPageState();
-0|}
-0|
-0|class _GreetPageState extends State<GreetPage> {
-1|  final controller = TextEditingController();
-3|  String name = '';
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Greeting')),
-0|      body: Column(
-0|        children: [
-2|          TextField(controller: controller),
-4|          ElevatedButton(
-6|            onPressed: () {
-7|              setState(() {
-8|                name = controller.text;
-7|              });
-6|            },
-5|            child: const Text('Greet'),
-4|          ),
-9|          Text('Hello, $name'),
-0|        ],
-0|      ),
-0|    );
-0|  }
-0|}`,
-[st('Prepare to read the text',
- "Welcome! You will build a screen where you type a name, press a button, and see a greeting.\n\nTo read what someone typed, you need a helper called a «controller». It stays connected to a text box and always knows what is inside.",
+`1|import 'package:flutter/material.dart';
+1|
+2|void main() => runApp(const MaterialApp(home: GreetPage()));
+2|
+3|class GreetPage extends StatefulWidget {
+4|  const GreetPage({super.key});
+4|
+5|  @override
+5|  State<GreetPage> createState() => _GreetPageState();
+3|}
+3|
+6|class _GreetPageState extends State<GreetPage> {
+11|  final controller = TextEditingController();
+13|  String name = '';
+6|
+7|  @override
+7|  Widget build(BuildContext context) {
+8|    return Scaffold(
+9|      appBar: AppBar(title: const Text('Greeting')),
+10|      body: Column(
+10|        children: [
+12|          TextField(controller: controller),
+14|          ElevatedButton(
+16|            onPressed: () {
+17|              setState(() {
+18|                name = controller.text;
+17|              });
+16|            },
+15|            child: const Text('Greet'),
+14|          ),
+19|          Text('Hello, $name'),
+10|        ],
+10|      ),
+8|    );
+7|  }
+6|}`,
+[
+["Import Flutter’s widgets","Welcome! You will build a screen where you type a name, press a button, and see a greeting.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «GreetPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: GreetPage()));».",'',["void main() => runApp(const MaterialApp(home: GreetPage()));"]]]],
+["Create the GreetPage class","A screen in Flutter is a widget, written as a «class». «GreetPage» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class GreetPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class GreetPage extends StatefulWidget {"]]]],
+["Give GreetPage a constructor","A constructor is the code that makes a new «GreetPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «GreetPage» class, type «const GreetPage({super.key});».",'',["const GreetPage({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<GreetPage> createState() => _GreetPageState();».",'',["State<GreetPage> createState() => _GreetPageState();"]]]],
+["Create the State class","«_GreetPageState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «GreetPage», leave an empty line and type «class _GreetPageState extends State<GreetPage> {». On the next line, type «}» to close it.",'',["class _GreetPageState extends State<GreetPage> {"]]]],
+["Give _GreetPageState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_GreetPageState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Greeting')),».",'',["appBar: AppBar(title: const Text('Greeting')),"]]]],
+["Lay out the body","The «body» slot holds the main content of the page. These widgets arrange where the content will go. The «children» list stays empty for now: you fill it in the next steps.",[["Under the appBar line, type these lines, one under the other: «body: Column(», «children: [». Then close them, from the inside out, with «],», «),».",'',["body: Column(","children: ["]]]],
+st('Prepare to read the text',
+ "To read what someone typed, you need a helper called a «controller». It stays connected to a text box and always knows what is inside.",
  "Inside «_GreetPageState», right under the class line, type «final controller = TextEditingController();».",
  ['final controller = TextEditingController();']),
 st('Add a text box',
- "A «TextField» is a box where the user can type. «controller: controller» connects the box to the helper you just made. The file already has a «Column» with an empty «children» list. A Column stacks its items from top to bottom.",
+ "A «TextField» is a box where the user can type. «controller: controller» connects the box to the helper you just made. You made a «Column» with an empty «children» list in the setup steps. A Column stacks its items from top to bottom.",
  "Inside the «children» list, type «TextField(controller: controller),».",
  ['TextField(controller: controller),']),
 st('Make room for the name',
@@ -2824,29 +2855,37 @@ st('Show the greeting',
 [['TextEditingController','Reads what the user typed'],['TextField','A box to type in'],['String','A variable that holds text'],['setState','Tells Flutter to redraw'],['$name','Puts a variable inside text']]));
 
 ACTS.push(mini('act-flex','Flexible boxes','Sizing: share the width of the screen between boxes.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: BoxPage()));
-0|
-0|class BoxPage extends StatelessWidget {
-0|  const BoxPage({super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Boxes')),
-1|      body: Row(
-2|        children: [
-3|          Expanded(child: Container(height: 100, color: Colors.red)),
-4|          Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),
-5|          Expanded(child: Container(height: 100, color: Colors.green)),
-2|        ],
-1|      ),
-0|    );
-0|  }
-0|}`,
-[st('Place boxes side by side',
- "Welcome! You will learn how to share the width of the screen between several boxes.\n\nA «Row» puts its items side by side, from left to right. (A Column does the same from top to bottom.)",
+`1|import 'package:flutter/material.dart';
+1|
+2|void main() => runApp(const MaterialApp(home: BoxPage()));
+2|
+3|class BoxPage extends StatelessWidget {
+4|  const BoxPage({super.key});
+4|
+5|  @override
+5|  Widget build(BuildContext context) {
+6|    return Scaffold(
+7|      appBar: AppBar(title: const Text('Boxes')),
+8|      body: Row(
+9|        children: [
+10|          Expanded(child: Container(height: 100, color: Colors.red)),
+11|          Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),
+12|          Expanded(child: Container(height: 100, color: Colors.green)),
+9|        ],
+8|      ),
+6|    );
+5|  }
+3|}`,
+[
+["Import Flutter’s widgets","Welcome! You will learn how to share the width of the screen between several boxes.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «BoxPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: BoxPage()));».",'',["void main() => runApp(const MaterialApp(home: BoxPage()));"]]]],
+["Create the BoxPage class","A screen in Flutter is a widget, written as a «class». «BoxPage» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class BoxPage extends StatelessWidget {». On the next line, type «}» to close it.",'',["class BoxPage extends StatelessWidget {"]]]],
+["Give BoxPage a constructor","A constructor is the code that makes a new «BoxPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «BoxPage» class, type «const BoxPage({super.key});».",'',["const BoxPage({super.key});"]]]],
+["Give BoxPage a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «BoxPage» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Boxes')),».",'',["appBar: AppBar(title: const Text('Boxes')),"]]]],
+st('Place boxes side by side',
+ "A «Row» puts its items side by side, from left to right. (A Column does the same from top to bottom.)",
  "Under the appBar line, type «body: Row(». On the next line, type «),» to close it.",
  ['body: Row(']),
 st('Make room for the boxes',
@@ -2868,40 +2907,48 @@ st('Add a third box',
 [['Row','Puts widgets side by side'],['Container','A rectangle with a size and a color'],['Expanded','Takes a share of the free space'],['flex','How many shares a box gets']]));
 
 ACTS.push(mini('act-future','Waiting for data','Async: show a spinner until data arrives.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: LoadPage()));
-0|
-1|Future<String> loadMessage() async {
-2|  await Future.delayed(const Duration(seconds: 2));
-3|  return 'Data loaded';
-1|}
+`1|import 'package:flutter/material.dart';
 1|
-4|final message = loadMessage();
+2|void main() => runApp(const MaterialApp(home: LoadPage()));
+2|
+8|Future<String> loadMessage() async {
+9|  await Future.delayed(const Duration(seconds: 2));
+10|  return 'Data loaded';
+8|}
+8|
+11|final message = loadMessage();
+11|
+3|class LoadPage extends StatelessWidget {
+4|  const LoadPage({super.key});
 4|
-0|class LoadPage extends StatelessWidget {
-0|  const LoadPage({super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Loading')),
-5|      body: Center(
-6|        child: FutureBuilder<String>(
-7|          future: message,
-8|          builder: (context, snapshot) {
-10|            if (snapshot.connectionState != ConnectionState.done) {
-10|              return const CircularProgressIndicator();
-10|            }
-9|            return Text(snapshot.data ?? '');
-8|          },
-6|        ),
-5|      ),
-0|    );
-0|  }
-0|}`,
-[st('Pretend to download something',
- "Welcome! In real apps, some data takes time to arrive, like a picture from the internet. You will fake that with a two second wait, and show a spinner while the app waits.\n\nA «Future» is a value that arrives later, like ordering food: you get a receipt now and the meal later. «Future<String>» is a future that will hold a piece of text. «async» marks a function that is allowed to wait.",
+5|  @override
+5|  Widget build(BuildContext context) {
+6|    return Scaffold(
+7|      appBar: AppBar(title: const Text('Loading')),
+12|      body: Center(
+13|        child: FutureBuilder<String>(
+14|          future: message,
+15|          builder: (context, snapshot) {
+17|            if (snapshot.connectionState != ConnectionState.done) {
+17|              return const CircularProgressIndicator();
+17|            }
+16|            return Text(snapshot.data ?? '');
+15|          },
+13|        ),
+12|      ),
+6|    );
+5|  }
+3|}`,
+[
+["Import Flutter’s widgets","Welcome! In real apps, some data takes time to arrive, like a picture from the internet. You will fake that with a two second wait, and show a spinner while the app waits.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «LoadPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: LoadPage()));».",'',["void main() => runApp(const MaterialApp(home: LoadPage()));"]]]],
+["Create the LoadPage class","A screen in Flutter is a widget, written as a «class». «LoadPage» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class LoadPage extends StatelessWidget {». On the next line, type «}» to close it.",'',["class LoadPage extends StatelessWidget {"]]]],
+["Give LoadPage a constructor","A constructor is the code that makes a new «LoadPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «LoadPage» class, type «const LoadPage({super.key});».",'',["const LoadPage({super.key});"]]]],
+["Give LoadPage a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «LoadPage» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Loading')),».",'',["appBar: AppBar(title: const Text('Loading')),"]]]],
+st('Pretend to download something',
+ "A «Future» is a value that arrives later, like ordering food: you get a receipt now and the meal later. «Future<String>» is a future that will hold a piece of text. «async» marks a function that is allowed to wait.",
  "Under the «void main()» line, leave one empty line. Then type «Future<String> loadMessage() async {». On the next line, type «}» to close it.",
  ['Future<String> loadMessage() async {']),
 st('Wait two seconds',
@@ -2947,392 +2994,422 @@ ACTS.push(mini('act-sunflower','Sunflower','Animation: grow a sunflower seed by 
 0|// Use of this source code is governed by a BSD-style license
 0|// that can be found in the LICENSE file.
 0|
-0|import 'dart:math' as math;
-0|
-0|import 'package:flutter/material.dart';
-0|
-3|const int maxSeeds = 250;
-3|
-0|void main() {
-0|  runApp(const Sunflower());
-0|}
-0|
-0|class Sunflower extends StatefulWidget {
-0|  const Sunflower({super.key});
-0|
-0|  @override
-0|  State<StatefulWidget> createState() {
-0|    return _SunflowerState();
-0|  }
-0|}
-0|
-0|class _SunflowerState extends State<Sunflower> {
-5|  int seeds = maxSeeds ~/ 2;
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-5|    return MaterialApp(
-5|      theme: ThemeData(
-5|        brightness: Brightness.dark,
-5|        appBarTheme: const AppBarTheme(elevation: 2),
-5|      ),
-5|      debugShowCheckedModeBanner: false,
-5|      home: Scaffold(
-5|        appBar: AppBar(title: const Text('Sunflower')),
-6|        body: Center(
-6|          child: Column(
-6|            crossAxisAlignment: CrossAxisAlignment.center,
-6|            children: [
-6|              Expanded(child: SunflowerWidget(seeds)),
-6|              const SizedBox(height: 20),
-6|              Text('Showing \${seeds.round()} seeds'),
-6|              SizedBox(
-6|                width: 300,
-6|                child: Slider(
-6|                  min: 1,
-6|                  max: maxSeeds.toDouble(),
-6|                  value: seeds.toDouble(),
-6|                  onChanged: (val) {
-6|                    setState(() => seeds = val.round());
-6|                  },
-6|                ),
-6|              ),
-6|              const SizedBox(height: 20),
-6|            ],
-6|          ),
-6|        ),
-5|      ),
-5|    );
-0|  }
-0|}
-0|
-0|class SunflowerWidget extends StatelessWidget {
-2|  static const tau = math.pi * 2;
-2|  static const scaleFactor = 1 / 40;
-2|  static const size = 600.0;
-2|  static final phi = (math.sqrt(5) + 1) / 2;
-2|  static final rng = math.Random();
-2|
-0|  final int seeds;
-0|
-0|  const SunflowerWidget(this.seeds, {super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-2|    final seedWidgets = <Widget>[];
-2|
-2|    for (var i = 0; i < seeds; i++) {
-2|      final theta = i * tau / phi;
-2|      final r = math.sqrt(i) * scaleFactor;
-2|
-2|      seedWidgets.add(
-2|        AnimatedAlign(
-2|          key: ValueKey(i),
-2|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
-2|          curve: Curves.easeInOut,
-2|          alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),
-2|          child: const Dot(lit: true),
-2|        ),
-2|      );
-2|    }
-2|
-3|    for (var j = seeds; j < maxSeeds; j++) {
-3|      final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;
-3|      final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;
-3|
-3|      seedWidgets.add(
-3|        AnimatedAlign(
-3|          key: ValueKey(j),
-3|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
-3|          curve: Curves.easeInOut,
-3|          alignment: Alignment(x, y),
-3|          child: const Dot(lit: false),
-3|        ),
-3|      );
-3|    }
-3|
-4|    return FittedBox(
-4|      fit: BoxFit.contain,
-4|      child: SizedBox(
-4|        height: size,
-4|        width: size,
-4|        child: Stack(children: seedWidgets),
-4|      ),
-4|    );
-0|  }
-0|}
-0|
-0|class Dot extends StatelessWidget {
-1|  static const size = 5.0;
-1|  static const radius = 3.0;
+1|import 'dart:math' as math;
 1|
-0|  final bool lit;
-0|
-0|  const Dot({required this.lit, super.key});
-0|
-0|  @override
-0|  Widget build(BuildContext context) {
-1|    return DecoratedBox(
-1|      decoration: BoxDecoration(
-1|        color: lit ? Colors.orange : Colors.grey.shade700,
-1|        borderRadius: BorderRadius.circular(radius),
-1|      ),
-1|      child: const SizedBox(height: size, width: size),
-1|    );
-0|  }
-0|}`,
-[['Draw one seed','A seed is a tiny rounded square. Lit seeds are orange; unlit seeds are grey.',[
- ['Inside «Dot», add «static const size = 5.0;» and «static const radius = 3.0;».','static const values are fixed numbers shared by every Dot.',['static const size = 5.0;','static const radius = 3.0;']],
- ['In «build», return a «DecoratedBox(» with «decoration: BoxDecoration(». Set «color: lit ? Colors.orange : Colors.grey.shade700,» and «borderRadius: BorderRadius.circular(radius),».','The ? : picks orange when lit is true and grey when it is false.',['return DecoratedBox(','decoration: BoxDecoration(','color: lit ? Colors.orange : Colors.grey.shade700,','borderRadius: BorderRadius.circular(radius),']],
- ['Add «child: const SizedBox(height: size, width: size),» to give the box its size.','A DecoratedBox only paints. The SizedBox gives it something to paint on.',['child: const SizedBox(height: size, width: size),']]]],
-['Place the lit seeds','Seeds grow on a spiral. Each one turns by the golden ratio, so they never line up.',[
- ['Inside «SunflowerWidget», add «static const tau = math.pi * 2;», «static const scaleFactor = 1 / 40;» and «static const size = 600.0;».','tau is one full turn in radians. scaleFactor shrinks the spiral to fit.',['static const tau = math.pi * 2;','static const scaleFactor = 1 / 40;','static const size = 600.0;']],
- ['Add «static final phi = (math.sqrt(5) + 1) / 2;» and «static final rng = math.Random();».','phi is the golden ratio. rng gives random numbers for the animation timing.',['static final phi = (math.sqrt(5) + 1) / 2;','static final rng = math.Random();']],
- ['At the top of «build», add «final seedWidgets = <Widget>[];» and start «for (var i = 0; i < seeds; i++) {».','The list collects one widget per seed.',['final seedWidgets = <Widget>[];','for (var i = 0; i < seeds; i++) {']],
- ['In the loop, add «final theta = i * tau / phi;» and «final r = math.sqrt(i) * scaleFactor;».','theta is the angle and r is the distance from the center. The square root spreads the seeds evenly.',['final theta = i * tau / phi;','final r = math.sqrt(i) * scaleFactor;']],
- ['Add «seedWidgets.add(» with an «AnimatedAlign(». Give it «key: ValueKey(i),», «duration: Duration(milliseconds: rng.nextInt(500) + 250),» and «curve: Curves.easeInOut,».','AnimatedAlign glides a seed to its new place when seeds changes.',['seedWidgets.add(','AnimatedAlign(','key: ValueKey(i),','duration: Duration(milliseconds: rng.nextInt(500) + 250),','curve: Curves.easeInOut,']],
- ['Set «alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),» and «child: const Dot(lit: true),». Close the add and the loop.','cos and sin turn angle and distance into x and y. The minus flips y because the screen y axis points down.',['alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),','child: const Dot(lit: true),']]]],
-['Add the unlit seeds','Seeds that are not shown yet wait on a grey ring around the flower.',[
- ['Near the top of the file, add «const int maxSeeds = 250;».','The most seeds the flower can ever show.',['const int maxSeeds = 250;']],
- ['After the first loop, start «for (var j = seeds; j < maxSeeds; j++) {». Add «final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;» and «final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;».','These seeds sit on a circle. The 0.9 keeps the ring near the edge.',['for (var j = seeds; j < maxSeeds; j++) {','final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;','final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;']],
- ['Add a second «seedWidgets.add(» with an «AnimatedAlign(». Use «key: ValueKey(j),», the same «duration» and «curve» as before, «alignment: Alignment(x, y),» and «child: const Dot(lit: false),».','Same animation, but the dot is unlit. Close the add and the loop.',['seedWidgets.add(','AnimatedAlign(','key: ValueKey(j),','duration: Duration(milliseconds: rng.nextInt(500) + 250),','curve: Curves.easeInOut,','alignment: Alignment(x, y),','child: const Dot(lit: false),']]]],
-['Fit it in a box','Return one square canvas that scales to any screen.',[
- ['After the loops, return a «FittedBox(» with «fit: BoxFit.contain,».','FittedBox shrinks its child so all of it stays visible.',['return FittedBox(','fit: BoxFit.contain,']],
- ['Set its child to a «SizedBox(» with «height: size,», «width: size,» and «child: Stack(children: seedWidgets),». Close it with «);».','A Stack puts every seed on top of the same square.',['child: SizedBox(','height: size,','width: size,','child: Stack(children: seedWidgets),']]]],
-['Start the app and its state','Keep the seed count in the State and wrap the page in a dark Material app.',[
- ['In «_SunflowerState», add «int seeds = maxSeeds ~/ 2;».','~/ is integer division. The flower starts with half the seeds lit.',['int seeds = maxSeeds ~/ 2;']],
- ['In «build», return a «MaterialApp(» with «theme: ThemeData(». Set «brightness: Brightness.dark,» and «appBarTheme: const AppBarTheme(elevation: 2),».','The theme turns the whole app dark.',['return MaterialApp(','theme: ThemeData(','brightness: Brightness.dark,','appBarTheme: const AppBarTheme(elevation: 2),']],
- ["Add «debugShowCheckedModeBanner: false,», then «home: Scaffold(» with «appBar: AppBar(title: const Text('Sunflower')),».",'Scaffold is the page. AppBar is its title bar.',['debugShowCheckedModeBanner: false,','home: Scaffold(',"appBar: AppBar(title: const Text('Sunflower')),"]]]],
-['Show the flower and a slider','Draw the flower, a label and a slider that changes seeds.',[
- ['Add «body: Center(» with «child: Column(», «crossAxisAlignment: CrossAxisAlignment.center,» and «children: [».','Center places the Column. The Column stacks flower, label and slider.',['body: Center(','child: Column(','crossAxisAlignment: CrossAxisAlignment.center,','children: [']],
- ["In children, add «Expanded(child: SunflowerWidget(seeds)),», «const SizedBox(height: 20),» and «Text('Showing ${seeds.round()} seeds'),».",'Expanded gives the flower all the free height. ${...} puts the number inside the text.',['Expanded(child: SunflowerWidget(seeds)),','const SizedBox(height: 20),',"Text('Showing ${seeds.round()} seeds'),"]],
- ['Add a «SizedBox(» with «width: 300,» and «child: Slider(». Set «min: 1,», «max: maxSeeds.toDouble(),» and «value: seeds.toDouble(),».','A Slider works with doubles, so seeds is converted.',['width: 300,','child: Slider(','min: 1,','max: maxSeeds.toDouble(),','value: seeds.toDouble(),']],
- ['Add «onChanged: (val) {» that runs «setState(() => seeds = val.round());». Finish with another «const SizedBox(height: 20),» below the slider.','setState rebuilds the page with the new seeds, and each seed glides to its new spot.',['onChanged: (val) {','setState(() => seeds = val.round());','const SizedBox(height: 20),']]]]],
+2|import 'package:flutter/material.dart';
+2|
+26|const int maxSeeds = 250;
+26|
+3|void main() {
+3|  runApp(const Sunflower());
+3|}
+3|
+4|class Sunflower extends StatefulWidget {
+5|  const Sunflower({super.key});
+5|
+6|  @override
+6|  State<StatefulWidget> createState() {
+6|    return _SunflowerState();
+6|  }
+4|}
+4|
+7|class _SunflowerState extends State<Sunflower> {
+31|  int seeds = maxSeeds ~/ 2;
+7|
+8|  @override
+8|  Widget build(BuildContext context) {
+32|    return MaterialApp(
+32|      theme: ThemeData(
+32|        brightness: Brightness.dark,
+32|        appBarTheme: const AppBarTheme(elevation: 2),
+32|      ),
+33|      debugShowCheckedModeBanner: false,
+33|      home: Scaffold(
+33|        appBar: AppBar(title: const Text('Sunflower')),
+34|        body: Center(
+34|          child: Column(
+34|            crossAxisAlignment: CrossAxisAlignment.center,
+34|            children: [
+35|              Expanded(child: SunflowerWidget(seeds)),
+35|              const SizedBox(height: 20),
+35|              Text('Showing \${seeds.round()} seeds'),
+35|              SizedBox(
+36|                width: 300,
+36|                child: Slider(
+36|                  min: 1,
+36|                  max: maxSeeds.toDouble(),
+36|                  value: seeds.toDouble(),
+37|                  onChanged: (val) {
+37|                    setState(() => seeds = val.round());
+37|                  },
+36|                ),
+35|              ),
+37|              const SizedBox(height: 20),
+34|            ],
+34|          ),
+34|        ),
+33|      ),
+32|    );
+8|  }
+7|}
+7|
+9|class SunflowerWidget extends StatelessWidget {
+20|  static const tau = math.pi * 2;
+20|  static const scaleFactor = 1 / 40;
+20|  static const size = 600.0;
+21|  static final phi = (math.sqrt(5) + 1) / 2;
+21|  static final rng = math.Random();
+21|
+10|  final int seeds;
+10|
+11|  const SunflowerWidget(this.seeds, {super.key});
+11|
+12|  @override
+12|  Widget build(BuildContext context) {
+22|    final seedWidgets = <Widget>[];
+22|
+22|    for (var i = 0; i < seeds; i++) {
+23|      final theta = i * tau / phi;
+23|      final r = math.sqrt(i) * scaleFactor;
+23|
+24|      seedWidgets.add(
+24|        AnimatedAlign(
+24|          key: ValueKey(i),
+24|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
+24|          curve: Curves.easeInOut,
+25|          alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),
+25|          child: const Dot(lit: true),
+24|        ),
+24|      );
+22|    }
+22|
+27|    for (var j = seeds; j < maxSeeds; j++) {
+27|      final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;
+27|      final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;
+27|
+28|      seedWidgets.add(
+28|        AnimatedAlign(
+28|          key: ValueKey(j),
+28|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
+28|          curve: Curves.easeInOut,
+28|          alignment: Alignment(x, y),
+28|          child: const Dot(lit: false),
+28|        ),
+28|      );
+27|    }
+27|
+29|    return FittedBox(
+29|      fit: BoxFit.contain,
+30|      child: SizedBox(
+30|        height: size,
+30|        width: size,
+30|        child: Stack(children: seedWidgets),
+30|      ),
+29|    );
+12|  }
+9|}
+9|
+13|class Dot extends StatelessWidget {
+17|  static const size = 5.0;
+17|  static const radius = 3.0;
+17|
+14|  final bool lit;
+14|
+15|  const Dot({required this.lit, super.key});
+15|
+16|  @override
+16|  Widget build(BuildContext context) {
+18|    return DecoratedBox(
+18|      decoration: BoxDecoration(
+18|        color: lit ? Colors.orange : Colors.grey.shade700,
+18|        borderRadius: BorderRadius.circular(radius),
+18|      ),
+19|      child: const SizedBox(height: size, width: size),
+18|    );
+16|  }
+13|}`,
+[
+["Import the math library","Welcome! In this activity you will grow a sunflower out of hundreds of tiny seeds and light them up with a slider.\n\nThe file on the left starts with only a copyright note from the Dart authors. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nDart has a library of math tools, like square roots, sine and cosine, and random numbers. «as math» gives it a short name, so you write «math.sqrt» and «math.pi».",[["Under the comment lines, leave an empty line and type «import 'dart:math' as math;».",'',["import 'dart:math' as math;"]]]],
+["Import Flutter’s widgets","Every Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["Leave an empty line under the math import and type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» takes one widget and puts it on the screen.\n\nYour editor will mark «Sunflower» as an error for now. You create it in the next step.",[["Leave an empty line under the imports. Type «void main() {». Inside it, type «runApp(const Sunflower());». Close it with «}».",'',["void main() {","runApp(const Sunflower());"]]]],
+["Create the Sunflower class","A screen in Flutter is a widget, written as a «class». «Sunflower» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class Sunflower extends StatefulWidget {». On the next line, type «}» to close it.",'',["class Sunflower extends StatefulWidget {"]]]],
+["Give Sunflower a constructor","A constructor is the code that makes a new «Sunflower». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «Sunflower» class, type «const Sunflower({super.key});».",'',["const Sunflower({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<StatefulWidget> createState() {». Inside it, type «return _SunflowerState();». Close it with «}».",'',["State<StatefulWidget> createState() {","return _SunflowerState();"]]]],
+["Create the State class","«_SunflowerState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «Sunflower», leave an empty line and type «class _SunflowerState extends State<Sunflower> {». On the next line, type «}» to close it.",'',["class _SunflowerState extends State<Sunflower> {"]]]],
+["Give _SunflowerState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_SunflowerState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Create the SunflowerWidget class","A screen in Flutter is a widget, written as a «class». «SunflowerWidget» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class SunflowerWidget extends StatelessWidget {». On the next line, type «}» to close it.",'',["class SunflowerWidget extends StatelessWidget {"]]]],
+["Add the seeds field","A field is a value the widget holds. Widget fields never change after the widget is made, so they are marked «final».",[["Inside the «SunflowerWidget» class, type «final int seeds;».",'',["final int seeds;"]]]],
+["Give SunflowerWidget a constructor","A constructor is the code that makes a new «SunflowerWidget». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Under the field, leave an empty line and type «const SunflowerWidget(this.seeds, {super.key});».",'',["const SunflowerWidget(this.seeds, {super.key});"]]]],
+["Give SunflowerWidget a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «SunflowerWidget» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Create the Dot class","A screen in Flutter is a widget, written as a «class». «Dot» is a «StatelessWidget»: it draws something, but holds no data that changes.",[["Leave an empty line under the last code. Type «class Dot extends StatelessWidget {». On the next line, type «}» to close it.",'',["class Dot extends StatelessWidget {"]]]],
+["Add the lit field","A field is a value the widget holds. Widget fields never change after the widget is made, so they are marked «final».",[["Inside the «Dot» class, type «final bool lit;».",'',["final bool lit;"]]]],
+["Give Dot a constructor","A constructor is the code that makes a new «Dot». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Under the field, leave an empty line and type «const Dot({required this.lit, super.key});».",'',["const Dot({required this.lit, super.key});"]]]],
+["Give Dot a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «Dot» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Set the seed size","Start with the smallest piece: one seed, drawn by the «Dot» widget. «static const» makes a fixed number that every Dot shares.",[["Find the line «class Dot extends StatelessWidget {». Right under it, type «static const size = 5.0;» and then «static const radius = 3.0;».",'',["static const size = 5.0;","static const radius = 3.0;"]]]],
+["Paint the seed","A «DecoratedBox» paints a shape. Its «BoxDecoration» sets the color and the rounded corners. The «? :» means: if lit is true use orange, otherwise use grey.",[["Find «Widget build(BuildContext context) {» inside «Dot». Inside it, type «return DecoratedBox(» and «decoration: BoxDecoration(». Inside the decoration, type «color: lit ? Colors.orange : Colors.grey.shade700,» and «borderRadius: BorderRadius.circular(radius),», then close the decoration with «),». Close the DecoratedBox with «);».",'',["return DecoratedBox(","decoration: BoxDecoration(","color: lit ? Colors.orange : Colors.grey.shade700,","borderRadius: BorderRadius.circular(radius),"]]]],
+["Give the seed a size","A DecoratedBox only paints. The «SizedBox» inside it gives it a size to paint.",[["Under the decoration's «),», type «child: const SizedBox(height: size, width: size),».",'',["child: const SizedBox(height: size, width: size),"]]]],
+["Add the flower's numbers","«tau» is one full turn of a circle. «scaleFactor» shrinks the spiral so it fits. «size» is the width of the square the flower sits in.",[["Find «class SunflowerWidget extends StatelessWidget {». Right under it, type «static const tau = math.pi * 2;», «static const scaleFactor = 1 / 40;» and «static const size = 600.0;», each on its own line.",'',["static const tau = math.pi * 2;","static const scaleFactor = 1 / 40;","static const size = 600.0;"]]]],
+["Add the golden ratio","Real sunflower seeds turn by the «golden ratio», about 1.618, so they never line up in rows. That is «phi». «rng» makes random numbers for the animation timing.",[["Under those, type «static final phi = (math.sqrt(5) + 1) / 2;» and «static final rng = math.Random();».",'',["static final phi = (math.sqrt(5) + 1) / 2;","static final rng = math.Random();"]]]],
+["Start a loop","«seedWidgets» is an empty list that will collect one widget per seed. The «for» loop runs once for each lit seed.",[["Find «Widget build(BuildContext context) {» inside SunflowerWidget. Inside it, type «final seedWidgets = <Widget>[];». Leave a line, then type «for (var i = 0; i < seeds; i++) {» and close it with «}».",'',["final seedWidgets = <Widget>[];","for (var i = 0; i < seeds; i++) {"]]]],
+["Work out the position","For each seed you work out an angle («theta») and a distance from the center («r»). The square root spreads the seeds evenly.",[["Inside the loop, type «final theta = i * tau / phi;» and «final r = math.sqrt(i) * scaleFactor;».",'',["final theta = i * tau / phi;","final r = math.sqrt(i) * scaleFactor;"]]]],
+["Add an animated seed","«AnimatedAlign» places the seed and glides it smoothly when it moves. Each one gets a random speed, so they do not all move at once.",[["Under those, type «seedWidgets.add(» and on the next line «AnimatedAlign(». Inside it, type «key: ValueKey(i),», «duration: Duration(milliseconds: rng.nextInt(500) + 250),» and «curve: Curves.easeInOut,». Close the AnimatedAlign with «),» and the add with «);».",'',["seedWidgets.add(","AnimatedAlign(","key: ValueKey(i),","duration: Duration(milliseconds: rng.nextInt(500) + 250),","curve: Curves.easeInOut,"]]]],
+["Place the lit seed","cos and sin turn the angle and distance into a left-right and up-down position. The minus flips it because screen positions count downward.",[["Under the curve line, type «alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),» and «child: const Dot(lit: true),».",'',["alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),","child: const Dot(lit: true),"]]]],
+["Set the most seeds","«maxSeeds» is the most seeds the flower can ever have. Seeds that are not lit yet will wait on a grey ring.",[["Find «import 'package:flutter/material.dart';» near the top. Leave an empty line under it and type «const int maxSeeds = 250;».",'',["const int maxSeeds = 250;"]]]],
+["Place seeds on a ring","A second loop handles the unlit seeds. They sit evenly on a circle. The 0.9 keeps the ring near the edge.",[["Go back to SunflowerWidget's build. Under the first loop's closing «}», type «for (var j = seeds; j < maxSeeds; j++) {» and close it with «}». Inside, type «final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;» and «final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;».",'',["for (var j = seeds; j < maxSeeds; j++) {","final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;","final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;"]]]],
+["Add the unlit seeds","Same animation as before, but the Dot is unlit, so it is grey.",[["Under those, type «seedWidgets.add(» and «AnimatedAlign(». Inside, type «key: ValueKey(j),», the same «duration» and «curve» lines as before, «alignment: Alignment(x, y),» and «child: const Dot(lit: false),». Close it with «),» and «);».",'',["seedWidgets.add(","AnimatedAlign(","key: ValueKey(j),","duration: Duration(milliseconds: rng.nextInt(500) + 250),","curve: Curves.easeInOut,","alignment: Alignment(x, y),","child: const Dot(lit: false),"]]]],
+["Fit the flower","«FittedBox» shrinks what is inside it so the whole flower fits on any screen size.",[["Under the second loop's closing «}», type «return FittedBox(» and close it with «);». Inside, type «fit: BoxFit.contain,».",'',["return FittedBox(","fit: BoxFit.contain,"]]]],
+["Stack the seeds","A «Stack» puts every seed on top of the same square. The SizedBox makes that square 600 by 600.",[["Under the fit line, type «child: SizedBox(». Inside it, type «height: size,», «width: size,» and «child: Stack(children: seedWidgets),». Close the SizedBox with «),».",'',["child: SizedBox(","height: size,","width: size,","child: Stack(children: seedWidgets),"]]]],
+["Store the seed count","The number of lit seeds changes, so it lives in the State class as «seeds». It starts at half. «~/» divides and drops the decimals.",[["Find «class _SunflowerState extends State<Sunflower> {». Right under it, type «int seeds = maxSeeds ~/ 2;».",'',["int seeds = maxSeeds ~/ 2;"]]]],
+["Make the app dark","A «MaterialApp» wraps the app. Its theme turns the whole app dark.",[["Find «Widget build(BuildContext context) {» inside _SunflowerState. Inside it, type «return MaterialApp(» and close it with «);». Inside, type «theme: ThemeData(», then «brightness: Brightness.dark,» and «appBarTheme: const AppBarTheme(elevation: 2),», and close the theme with «),».",'',["return MaterialApp(","theme: ThemeData(","brightness: Brightness.dark,","appBarTheme: const AppBarTheme(elevation: 2),"]]]],
+["Add the page","«Scaffold» is the page and «AppBar» is the bar at the top. The banner setting hides the red DEBUG label.",[["Under the theme, type «debugShowCheckedModeBanner: false,». Then type «home: Scaffold(» and close it with «),». Inside the Scaffold, type «appBar: AppBar(title: const Text('Sunflower')),».",'',["debugShowCheckedModeBanner: false,","home: Scaffold(","appBar: AppBar(title: const Text('Sunflower')),"]]]],
+["Add a column","A Column stacks the flower, a label and a slider from top to bottom.",[["Under the AppBar line, type «body: Center(» and «child: Column(». Inside the Column, type «crossAxisAlignment: CrossAxisAlignment.center,» and «children: [». Close them with «],», «),» and «),».",'',["body: Center(","child: Column(","crossAxisAlignment: CrossAxisAlignment.center,","children: ["]]]],
+["Show the flower","«Expanded» gives the flower all the free space. The «${...}» in the label puts the number inside the text.",[["Inside «children: [», type «Expanded(child: SunflowerWidget(seeds)),», «const SizedBox(height: 20),» and «Text('Showing ${seeds.round()} seeds'),». Under the Text, type «SizedBox(» and close it with «),».",'',["Expanded(child: SunflowerWidget(seeds)),","const SizedBox(height: 20),","Text('Showing ${seeds.round()} seeds'),"]]]],
+["Add a slider","A «Slider» picks a number by dragging. It works with decimal numbers, so seeds is turned into one with «toDouble()».",[["Inside that «SizedBox(», type «width: 300,» and «child: Slider(», and close the Slider with «),». Inside the Slider, type «min: 1,», «max: maxSeeds.toDouble(),» and «value: seeds.toDouble(),».",'',["width: 300,","child: Slider(","min: 1,","max: maxSeeds.toDouble(),","value: seeds.toDouble(),"]]]],
+["Move the seeds","When you drag, «setState» changes seeds and every seed glides to its new place.",[["Under value, type «onChanged: (val) {», then «setState(() => seeds = val.round());», then «},». Below the SizedBox's closing «),», type «const SizedBox(height: 20),».",'',["onChanged: (val) {","setState(() => seeds = val.round());","const SizedBox(height: 20),"]]]]],
 [['StatefulWidget + setState','Rebuilds when seeds changes'],['AnimatedAlign','Glides each seed to its new place'],['math.sqrt, cos, sin','Place seeds on a golden-angle spiral'],['FittedBox + Stack','Scale one square canvas of layered seeds'],['Slider','Changes seeds from 1 to 250']]));
 
 ACTS.push(mini('act-todo','To-do list','State: add and remove tasks in a list.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: TodoPage()));
-0|
-0|class TodoPage extends StatefulWidget {
-0|  const TodoPage({super.key});
-0|
-0|  @override
-0|  State<TodoPage> createState() => _TodoPageState();
-0|}
-0|
-0|class _TodoPageState extends State<TodoPage> {
-1|  final List<String> tasks = ['Buy milk', 'Learn Flutter'];
-1|  final controller = TextEditingController();
-0|
-2|  void addTask() {
-2|    if (controller.text.isEmpty) return;
-2|    setState(() => tasks.add(controller.text));
-2|    controller.clear();
-2|  }
+`1|import 'package:flutter/material.dart';
+1|
+2|void main() => runApp(const MaterialApp(home: TodoPage()));
 2|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('To do')),
-0|      body: Column(
-0|        children: [
-3|          Padding(
-3|            padding: const EdgeInsets.all(12),
-3|            child: Row(
-3|              children: [
-3|                Expanded(child: TextField(controller: controller)),
-3|                IconButton(icon: const Icon(Icons.add), onPressed: addTask),
-3|              ],
-3|            ),
-3|          ),
-4|          Expanded(
-4|            child: ListView.builder(
-4|              itemCount: tasks.length,
-4|              itemBuilder: (context, i) => ListTile(
-4|                title: Text(tasks[i]),
-4|                trailing: IconButton(
-4|                  icon: const Icon(Icons.delete),
-4|                  onPressed: () => setState(() => tasks.removeAt(i)),
-4|                ),
-4|              ),
-4|            ),
-4|          ),
-0|        ],
-0|      ),
-0|    );
-0|  }
-0|}`,
-[['Store the tasks','Keep a list of tasks and a controller that reads the text box.',[
- ["In «_TodoPageState», add «final List<String> tasks = ['Buy milk', 'Learn Flutter'];».",'A growable list holds the tasks that are shown.',["final List<String> tasks = ['Buy milk', 'Learn Flutter'];"]],
- ['Add «final controller = TextEditingController();».','A controller lets code read and clear what the user typed.',['final controller = TextEditingController();']]]],
-['Add a task','Write the function that adds the typed text.',[
- ['Create «void addTask() {» and start with «if (controller.text.isEmpty) return;».','Do nothing when the box is empty.',['void addTask() {','if (controller.text.isEmpty) return;']],
- ['Add «setState(() => tasks.add(controller.text));» and then «controller.clear();». Close the function.','setState redraws the list. clear empties the box.',['setState(() => tasks.add(controller.text));','controller.clear();']]]],
-['Add the input row','A text box with an add button beside it.',[
- ['In the Column children, add a «Padding(» with «padding: const EdgeInsets.all(12),» and «child: Row(».','Padding keeps the row away from the screen edge.',['Padding(','padding: const EdgeInsets.all(12),','child: Row(']],
- ['In the Row, add «children: [» with «Expanded(child: TextField(controller: controller)),».','Expanded makes the text box take the free width.',['children: [','Expanded(child: TextField(controller: controller)),']],
- ['Add «IconButton(icon: const Icon(Icons.add), onPressed: addTask),».','Pass addTask without parentheses so it runs on tap.',['IconButton(icon: const Icon(Icons.add), onPressed: addTask),']]]],
-['Show the list','Build one row per task, with a delete button.',[
- ['After the input row, add an «Expanded(» with «child: ListView.builder(» and «itemCount: tasks.length,».','ListView.builder makes rows only as they are needed.',['Expanded(','child: ListView.builder(','itemCount: tasks.length,']],
- ['Add «itemBuilder: (context, i) => ListTile(» with «title: Text(tasks[i]),».','i is the position of the row in the list.',['itemBuilder: (context, i) => ListTile(','title: Text(tasks[i]),']],
- ['Add «trailing: IconButton(» with «icon: const Icon(Icons.delete),» and «onPressed: () => setState(() => tasks.removeAt(i)),».','removeAt takes the task out and setState redraws.',['trailing: IconButton(','icon: const Icon(Icons.delete),','onPressed: () => setState(() => tasks.removeAt(i)),']]]]],
+3|class TodoPage extends StatefulWidget {
+4|  const TodoPage({super.key});
+4|
+5|  @override
+5|  State<TodoPage> createState() => _TodoPageState();
+3|}
+3|
+6|class _TodoPageState extends State<TodoPage> {
+11|  final List<String> tasks = ['Buy milk', 'Learn Flutter'];
+12|  final controller = TextEditingController();
+6|
+13|  void addTask() {
+13|    if (controller.text.isEmpty) return;
+14|    setState(() => tasks.add(controller.text));
+14|    controller.clear();
+13|  }
+13|
+7|  @override
+7|  Widget build(BuildContext context) {
+8|    return Scaffold(
+9|      appBar: AppBar(title: const Text('To do')),
+10|      body: Column(
+10|        children: [
+15|          Padding(
+15|            padding: const EdgeInsets.all(12),
+15|            child: Row(
+16|              children: [
+16|                Expanded(child: TextField(controller: controller)),
+17|                IconButton(icon: const Icon(Icons.add), onPressed: addTask),
+16|              ],
+15|            ),
+15|          ),
+18|          Expanded(
+18|            child: ListView.builder(
+18|              itemCount: tasks.length,
+19|              itemBuilder: (context, i) => ListTile(
+19|                title: Text(tasks[i]),
+20|                trailing: IconButton(
+20|                  icon: const Icon(Icons.delete),
+20|                  onPressed: () => setState(() => tasks.removeAt(i)),
+20|                ),
+19|              ),
+18|            ),
+18|          ),
+10|        ],
+10|      ),
+8|    );
+7|  }
+6|}`,
+[
+["Import Flutter’s widgets","Welcome! In this activity you will build a to-do list where you can add and remove tasks.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «TodoPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: TodoPage()));».",'',["void main() => runApp(const MaterialApp(home: TodoPage()));"]]]],
+["Create the TodoPage class","A screen in Flutter is a widget, written as a «class». «TodoPage» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class TodoPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class TodoPage extends StatefulWidget {"]]]],
+["Give TodoPage a constructor","A constructor is the code that makes a new «TodoPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «TodoPage» class, type «const TodoPage({super.key});».",'',["const TodoPage({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<TodoPage> createState() => _TodoPageState();».",'',["State<TodoPage> createState() => _TodoPageState();"]]]],
+["Create the State class","«_TodoPageState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «TodoPage», leave an empty line and type «class _TodoPageState extends State<TodoPage> {». On the next line, type «}» to close it.",'',["class _TodoPageState extends State<TodoPage> {"]]]],
+["Give _TodoPageState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_TodoPageState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('To do')),».",'',["appBar: AppBar(title: const Text('To do')),"]]]],
+["Lay out the body","The «body» slot holds the main content of the page. These widgets arrange where the content will go. The «children» list stays empty for now: you fill it in the next steps.",[["Under the appBar line, type these lines, one under the other: «body: Column(», «children: [». Then close them, from the inside out, with «],», «),».",'',["body: Column(","children: ["]]]],
+["Make a list of tasks","The tasks are kept in a «List», a group of values in order. Square brackets hold the starting tasks.",[["Find the line «class _TodoPageState extends State<TodoPage> {». Right under it, type «final List<String> tasks = ['Buy milk', 'Learn Flutter'];».",'',["final List<String> tasks = ['Buy milk', 'Learn Flutter'];"]]]],
+["Add a text controller","A «TextEditingController» lets your code read and clear what the user typed in a text box.",[["Under the tasks line, type «final controller = TextEditingController();».",'',["final controller = TextEditingController();"]]]],
+["Start the add function","This function will add the typed text as a task. If the box is empty, «return» stops it right away.",[["Under the controller line, leave an empty line. Type «void addTask() {». Inside it, type «if (controller.text.isEmpty) return;». Close the function with «}».",'',["void addTask() {","if (controller.text.isEmpty) return;"]]]],
+["Add the task","Wrap the change in «setState» so Flutter draws the screen again. Then «clear» empties the text box.",[["Under that, type «setState(() => tasks.add(controller.text));» and then «controller.clear();», both above the closing «}».",'',["setState(() => tasks.add(controller.text));","controller.clear();"]]]],
+["Make a row","A «Row» places things side by side. «Padding» adds space around it so it does not touch the screen edge.",[["Find «children: [» inside the body Column. Right under it, type «Padding(» and close it with «),». Inside, type «padding: const EdgeInsets.all(12),» and «child: Row(», and close the Row with «),».",'',["Padding(","padding: const EdgeInsets.all(12),","child: Row("]]]],
+["Add a text box","«Expanded» lets the text box take all the width the button does not need. The controller connects it to your code.",[["Inside the Row, type «children: [» and close it with «],». Inside the brackets, type «Expanded(child: TextField(controller: controller)),».",'',["children: [","Expanded(child: TextField(controller: controller)),"]]]],
+["Add the add button","An «IconButton» is a tappable icon. Write «addTask» with no «()», so it runs only when tapped.",[["Under the Expanded line, type «IconButton(icon: const Icon(Icons.add), onPressed: addTask),».",'',["IconButton(icon: const Icon(Icons.add), onPressed: addTask),"]]]],
+["Make a scrolling list","«ListView.builder» makes one row per task, and only builds the rows you can see. «itemCount» says how many.",[["Under the Padding's closing «),», type «Expanded(» and close it with «),». Inside, type «child: ListView.builder(» and «itemCount: tasks.length,», and close it with «),».",'',["Expanded(","child: ListView.builder(","itemCount: tasks.length,"]]]],
+["Show each task","«itemBuilder» is called once per row. «i» is that row's position in the list. A «ListTile» is a ready-made row.",[["Under itemCount, type «itemBuilder: (context, i) => ListTile(» and close it with «),». Inside, type «title: Text(tasks[i]),».",'',["itemBuilder: (context, i) => ListTile(","title: Text(tasks[i]),"]]]],
+["Add a delete button","«trailing» puts something at the right end of the row. «removeAt(i)» takes that task out of the list.",[["Under the title, type «trailing: IconButton(» and close it with «),». Inside, type «icon: const Icon(Icons.delete),» and «onPressed: () => setState(() => tasks.removeAt(i)),».",'',["trailing: IconButton(","icon: const Icon(Icons.delete),","onPressed: () => setState(() => tasks.removeAt(i)),"]]]]],
 [['List<String>','Holds the tasks'],['TextEditingController','Reads and clears the text box'],['setState','Redraws after the list changes'],['ListView.builder','Builds one row per task'],['removeAt','Deletes a task by position']]));
 
 ACTS.push(mini('act-tip','Tip calculator','Input: work out a tip from a bill and a slider.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: TipPage()));
-0|
-0|class TipPage extends StatefulWidget {
-0|  const TipPage({super.key});
-0|
-0|  @override
-0|  State<TipPage> createState() => _TipPageState();
-0|}
-0|
-0|class _TipPageState extends State<TipPage> {
-1|  double bill = 0;
-1|  double percent = 15;
+`1|import 'package:flutter/material.dart';
 1|
-2|  double get tip => bill * percent / 100;
-2|  double get total => bill + tip;
+2|void main() => runApp(const MaterialApp(home: TipPage()));
 2|
-0|  @override
-0|  Widget build(BuildContext context) {
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Tip calculator')),
-0|      body: Padding(
-0|        padding: const EdgeInsets.all(16),
-0|        child: Column(
-0|          crossAxisAlignment: CrossAxisAlignment.start,
-0|          children: [
-3|            TextField(
-3|              keyboardType: TextInputType.number,
-3|              decoration: const InputDecoration(labelText: 'Bill amount'),
-3|              onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),
-3|            ),
-3|            const SizedBox(height: 16),
-4|            Text('Tip: \${percent.round()}%'),
-4|            Slider(
-4|              min: 0,
-4|              max: 30,
-4|              divisions: 30,
-4|              value: percent,
-4|              onChanged: (v) => setState(() => percent = v),
-4|            ),
-4|            const SizedBox(height: 16),
-5|            Text('Tip: \${tip.toStringAsFixed(2)}'),
-5|            Text('Total: \${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-0|          ],
-0|        ),
-0|      ),
-0|    );
-0|  }
-0|}`,
-[['Store the numbers','Two values change over time: the bill and the tip percent.',[
- ['In «_TipPageState», add «double bill = 0;» and «double percent = 15;».','State variables remember values between rebuilds.',['double bill = 0;','double percent = 15;']]]],
-['Calculate','Compute the tip and the total from the state.',[
- ['Add «double get tip => bill * percent / 100;».','A getter is a calculated value: it recomputes whenever it is read.',['double get tip => bill * percent / 100;']],
- ['Add «double get total => bill + tip;».','total builds on the tip getter.',['double get total => bill + tip;']]]],
-['Read the bill','A number field that updates bill as the user types.',[
- ['In children, add a «TextField(» with «keyboardType: TextInputType.number,».','The number keyboard is shown.',['TextField(','keyboardType: TextInputType.number,']],
- ["Add «decoration: const InputDecoration(labelText: 'Bill amount'),».",'The label floats above the typed text.',["decoration: const InputDecoration(labelText: 'Bill amount'),"]],
- ['Add «onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),», close the field, then add «const SizedBox(height: 16),».','tryParse gives null for bad text, and ?? 0 turns that into zero.',['onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),','const SizedBox(height: 16),']]]],
-['Pick the percent','A slider from 0 to 30 percent.',[
- ["Add «Text('Tip: ${percent.round()}%'),».",'The label shows the current percent.',["Text('Tip: ${percent.round()}%'),"]],
- ['Add a «Slider(» with «min: 0,», «max: 30,», «divisions: 30,» and «value: percent,».','divisions makes it snap to whole numbers.',['Slider(','min: 0,','max: 30,','divisions: 30,','value: percent,']],
- ['Add «onChanged: (v) => setState(() => percent = v),», close the slider, then add another «const SizedBox(height: 16),».','Every drag redraws with the new percent.',['onChanged: (v) => setState(() => percent = v),','const SizedBox(height: 16),']]]],
-['Show the result','Print the tip and the total.',[
- ["Add «Text('Tip: ${tip.toStringAsFixed(2)}'),».",'toStringAsFixed(2) keeps two decimals.',["Text('Tip: ${tip.toStringAsFixed(2)}'),"]],
- ["Add «Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",'A bigger bold style makes the total stand out.',["Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]]]]],
+3|class TipPage extends StatefulWidget {
+4|  const TipPage({super.key});
+4|
+5|  @override
+5|  State<TipPage> createState() => _TipPageState();
+3|}
+3|
+6|class _TipPageState extends State<TipPage> {
+11|  double bill = 0;
+11|  double percent = 15;
+11|
+12|  double get tip => bill * percent / 100;
+13|  double get total => bill + tip;
+13|
+7|  @override
+7|  Widget build(BuildContext context) {
+8|    return Scaffold(
+9|      appBar: AppBar(title: const Text('Tip calculator')),
+10|      body: Padding(
+10|        padding: const EdgeInsets.all(16),
+10|        child: Column(
+10|          crossAxisAlignment: CrossAxisAlignment.start,
+10|          children: [
+14|            TextField(
+14|              keyboardType: TextInputType.number,
+15|              decoration: const InputDecoration(labelText: 'Bill amount'),
+16|              onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),
+14|            ),
+16|            const SizedBox(height: 16),
+17|            Text('Tip: \${percent.round()}%'),
+18|            Slider(
+18|              min: 0,
+18|              max: 30,
+18|              divisions: 30,
+18|              value: percent,
+19|              onChanged: (v) => setState(() => percent = v),
+18|            ),
+19|            const SizedBox(height: 16),
+20|            Text('Tip: \${tip.toStringAsFixed(2)}'),
+21|            Text('Total: \${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+10|          ],
+10|        ),
+10|      ),
+8|    );
+7|  }
+6|}`,
+[
+["Import Flutter’s widgets","Welcome! In this activity you will build a tip calculator: type the bill, move a slider for the tip, and see the total.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «TipPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: TipPage()));».",'',["void main() => runApp(const MaterialApp(home: TipPage()));"]]]],
+["Create the TipPage class","A screen in Flutter is a widget, written as a «class». «TipPage» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class TipPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class TipPage extends StatefulWidget {"]]]],
+["Give TipPage a constructor","A constructor is the code that makes a new «TipPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «TipPage» class, type «const TipPage({super.key});».",'',["const TipPage({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<TipPage> createState() => _TipPageState();».",'',["State<TipPage> createState() => _TipPageState();"]]]],
+["Create the State class","«_TipPageState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «TipPage», leave an empty line and type «class _TipPageState extends State<TipPage> {». On the next line, type «}» to close it.",'',["class _TipPageState extends State<TipPage> {"]]]],
+["Give _TipPageState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_TipPageState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Tip calculator')),».",'',["appBar: AppBar(title: const Text('Tip calculator')),"]]]],
+["Lay out the body","The «body» slot holds the main content of the page. These widgets arrange where the content will go. The «children» list stays empty for now: you fill it in the next steps.",[["Under the appBar line, type these lines, one under the other: «body: Padding(», «padding: const EdgeInsets.all(16),», «child: Column(», «crossAxisAlignment: CrossAxisAlignment.start,», «children: [». Then close them, from the inside out, with «],», «),», «),».",'',["body: Padding(","padding: const EdgeInsets.all(16),","child: Column(","crossAxisAlignment: CrossAxisAlignment.start,","children: ["]]]],
+["Store the numbers","Two values change while the app runs: the bill and the tip percent. They are «double» numbers, which can have decimals.",[["Find the line «class _TipPageState extends State<TipPage> {». Right under it, type «double bill = 0;» and then «double percent = 15;».",'',["double bill = 0;","double percent = 15;"]]]],
+["Work out the tip","A «getter» is a value worked out again every time you read it. You write it with «get» and «=>», so the tip always matches the bill and percent.",[["Under the percent line, leave an empty line and type «double get tip => bill * percent / 100;».",'',["double get tip => bill * percent / 100;"]]]],
+["Work out the total","The total is the bill plus the tip getter you just made.",[["Under that, type «double get total => bill + tip;».",'',["double get total => bill + tip;"]]]],
+["Add a number box","A «TextField» is a box the user types into. This one opens the number keyboard.",[["Find «children: [» inside the Column. Right under it, type «TextField(» and close it with «),». Inside it, type «keyboardType: TextInputType.number,».",'',["TextField(","keyboardType: TextInputType.number,"]]]],
+["Label the box","«InputDecoration» adds a label that tells the user what to type.",[["Under that, type «decoration: const InputDecoration(labelText: 'Bill amount'),».",'',["decoration: const InputDecoration(labelText: 'Bill amount'),"]]]],
+["Read the bill","«onChanged» runs every time the text changes. «double.tryParse» turns text into a number. If it is not a number, «?? 0» uses zero.",[["Under the decoration, type «onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),». Under the TextField's closing «),», type «const SizedBox(height: 16),» to add a gap.",'',["onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),","const SizedBox(height: 16),"]]]],
+["Show the percent","The «${...}» puts the current percent inside the text.",[["Under the SizedBox, type «Text('Tip: ${percent.round()}%'),».",'',["Text('Tip: ${percent.round()}%'),"]]]],
+["Add a slider","A «Slider» picks a number by dragging. «min» and «max» set the range, and «divisions: 30» makes it snap to whole numbers.",[["Under that, type «Slider(» and close it with «),». Inside it, type «min: 0,», «max: 30,», «divisions: 30,» and «value: percent,», each on its own line.",'',["Slider(","min: 0,","max: 30,","divisions: 30,","value: percent,"]]]],
+["Move the slider","When the slider moves, «setState» stores the new percent and redraws the screen.",[["Under value, type «onChanged: (v) => setState(() => percent = v),». Under the Slider's closing «),», type another «const SizedBox(height: 16),».",'',["onChanged: (v) => setState(() => percent = v),","const SizedBox(height: 16),"]]]],
+["Show the tip","«toStringAsFixed(2)» shows a number with exactly two decimals, like money.",[["Under the last SizedBox, type «Text('Tip: ${tip.toStringAsFixed(2)}'),».",'',["Text('Tip: ${tip.toStringAsFixed(2)}'),"]]]],
+["Show the total","A bigger, bold style makes the total stand out.",[["Under that, type «Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",'',["Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]]]]],
 [['double get','A value calculated from state'],['TextField onChanged','Reads each change as the user types'],['double.tryParse','Turns text into a number safely'],['Slider','Picks a number in a range'],['toStringAsFixed','Shows a fixed number of decimals']]));
 
 ACTS.push(mini('act-quiz','Quiz','Data: ask questions and keep score.',
-`0|import 'package:flutter/material.dart';
-0|
-0|void main() => runApp(const MaterialApp(home: QuizPage()));
-0|
-1|class Question {
-1|  final String text;
-1|  final List<String> options;
-1|  final int answer;
+`1|import 'package:flutter/material.dart';
 1|
-1|  const Question(this.text, this.options, this.answer);
-1|}
-1|
-1|const questions = [
-1|  Question('Which language does Flutter use?', ['Dart', 'Java'], 0),
-1|  Question('What is everything in Flutter?', ['Widget', 'Class'], 0),
-1|  Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),
-1|];
-1|
-0|class QuizPage extends StatefulWidget {
-0|  const QuizPage({super.key});
-0|
-0|  @override
-0|  State<QuizPage> createState() => _QuizPageState();
-0|}
-0|
-0|class _QuizPageState extends State<QuizPage> {
-2|  int index = 0;
-2|  int score = 0;
+2|void main() => runApp(const MaterialApp(home: QuizPage()));
 2|
-3|  void answer(int choice) {
-3|    setState(() {
-3|      if (choice == questions[index].answer) score++;
-3|      index++;
-3|    });
-3|  }
+11|class Question {
+11|  final String text;
+11|  final List<String> options;
+11|  final int answer;
+11|
+12|  const Question(this.text, this.options, this.answer);
+11|}
+11|
+13|const questions = [
+13|  Question('Which language does Flutter use?', ['Dart', 'Java'], 0),
+13|  Question('What is everything in Flutter?', ['Widget', 'Class'], 0),
+13|  Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),
+13|];
+13|
+3|class QuizPage extends StatefulWidget {
+4|  const QuizPage({super.key});
+4|
+5|  @override
+5|  State<QuizPage> createState() => _QuizPageState();
+3|}
 3|
-0|  @override
-0|  Widget build(BuildContext context) {
-5|    if (index >= questions.length) {
-5|      return Scaffold(
-5|        body: Center(child: Text('Score: $score of \${questions.length}')),
-5|      );
-5|    }
-4|    final q = questions[index];
-0|    return Scaffold(
-0|      appBar: AppBar(title: const Text('Quiz')),
-0|      body: Center(
-0|        child: Column(
-0|          mainAxisAlignment: MainAxisAlignment.center,
-0|          children: [
-4|            Text(q.text, style: const TextStyle(fontSize: 22)),
-4|            const SizedBox(height: 16),
-4|            for (var i = 0; i < q.options.length; i++)
-4|              Padding(
-4|                padding: const EdgeInsets.all(4),
-4|                child: ElevatedButton(
-4|                  onPressed: () => answer(i),
-4|                  child: Text(q.options[i]),
-4|                ),
-4|              ),
-0|          ],
-0|        ),
-0|      ),
-0|    );
-0|  }
-0|}`,
-[['Write the questions','Describe a question as a small class, then list three of them.',[
- ['Create «class Question {» with «final String text;», «final List<String> options;» and «final int answer;».','answer is the position of the right option.',['class Question {','final String text;','final List<String> options;','final int answer;']],
- ['Add «const Question(this.text, this.options, this.answer);» and close the class.','A const constructor lets us build a const list.',['const Question(this.text, this.options, this.answer);']],
- ["Create «const questions = [» with «Question('Which language does Flutter use?', ['Dart', 'Java'], 0),», «Question('What is everything in Flutter?', ['Widget', 'Class'], 0),» and «Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),». Close it with «];».",'The last number says which option is right, counting from 0.',['const questions = [',"Question('Which language does Flutter use?', ['Dart', 'Java'], 0),","Question('What is everything in Flutter?', ['Widget', 'Class'], 0),","Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),"]]]],
-['Track progress','Remember which question is showing and the score.',[
- ['In «_QuizPageState», add «int index = 0;» and «int score = 0;».','index is the question number, starting at zero.',['int index = 0;','int score = 0;']]]],
-['Handle an answer','Check the choice, add a point if it is right, and move on.',[
- ['Create «void answer(int choice) {» that calls «setState(() {».','Both changes must happen inside setState.',['void answer(int choice) {','setState(() {']],
- ['Inside, add «if (choice == questions[index].answer) score++;» and «index++;». Close «});» and the function.','The score only goes up for a right answer.',['if (choice == questions[index].answer) score++;','index++;']]]],
-['Show a question','Display the text and one button per option.',[
- ['At the top of «build», add «final q = questions[index];».','q is the current question.',['final q = questions[index];']],
- ['In the Column children, add «Text(q.text, style: const TextStyle(fontSize: 22)),» and «const SizedBox(height: 16),».','The question sits above the buttons.',['Text(q.text, style: const TextStyle(fontSize: 22)),','const SizedBox(height: 16),']],
- ['Add «for (var i = 0; i < q.options.length; i++)» followed by a «Padding(» with «padding: const EdgeInsets.all(4),».','A for inside a list makes one child per option.',['for (var i = 0; i < q.options.length; i++)','Padding(','padding: const EdgeInsets.all(4),']],
- ['Set the child to «ElevatedButton(» with «onPressed: () => answer(i),» and «child: Text(q.options[i]),».','() => answer(i) remembers which button was pressed.',['child: ElevatedButton(','onPressed: () => answer(i),','child: Text(q.options[i]),']]]],
-['Show the score','When the questions run out, show the final score.',[
- ['Above «final q», add «if (index >= questions.length) {».','When index passes the last question, the quiz is over.',['if (index >= questions.length) {']],
- ["Inside, add «return Scaffold(» with «body: Center(child: Text('Score: $score of ${questions.length}')),». Close the Scaffold and the if.",'Returning early means the question code below never runs with a bad index.',['return Scaffold(',"body: Center(child: Text('Score: $score of ${questions.length}')),"]]]]],
+6|class _QuizPageState extends State<QuizPage> {
+14|  int index = 0;
+14|  int score = 0;
+14|
+15|  void answer(int choice) {
+15|    setState(() {
+16|      if (choice == questions[index].answer) score++;
+16|      index++;
+15|    });
+15|  }
+15|
+7|  @override
+7|  Widget build(BuildContext context) {
+21|    if (index >= questions.length) {
+22|      return Scaffold(
+22|        body: Center(child: Text('Score: $score of \${questions.length}')),
+22|      );
+21|    }
+17|    final q = questions[index];
+8|    return Scaffold(
+9|      appBar: AppBar(title: const Text('Quiz')),
+10|      body: Center(
+10|        child: Column(
+10|          mainAxisAlignment: MainAxisAlignment.center,
+10|          children: [
+18|            Text(q.text, style: const TextStyle(fontSize: 22)),
+18|            const SizedBox(height: 16),
+19|            for (var i = 0; i < q.options.length; i++)
+19|              Padding(
+19|                padding: const EdgeInsets.all(4),
+20|                child: ElevatedButton(
+20|                  onPressed: () => answer(i),
+20|                  child: Text(q.options[i]),
+20|                ),
+19|              ),
+10|          ],
+10|        ),
+10|      ),
+8|    );
+7|  }
+6|}`,
+[
+["Import Flutter’s widgets","Welcome! In this activity you will build a small quiz that asks questions and keeps score.\n\nThe file on the left starts empty. You will type every line yourself, starting with the code that every Flutter app needs. The preview on the right shows your screen as it grows.\n\nEvery Flutter app starts with this line. Flutter keeps its ready-made building blocks, called «widgets», in a library, and «import» brings that library into your file. Without it, Dart does not know what a Text or a Scaffold is.",[["On the very first line of the file, type «import 'package:flutter/material.dart';».",'',["import 'package:flutter/material.dart';"]]]],
+["Write the main function","Every Dart program starts running from «main». «runApp» puts one widget on the screen. Here that widget is a «MaterialApp», which wraps the app and gives it the Material look. «home» is the first page it shows. The «=>» arrow is a short way to write a function with only one line.\n\nYour editor will mark «QuizPage» as an error for now. That is fine: you create it in the next step.",[["Leave an empty line under the import. Type «void main() => runApp(const MaterialApp(home: QuizPage()));».",'',["void main() => runApp(const MaterialApp(home: QuizPage()));"]]]],
+["Create the QuizPage class","A screen in Flutter is a widget, written as a «class». «QuizPage» is a «StatefulWidget»: its screen can change while the app runs, so it keeps its changing data in a separate State object.",[["Leave an empty line under the last code. Type «class QuizPage extends StatefulWidget {». On the next line, type «}» to close it.",'',["class QuizPage extends StatefulWidget {"]]]],
+["Give QuizPage a constructor","A constructor is the code that makes a new «QuizPage». «const» lets Flutter reuse it. «super.key» passes a key up to the parent class, which helps Flutter keep track of the widget.",[["Inside the «QuizPage» class, type «const QuizPage({super.key});».",'',["const QuizPage({super.key});"]]]],
+["Connect the State","«createState» makes the State object where the changing data will live. «@override» says you are filling in a function that StatefulWidget already has.\n\nYour editor will mark the State class name as an error until the next step.",[["Leave an empty line under the constructor. Type «@override». On the next line, type «State<QuizPage> createState() => _QuizPageState();».",'',["State<QuizPage> createState() => _QuizPageState();"]]]],
+["Create the State class","«_QuizPageState» holds the data that changes, and it survives every redraw. The underscore at the start of the name makes the class private to this file.",[["Below the closing «}» of «QuizPage», leave an empty line and type «class _QuizPageState extends State<QuizPage> {». On the next line, type «}» to close it.",'',["class _QuizPageState extends State<QuizPage> {"]]]],
+["Give _QuizPageState a build function","Every widget has a «build» function. Flutter calls it to draw the widget on the screen. «@override» says you are filling in a function the parent class already has.",[["Inside the «_QuizPageState» class, under its last line, leave an empty line. Type «@override». On the next line, type «Widget build(BuildContext context) {». On the line after, type «}» to close it.",'',["Widget build(BuildContext context) {"]]]],
+["Return a Scaffold","«Scaffold» is the basic page layout. It has named slots, such as «appBar» for the bar at the top and «body» for the main area.",[["Inside «build», type «return Scaffold(». On the next line, type «);» to close it.",'',["return Scaffold("]]]],
+["Add the top bar","The «AppBar» is the bar at the top of the page. Its «title» is the text shown in it.",[["Inside «Scaffold(», type «appBar: AppBar(title: const Text('Quiz')),».",'',["appBar: AppBar(title: const Text('Quiz')),"]]]],
+["Lay out the body","The «body» slot holds the main content of the page. These widgets arrange where the content will go. The «children» list stays empty for now: you fill it in the next steps.",[["Under the appBar line, type these lines, one under the other: «body: Center(», «child: Column(», «mainAxisAlignment: MainAxisAlignment.center,», «children: [». Then close them, from the inside out, with «],», «),», «),».",'',["body: Center(","child: Column(","mainAxisAlignment: MainAxisAlignment.center,","children: ["]]]],
+["Describe a question","A «class» groups related values. Each Question has its text, a list of options, and «answer», the position of the right option. Positions start counting at 0.",[["Find the line «void main() => runApp(const MaterialApp(home: QuizPage()));». Leave an empty line under it and type «class Question {». Inside, type «final String text;», «final List<String> options;» and «final int answer;».",'',["class Question {","final String text;","final List<String> options;","final int answer;"]]]],
+["Add a constructor","The constructor fills in the three values. «const» lets you build a fixed list of questions.",[["Under those, type «const Question(this.text, this.options, this.answer);». Close the class with «}».",'',["const Question(this.text, this.options, this.answer);"]]]],
+["Write the questions","Now list three questions. The last number says which option is right, counting from 0.",[["Under the class, type «const questions = [» and close it with «];». Inside, type «Question('Which language does Flutter use?', ['Dart', 'Java'], 0),», «Question('What is everything in Flutter?', ['Widget', 'Class'], 0),» and «Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),».",'',["const questions = [","Question('Which language does Flutter use?', ['Dart', 'Java'], 0),","Question('What is everything in Flutter?', ['Widget', 'Class'], 0),","Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),"]]]],
+["Track progress","The quiz remembers which question is showing («index») and how many answers were right («score»). Both start at zero.",[["Find «class _QuizPageState extends State<QuizPage> {». Right under it, type «int index = 0;» and then «int score = 0;».",'',["int index = 0;","int score = 0;"]]]],
+["Start the answer function","This function runs when an option is tapped. Its changes go inside «setState», so the screen redraws.",[["Under the score line, leave an empty line. Type «void answer(int choice) {». Inside it, type «setState(() {». Close setState with «});» and the function with «}».",'',["void answer(int choice) {","setState(() {"]]]],
+["Check the answer","If the choice is right, the score goes up by one. Then «index++» moves to the next question.",[["Inside setState, type «if (choice == questions[index].answer) score++;» and then «index++;».",'',["if (choice == questions[index].answer) score++;","index++;"]]]],
+["Pick the current question","«q» is a short name for the question being shown.",[["Find «Widget build(BuildContext context) {». Right under it, type «final q = questions[index];».",'',["final q = questions[index];"]]]],
+["Show the question","The question text goes at the top, with a gap under it.",[["Find «children: [» inside the Column. Right under it, type «Text(q.text, style: const TextStyle(fontSize: 22)),» and then «const SizedBox(height: 16),».",'',["Text(q.text, style: const TextStyle(fontSize: 22)),","const SizedBox(height: 16),"]]]],
+["Loop over the options","A «for» written inside a list makes one item for each option. Padding adds a little space around each.",[["Under the SizedBox, type «for (var i = 0; i < q.options.length; i++)». On the next line, type «Padding(» and inside it «padding: const EdgeInsets.all(4),».",'',["for (var i = 0; i < q.options.length; i++)","Padding(","padding: const EdgeInsets.all(4),"]]]],
+["Add the buttons","«() => answer(i)» remembers which button was pressed.",[["Under the padding line, type «child: ElevatedButton(». Inside, type «onPressed: () => answer(i),» and «child: Text(q.options[i]),». Close the button with «),» and the Padding with «),».",'',["child: ElevatedButton(","onPressed: () => answer(i),","child: Text(q.options[i]),"]]]],
+["Check for the end","After the last question, «index» goes past the end of the list. You check for that before reading a question.",[["Find «final q = questions[index];». Right above it, type «if (index >= questions.length) {» and close it with «}».",'',["if (index >= questions.length) {"]]]],
+["Show the score","Using «return» here stops build early, so the question code below never runs with a bad index.",[["Inside the if, type «return Scaffold(». Under it, type «body: Center(child: Text('Score: $score of ${questions.length}')),». Close the Scaffold with «);».",'',["return Scaffold(","body: Center(child: Text('Score: $score of ${questions.length}')),"]]]]],
 [['class Question','Groups a question, its options and its answer'],['const list','Holds the quiz data'],['setState','Updates index and score together'],['for inside a list','Makes one button per option'],['early return','Shows the score at the end']]));
 
 var LEVEL={fcl:'medium','act-todo':'medium','act-tip':'medium','act-quiz':'medium','act-sunflower':'hard'},RANK={easy:0,medium:1,hard:2};
@@ -3341,7 +3418,8 @@ ACTS=ACTS.map(function(a,i){return [a,i]}).sort(function(x,y){return RANK[x[0].l
 var $=function(i){return document.getElementById('ac-'+i)},A,cur,done,saved,marks=[],ta=$('code');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function rich(s){return s.split(/[«»]/).map(function(p,i){if(i%2)return p.indexOf('\n')>=0?'<pre class="ac-ex">'+p.split('\n').map(dartHi).join('\n')+'</pre>':'<code>'+dartHi(p)+'</code>';return esc(p).replace(/\n/g,'<br>')}).join('')}
-function store(){try{localStorage.setItem(A.key+'-done',JSON.stringify(done));localStorage.setItem(A.key+'-code',JSON.stringify(saved));localStorage.setItem(A.key+'-cur',cur)}catch(e){}}
+function PK(){var h=0,t=A.labs.map(function(l){return l[0]}).join('|');for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return A.key+'@'+A.labs.length+'.'+(h>>>0).toString(36)}
+function store(){try{localStorage.setItem(PK()+'-done',JSON.stringify(done));localStorage.setItem(PK()+'-code',JSON.stringify(saved));localStorage.setItem(PK()+'-cur',cur)}catch(e){}}
 function paint(){$('hl').innerHTML=ta.value.split('\n').map(function(t,i){return '<span class="ln'+(marks[i]?' hl':'')+'"><i>'+(i+1)+'</i>'+(dartHi(t)||' ')+'</span>'}).join('');ta.scrollTop=ta.scrollLeft=0}
 function steps(){$('steps').innerHTML=A.labs.map(function(l,i){var t='Step '+(i+1)+': '+l[0]+(done[i]?' (finished)':'');return '<button data-i="'+i+'" class="'+(done[i]?'ok':'')+'"'+(i===cur?' aria-current="step"':'')+' title="'+t+'" aria-label="'+t+'">'+(i+1)+'</button>'}).join('')}
 /* phone preview: [first part, last part, x, y, w, h, colour, text, css, tappable]; t counts taps */
@@ -3449,7 +3527,7 @@ function show(i){cur=i;marks=[];var l=A.labs[i],last=!l[2].length;
   $('con').appendChild(f);view.noout=false;layout()}
  paint();tap=0;phone();steps();store()}
 function load(k){A=ACTS[k];cur=0;done={};saved={};
- try{done=JSON.parse(localStorage.getItem(A.key+'-done')||'{}');saved=JSON.parse(localStorage.getItem(A.key+'-code')||'{}');cur=+localStorage.getItem(A.key+'-cur')||0}catch(e){}
+ try{done=JSON.parse(localStorage.getItem(PK()+'-done')||'{}');saved=JSON.parse(localStorage.getItem(PK()+'-code')||'{}');cur=+localStorage.getItem(PK()+'-cur')||0}catch(e){}
  $('pick').hidden=true;$('play').hidden=false;show(cur<A.labs.length&&cur>=0?cur:0)}
 function strip(s){return s.replace(/\s+/g,'')}
 $('chk').onclick=function(){var user=strip(ta.value),sol=strip(A.file(cur+1)),all=true,at=cur;
