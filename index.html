@@ -478,6 +478,10 @@ header .tabs{flex-wrap:wrap}
 .lab.noout>.ac-out,.lab.noout>.split-h{display:none}
 .ac-view button{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0}
 .ac-view svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac-lv{display:inline-block;font-style:normal;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:99px;color:#fff;margin-bottom:6px}
+.ac-lv.easy{background:#1d7a4d}.ac-lv.medium{background:#a85a00}.ac-lv.hard{background:#c9482a}
+.ac-p{margin:0 0 6px;max-width:70ch}.ac-do{margin:14px 0 6px;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.ac-ex{background:var(--code);color:var(--codeink);border-radius:8px;padding:10px 12px;font:12.5px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow:auto;margin:8px 0;white-space:pre}
 .ac-back{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 14px;margin-bottom:14px}
 #ac-pick .card{text-align:left;align-items:flex-start;cursor:pointer}
 #ac-pick .card:hover{border-color:var(--blue)}
@@ -2448,15 +2452,18 @@ var ACTS=[{key:'fcl',name:'Counter app',desc:'Build a Flutter counter app from a
  added:function(n){return L.filter(function(l){return l.n<=n+1}).map(function(l){return l.n===n+1})}}];
 /* short challenges: "0|" lines are the starter, "1|" and up are added in that part */
 function mini(key,name,desc,raw,labs,rows){
- var L=raw.split('\n').map(function(s){return {n:+s[0],c:s.slice(2)}});
+ var L=raw.split('\n').map(function(s){return {n:+s.slice(0,s.indexOf('|')),c:s.slice(s.indexOf('|')+1)}});
  var upto=function(n){return L.filter(function(l){return l.n<=n})};
  return {key:key,name:name,desc:desc,
-  labs:labs.concat([['Run and review','Run your app, then revise with the table.',[]]]),
+  labs:labs.concat([['Run and review','You wrote every line. Run your app, then use this table to remember what each piece does.',[]]]),
   file:function(n){return upto(n).map(function(l){return l.c}).join('\n')},
   added:function(n){return upto(n+1).map(function(l){return l.n===n+1})},
   review:'<table><tr><th>You used</th><th>What it does</th></tr>'+rows.map(function(r){return '<tr><td><code>'+r[0]+'</code></td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'}}
 
-ACTS.push(mini('act-profile','Profile card','Layout: arrange an avatar and text in a centered column.',
+/* beginner steps: title, plain explanation, one small task, the exact code that must appear */
+function st(t,d,x,k){return [t,d,[[x,'',k]]]}
+
+ACTS.push(mini('act-profile','Profile card','Layout: arrange a picture and some text on a screen.',
 `0|import 'package:flutter/material.dart';
 0|
 0|void main() => runApp(const MaterialApp(home: ProfilePage()));
@@ -2469,29 +2476,52 @@ ACTS.push(mini('act-profile','Profile card','Layout: arrange an avatar and text 
 0|    return Scaffold(
 0|      appBar: AppBar(title: const Text('Profile')),
 1|      body: const Center(
-1|        child: Column(
-1|          mainAxisAlignment: MainAxisAlignment.center,
-1|          children: [
-2|            CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
-2|            SizedBox(height: 16),
-3|            Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-3|            Text('Flutter learner'),
-1|          ],
-1|        ),
+2|        child: Column(
+3|          mainAxisAlignment: MainAxisAlignment.center,
+4|          children: [
+5|            CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
+6|            SizedBox(height: 16),
+7|            Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+8|            Text('Flutter learner'),
+4|          ],
+2|        ),
 1|      ),
 0|    );
 0|  }
 0|}`,
-[['Center a column','Prepare a place to stack widgets.',[
- ['Add «body: const Center(» with «child: Column(» inside.','Center places the column in the middle.',['body: const Center(','child: Column(']],
- ['Inside the Column, add «mainAxisAlignment: MainAxisAlignment.center,» and «children: [». Close every bracket.','This centers the children vertically.',['mainAxisAlignment: MainAxisAlignment.center,','children: [']]]],
-['Add an avatar','Show a round picture area.',[
- ['In children, add «CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),».','CircleAvatar clips its content to a circle.',['CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),']],
- ['Below it, add «SizedBox(height: 16),».','An empty box makes a gap.',['SizedBox(height: 16),']]]],
-['Add the text','Show a name and a short description.',[
- ["Add «Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",'TextStyle changes size and weight.',["Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]],
- ["Add «Text('Flutter learner'),».",'A Column shows children in order.',["Text('Flutter learner'),"]]]]],
-[['Column','Stacks widgets vertically'],['CircleAvatar','Round avatar'],['SizedBox','Fixed gap'],['TextStyle','Styles text']]));
+[st('Put something in the middle',
+ "Welcome! In this activity you will build a profile card, one small step at a time.\n\nThe file on the left already has the setup code. You only add the new lines. The preview on the right shows your screen as it grows.\n\nWhat you see on a phone screen is made of building blocks called «widgets». A widget can be some text, a button, a picture, or an invisible box that arranges other widgets. The first widget you will use is «Center». It puts whatever is inside it in the middle of the screen.",
+ "Find the line «appBar: AppBar(title: const Text('Profile')),». Right under it, type «body: const Center(». On the next line, type «),» to close it.",
+ ['body: const Center(']),
+st('Stack things in a column',
+ "A «Center» can hold only one thing. To show several things, you need a widget that holds many. A «Column» stacks its items from top to bottom, like a to-do list.",
+ "Inside «Center», type «child: Column(». On the next line, type «),» to close it. Indent both lines a little more than the «body» line.",
+ ['child: Column(']),
+st('Center the column',
+ "A Column starts at the top of the screen. The setting «mainAxisAlignment» says how the items sit along the Column's main direction, which is up and down. The value «MainAxisAlignment.center» means \"in the middle\".",
+ "Right under «child: Column(», type «mainAxisAlignment: MainAxisAlignment.center,».",
+ ['mainAxisAlignment: MainAxisAlignment.center,']),
+st('Make room for the items',
+ "A Column keeps its items in a list called «children». A list is written with square brackets, and the items inside are separated by commas.",
+ "Under the «mainAxisAlignment» line, type «children: [». On the next line, type «],» to close it.",
+ ['children: [']),
+st('Add a profile picture',
+ "«CircleAvatar» draws a round picture area. «radius: 50» sets how big it is. Inside it we put an «Icon», a small drawing of a person. Every item in a list ends with a comma.",
+ "Between «children: [» and «],», type «CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),».",
+ ['CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),']),
+st('Add some space',
+ "A «SizedBox» is an invisible box. Giving it a height of 16 makes an empty gap, so the picture and the name do not touch.",
+ "Under the CircleAvatar line, type «SizedBox(height: 16),».",
+ ['SizedBox(height: 16),']),
+st('Add your name',
+ "«Text» shows words on the screen. The words go inside quotes. «style» changes how the words look. Here the letters get a font size of 24 and a bold weight.",
+ "Under the SizedBox line, type «Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",
+ ["Text('Your Name', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]),
+st('Add a short description',
+ "Another «Text» without a style shows plain words in the normal size.",
+ "Under your name, type «Text('Flutter learner'),».",
+ ["Text('Flutter learner'),"])],
+[['Center','Puts its child in the middle'],['Column','Stacks widgets from top to bottom'],['children: [ ]','The list of items inside a Column'],['CircleAvatar','A round picture area'],['SizedBox','An invisible box that makes a gap'],['Text and TextStyle','Show words and change how they look']]));
 
 ACTS.push(mini('act-switch','Light switch','State: flip a switch to change the screen color.',
 `0|import 'package:flutter/material.dart';
@@ -2511,28 +2541,53 @@ ACTS.push(mini('act-switch','Light switch','State: flip a switch to change the s
 0|  @override
 0|  Widget build(BuildContext context) {
 0|    return Scaffold(
-2|      backgroundColor: isOn ? Colors.amber : Colors.blueGrey,
-0|      body: Center(
+8|      backgroundColor: isOn ? Colors.amber : Colors.blueGrey,
+2|      body: Center(
 3|        child: Switch(
-3|          value: isOn,
-3|          onChanged: (value) {
-3|            setState(() {
-3|              isOn = value;
-3|            });
-3|          },
+4|          value: isOn,
+5|          onChanged: (value) {
+6|            setState(() {
+7|              isOn = value;
+6|            });
+5|          },
 3|        ),
-0|      ),
+2|      ),
 0|    );
 0|  }
 0|}`,
-[['Remember on or off','Store a true or false value.',[
- ['Inside «_LightPageState», add «bool isOn = false;».','A bool holds true or false.',['bool isOn = false;']]]],
-['React to the value','Pick a color based on the state.',[
- ['In Scaffold, add «backgroundColor: isOn ? Colors.amber : Colors.blueGrey,».','The ? : operator chooses one of two values.',['backgroundColor: isOn ? Colors.amber : Colors.blueGrey,']]]],
-['Add the switch','Let the user change the state.',[
- ['In Center, add «child: Switch(» with «value: isOn,».','value decides how the switch looks.',['child: Switch(','value: isOn,']],
- ['Add «onChanged: (value) {» that calls «setState(() {» and sets «isOn = value;».','setState redraws the screen.',['onChanged: (value) {','setState(() {','isOn = value;']]]]],
-[['bool','True or false'],['a ? b : c','Chooses a value'],['Switch','On and off control'],['setState','Redraws after a change']]));
+[st('Remember on or off',
+ "Welcome! You will build a screen with a switch. Flip the switch and the color of the whole screen changes.\n\nFirst the app needs a memory. A «variable» is a named box that stores a value. A «bool» is a value that can only be «true» or «false», which is perfect for something that is either on or off.",
+ "Inside «_LightPageState», right under the line «class _LightPageState extends State<LightPage> {», type «bool isOn = false;». The name is «isOn», and «= false» means it starts switched off.",
+ ['bool isOn = false;']),
+st('Add a body',
+ "The screen is a «Scaffold», a ready-made page layout. Its «body» is the main area. «Center» puts things in the middle.",
+ "Under «return Scaffold(», type «body: Center(». On the next line, type «),» to close it.",
+ ['body: Center(']),
+st('Add a switch',
+ "A «Switch» is an on and off toggle, like the ones in your phone's settings.",
+ "Inside «Center», type «child: Switch(». On the next line, type «),» to close it.",
+ ['child: Switch(']),
+st('Show on or off',
+ "A Switch needs to know how to look: on or off. The setting «value» tells it. We give it the variable «isOn», so the switch always matches the memory.",
+ "Inside «Switch(», type «value: isOn,».",
+ ['value: isOn,']),
+st('Listen for a flip',
+ "«onChanged» is code that runs when the user flips the switch. «(value)» is the new position, true or false. Code that runs later is written between curly brackets.",
+ "Under «value: isOn,», type «onChanged: (value) {». On the next line, type «},» to close it.",
+ ['onChanged: (value) {']),
+st('Tell Flutter to redraw',
+ "When a variable changes, the screen does not redraw by itself. «setState» tells Flutter: \"something changed, please draw the screen again.\"",
+ "Inside «onChanged», type «setState(() {». On the next line, type «});» to close it.",
+ ['setState(() {']),
+st('Save the new position',
+ "Now change the memory. «isOn = value;» puts the new position (true or false) into the «isOn» variable.",
+ "Between «setState(() {» and «});», type «isOn = value;».",
+ ['isOn = value;']),
+st('Change the screen color',
+ "Now use the memory to pick a color. «isOn ? Colors.amber : Colors.blueGrey» reads: \"if isOn is true, use amber, otherwise use blue-grey\". «backgroundColor» is the color setting of the Scaffold.",
+ "Right under «return Scaffold(», type «backgroundColor: isOn ? Colors.amber : Colors.blueGrey,».",
+ ['backgroundColor: isOn ? Colors.amber : Colors.blueGrey,'])],
+[['bool','A value that is true or false'],['setState','Tells Flutter to redraw the screen'],['onChanged','Runs when the user flips the switch'],['a ? b : c','If a is true use b, otherwise use c']]));
 
 ACTS.push(mini('act-nav','Two pages','Navigation: open a second page and come back.',
 `0|import 'package:flutter/material.dart';
@@ -2546,52 +2601,98 @@ ACTS.push(mini('act-nav','Two pages','Navigation: open a second page and come ba
 0|  Widget build(BuildContext context) {
 0|    return Scaffold(
 0|      appBar: AppBar(title: const Text('Home')),
-2|      body: Center(
-2|        child: ElevatedButton(
-2|          onPressed: () {
-2|            Navigator.push(
-2|              context,
-2|              MaterialPageRoute(builder: (context) => const DetailPage()),
-2|            );
-2|          },
-2|          child: const Text('Open details'),
-2|        ),
-2|      ),
+10|      body: Center(
+11|        child: ElevatedButton(
+12|          onPressed: () {
+13|            Navigator.push(
+13|              context,
+14|              MaterialPageRoute(builder: (context) => const DetailPage()),
+13|            );
+12|          },
+11|          child: const Text('Open details'),
+11|        ),
+10|      ),
 0|    );
 0|  }
 0|}
 1|
 1|class DetailPage extends StatelessWidget {
 1|  const DetailPage({super.key});
-1|
-1|  @override
-1|  Widget build(BuildContext context) {
-1|    return Scaffold(
-1|      appBar: AppBar(title: const Text('Details')),
-3|      body: Center(
-3|        child: ElevatedButton(
-3|          onPressed: () {
-3|            Navigator.pop(context);
-3|          },
-3|          child: const Text('Go back'),
-3|        ),
-3|      ),
-1|    );
-1|  }
+2|
+2|  @override
+2|  Widget build(BuildContext context) {
+3|    return Scaffold(
+4|      appBar: AppBar(title: const Text('Details')),
+5|      body: Center(
+6|        child: ElevatedButton(
+8|          onPressed: () {
+9|            Navigator.pop(context);
+8|          },
+7|          child: const Text('Go back'),
+6|        ),
+5|      ),
+3|    );
+2|  }
 1|}`,
-[['Make a second page','Create the page you will open.',[
- ['At the bottom, create «class DetailPage extends StatelessWidget {» with «const DetailPage({super.key});».','Each page is a widget.',['class DetailPage extends StatelessWidget {','const DetailPage({super.key});']],
- ["Give it a build method returning a Scaffold with «appBar: AppBar(title: const Text('Details')),».",'The title shows which page you are on.',["appBar: AppBar(title: const Text('Details')),"]]]],
-['Open the page','Add a button on the home page.',[
- ["In HomePage, add «body: Center(» holding an «ElevatedButton(» labeled with «child: const Text('Open details'),».",'Buttons start actions.',['child: ElevatedButton(',"child: const Text('Open details'),"]],
- ['In «onPressed», call «Navigator.push(» with «context,» and «MaterialPageRoute(builder: (context) => const DetailPage()),».','push puts a page on top.',['Navigator.push(','MaterialPageRoute(builder: (context) => const DetailPage()),']]]],
-['Go back','Return to the home page.',[
- ["In DetailPage, add a centered button with «child: const Text('Go back'),».",'The label tells the user what happens.',["child: const Text('Go back'),"]],
- ['Its «onPressed» calls «Navigator.pop(context);».','pop removes the top page.',['Navigator.pop(context);']]]]],
-[['Navigator.push','Opens a page'],['MaterialPageRoute','Describes the page transition'],['Navigator.pop','Goes back']]));
+[st('Make a second page',
+ "Welcome! You will build an app with two pages. A button on the first page opens the second page. A button on the second page brings you back.\n\nThe first page, «HomePage», is already written. First you will make the second page. In Flutter, every page is its own widget, written as a «class». A class is a blueprint that describes one widget. «StatelessWidget» means the page does not change by itself.",
+ "At the very bottom of the file, type «class DetailPage extends StatelessWidget {». On the next line, type «const DetailPage({super.key});». Then, on its own line, type «}» to close the class.",
+ ['class DetailPage extends StatelessWidget {','const DetailPage({super.key});']),
+st('Describe how it looks',
+ "Every page has a «build» method. It describes what the page looks like. The line «@override» tells Flutter that you are writing your own «build» instead of the default one.",
+ "Inside the DetailPage class, under the constructor line, type «@override». Then type «Widget build(BuildContext context) {». On the next line, type «}» to close it.",
+ ['@override','Widget build(BuildContext context) {']),
+st('Add a page layout',
+ "«Scaffold» is a ready-made page layout. It gives you a title bar at the top and a body below. «return» hands the finished page back to Flutter.",
+ "Inside build, type «return Scaffold(». On the next line, type «);» to close it.",
+ ['return Scaffold(']),
+st('Add a title bar',
+ "«AppBar» is the title bar. «title» is the text shown in it.",
+ "Inside Scaffold, type «appBar: AppBar(title: const Text('Details')),».",
+ ["appBar: AppBar(title: const Text('Details')),"]),
+st('Add a body',
+ "The page needs content under the title bar. «Center» puts it in the middle.",
+ "Under the appBar line, type «body: Center(». On the next line, type «),» to close it.",
+ ['body: Center(']),
+st('Add a button',
+ "«ElevatedButton» is a button the user can tap.",
+ "Inside «Center», type «child: ElevatedButton(». On the next line, type «),» to close it.",
+ ['child: ElevatedButton(']),
+st('Write on the button',
+ "Inside a button, «child» is what is drawn on it. Here it is a «Text» that says Go back.",
+ "Inside «ElevatedButton(», type «child: const Text('Go back'),».",
+ ["child: const Text('Go back'),"]),
+st('Say what a tap does',
+ "«onPressed» holds the code that runs when the button is tapped. The code goes between the curly brackets.",
+ "Inside «ElevatedButton(», above the child line, type «onPressed: () {». On the next line, type «},» to close it.",
+ ['onPressed: () {']),
+st('Go back',
+ "Pages are stacked like papers in a pile. The page you see is the top paper. «Navigator.pop(context);» removes the top paper, so you see the page under it.",
+ "Between «onPressed: () {» and «},», type «Navigator.pop(context);».",
+ ['Navigator.pop(context);']),
+st('Add a body to the home page',
+ "The second page is done. Now go back up to «HomePage». It has a title bar but an empty body. Add the same kind of body as before.",
+ "In HomePage, under the appBar line that says «Home», type «body: Center(». On the next line, type «),» to close it.",
+ ['body: Center(']),
+st('Add the Open details button',
+ "This button will open the second page.",
+ "Inside «Center», type «child: ElevatedButton(». On the next line, type «),». Inside the button, type «child: const Text('Open details'),».",
+ ['child: ElevatedButton(',"child: const Text('Open details'),"]),
+st('Say what a tap does',
+ "Same idea as on the second page: «onPressed» holds the code that runs on a tap.",
+ "Inside this «ElevatedButton(», above the child line, type «onPressed: () {». On the next line, type «},» to close it.",
+ ['onPressed: () {']),
+st('Open the page',
+ "«Navigator.push» is the opposite of pop. It puts a new page on top of the pile. It needs to know two things. The first is «context», which tells Flutter where in the app you are. The second is the page to open.",
+ "Between «onPressed: () {» and «},», type «Navigator.push(». On the next line, type «context,». On the line after that, type «);» to close it.",
+ ['Navigator.push(','context,']),
+st('Say which page to open',
+ "«MaterialPageRoute» describes the page that slides in. «builder» creates it. Here it creates your «DetailPage».",
+ "Under «context,», type «MaterialPageRoute(builder: (context) => const DetailPage()),».",
+ ['MaterialPageRoute(builder: (context) => const DetailPage()),'])],
+[['Navigator.push','Opens a new page on top'],['Navigator.pop','Closes the top page and goes back'],['MaterialPageRoute','Describes the page to open'],['class ... extends StatelessWidget','A blueprint for one page']]));
 
-
-ACTS.push(mini('act-list','Shopping list','Lists: build rows from data.',
+ACTS.push(mini('act-list','Shopping list','Lists: build a row for every item in a list.',
 `0|import 'package:flutter/material.dart';
 0|
 0|void main() => runApp(const MaterialApp(home: ShopPage()));
@@ -2606,21 +2707,46 @@ ACTS.push(mini('act-list','Shopping list','Lists: build rows from data.',
 0|    return Scaffold(
 0|      appBar: AppBar(title: const Text('Shopping')),
 2|      body: ListView.builder(
-2|        itemCount: items.length,
-2|        itemBuilder: (context, index) {
-2|          return ListTile(
-3|            leading: const Icon(Icons.shopping_cart),
-2|            title: Text(items[index]),
-2|          );
-2|        },
+3|        itemCount: items.length,
+4|        itemBuilder: (context, index) {
+5|          return ListTile(
+7|            leading: const Icon(Icons.shopping_cart),
+6|            title: Text(items[index]),
+5|          );
+4|        },
 2|      ),
 0|    );
 0|  }
 0|}`,
-[['Make the data','Store the items to show.',[["Above the class, add «const items = ['Milk', 'Eggs', 'Bread'];».",'A list holds many values.',["const items = ['Milk', 'Eggs', 'Bread'];"]]]],
-['Build the list','Show one row per item.',[['Add «body: ListView.builder(» with «itemCount: items.length,».','itemCount says how many rows to build.',['body: ListView.builder(','itemCount: items.length,']],['Add «itemBuilder: (context, index) {» that returns a «ListTile(» with «title: Text(items[index]),».','index picks the item for each row.',['itemBuilder: (context, index) {','return ListTile(','title: Text(items[index]),']]]],
-['Add an icon','Decorate every row.',[['In ListTile, add «leading: const Icon(Icons.shopping_cart),».','leading sits at the start of the row.',['leading: const Icon(Icons.shopping_cart),']]]]],
-[['ListView.builder','Builds scrolling rows'],['ListTile','A ready-made row']]));
+[st('Write the shopping items',
+ "Welcome! You will build a shopping list. The items live in a list, and Flutter builds one row for each item.\n\nA «list» holds many values together. It is written with square brackets, and the values are separated by commas. Words go inside quotes. «const» means the list will never change.",
+ "Under the «void main()» line, leave one empty line. Then type «const items = ['Milk', 'Eggs', 'Bread'];».",
+ ["const items = ['Milk', 'Eggs', 'Bread'];"]),
+st('Add a scrolling list',
+ "A «ListView» is a list that scrolls when it is too long for the screen. The «builder» kind creates its rows from your data, one by one.",
+ "Under the appBar line, type «body: ListView.builder(». On the next line, type «),» to close it.",
+ ['body: ListView.builder(']),
+st('Say how many rows',
+ "The list needs to know how many rows to make. «items.length» counts the values in your list. Right now that is 3.",
+ "Inside «ListView.builder(», type «itemCount: items.length,».",
+ ['itemCount: items.length,']),
+st('Describe one row',
+ "Flutter runs the code in «itemBuilder» once for every row. «index» is the row number. The first row is 0, the second is 1, the third is 2.",
+ "Under the itemCount line, type «itemBuilder: (context, index) {». On the next line, type «},» to close it.",
+ ['itemBuilder: (context, index) {']),
+st('Return a row',
+ "A «ListTile» is a ready-made row with room for an icon and some text. «return» hands the finished row to Flutter.",
+ "Inside itemBuilder, type «return ListTile(». On the next line, type «);» to close it.",
+ ['return ListTile(']),
+st('Show the item name',
+ "«items[index]» picks one value from the list by its number. For row 0 that is Milk, for row 1 it is Eggs. «title» is the main text of a ListTile.",
+ "Inside «ListTile(», type «title: Text(items[index]),».",
+ ['title: Text(items[index]),']),
+st('Add an icon',
+ "«leading» is what sits at the start (the left side) of a row. «Icons.shopping_cart» is a small cart picture.",
+ "Inside «ListTile(», above the title line, type «leading: const Icon(Icons.shopping_cart),».",
+ ['leading: const Icon(Icons.shopping_cart),'])],
+[['List','Holds many values in square brackets'],['ListView.builder','Builds a scrolling row for each item'],['index','The number of the current row, starting at 0'],['ListTile','A ready-made row']]));
 
 ACTS.push(mini('act-form','Greeting form','Input: read what the user types.',
 `0|import 'package:flutter/material.dart';
@@ -2636,7 +2762,7 @@ ACTS.push(mini('act-form','Greeting form','Input: read what the user types.',
 0|
 0|class _GreetPageState extends State<GreetPage> {
 1|  final controller = TextEditingController();
-2|  String name = '';
+3|  String name = '';
 0|
 0|  @override
 0|  Widget build(BuildContext context) {
@@ -2644,27 +2770,60 @@ ACTS.push(mini('act-form','Greeting form','Input: read what the user types.',
 0|      appBar: AppBar(title: const Text('Greeting')),
 0|      body: Column(
 0|        children: [
-1|          TextField(controller: controller),
-2|          ElevatedButton(
-2|            onPressed: () {
-2|              setState(() {
-2|                name = controller.text;
-2|              });
-2|            },
-2|            child: const Text('Greet'),
-2|          ),
-3|          Text('Hello, $name'),
+2|          TextField(controller: controller),
+4|          ElevatedButton(
+6|            onPressed: () {
+7|              setState(() {
+8|                name = controller.text;
+7|              });
+6|            },
+5|            child: const Text('Greet'),
+4|          ),
+9|          Text('Hello, $name'),
 0|        ],
 0|      ),
 0|    );
 0|  }
 0|}`,
-[['Add a text field','Let the user type.',[['In the State class, add «final controller = TextEditingController();».','The controller holds the typed text.',['final controller = TextEditingController();']],['In children, add «TextField(controller: controller),».','This connects the field to the controller.',['TextField(controller: controller),']]]],
-['Add a button','Save the text when tapped.',[["Add «String name = '';» to the State class.",'This stores the submitted name.',["String name = '';"]],['Add an «ElevatedButton(» whose «onPressed» uses «setState» to run «name = controller.text;». Label it «Greet».','setState redraws with the new name.',['ElevatedButton(','name = controller.text;',"child: const Text('Greet'),"]]]],
-['Show the greeting','Display the result.',[["Add «Text('Hello, $name'),».",'$name inserts the value.',["Text('Hello, $name'),"]]]]],
-[['TextField','Text input'],['TextEditingController','Reads the input']]));
+[st('Prepare to read the text',
+ "Welcome! You will build a screen where you type a name, press a button, and see a greeting.\n\nTo read what someone typed, you need a helper called a «controller». It stays connected to a text box and always knows what is inside.",
+ "Inside «_GreetPageState», right under the class line, type «final controller = TextEditingController();».",
+ ['final controller = TextEditingController();']),
+st('Add a text box',
+ "A «TextField» is a box where the user can type. «controller: controller» connects the box to the helper you just made. The file already has a «Column» with an empty «children» list. A Column stacks its items from top to bottom.",
+ "Inside the «children» list, type «TextField(controller: controller),».",
+ ['TextField(controller: controller),']),
+st('Make room for the name',
+ "You also need a variable that stores the name after the button is pressed. A «String» is a variable that holds text. The two quotes with nothing between them mean empty text.",
+ "Under the «controller» line, type «String name = '';».",
+ ["String name = '';"]),
+st('Add a button',
+ "An «ElevatedButton» is a button the user can tap.",
+ "Under the TextField line, type «ElevatedButton(». On the next line, type «),» to close it.",
+ ['ElevatedButton(']),
+st('Write on the button',
+ "Inside a button, «child» is what is drawn on it. Here it is a «Text» that says Greet.",
+ "Inside «ElevatedButton(», type «child: const Text('Greet'),».",
+ ["child: const Text('Greet'),"]),
+st('Say what a tap does',
+ "«onPressed» holds the code that runs when the button is tapped. The code goes between the curly brackets.",
+ "Inside «ElevatedButton(», above the child line, type «onPressed: () {». On the next line, type «},» to close it.",
+ ['onPressed: () {']),
+st('Tell Flutter to redraw',
+ "When a variable changes, the screen does not redraw by itself. «setState» tells Flutter: \"something changed, please draw the screen again.\"",
+ "Inside «onPressed», type «setState(() {». On the next line, type «});» to close it.",
+ ['setState(() {']),
+st('Save the typed text',
+ "«controller.text» is whatever the user typed. «name = controller.text;» copies it into the «name» variable.",
+ "Between «setState(() {» and «});», type «name = controller.text;».",
+ ['name = controller.text;']),
+st('Show the greeting',
+ "«Text» shows words. Inside quotes, «$name» is replaced by whatever is stored in the «name» variable. So «Hello, $name» becomes Hello, Maya if the name is Maya.",
+ "Under the button (after its closing «),»), type «Text('Hello, $name'),».",
+ ["Text('Hello, $name'),"])],
+[['TextEditingController','Reads what the user typed'],['TextField','A box to type in'],['String','A variable that holds text'],['setState','Tells Flutter to redraw'],['$name','Puts a variable inside text']]));
 
-ACTS.push(mini('act-flex','Flexible boxes','Sizing: share space with Expanded.',
+ACTS.push(mini('act-flex','Flexible boxes','Sizing: share the width of the screen between boxes.',
 `0|import 'package:flutter/material.dart';
 0|
 0|void main() => runApp(const MaterialApp(home: BoxPage()));
@@ -2677,18 +2836,36 @@ ACTS.push(mini('act-flex','Flexible boxes','Sizing: share space with Expanded.',
 0|    return Scaffold(
 0|      appBar: AppBar(title: const Text('Boxes')),
 1|      body: Row(
-1|        children: [
-2|          Expanded(child: Container(height: 100, color: Colors.red)),
-3|          Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),
-1|        ],
+2|        children: [
+3|          Expanded(child: Container(height: 100, color: Colors.red)),
+4|          Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),
+5|          Expanded(child: Container(height: 100, color: Colors.green)),
+2|        ],
 1|      ),
 0|    );
 0|  }
 0|}`,
-[['Make a row','Place widgets side by side.',[['Add «body: Row(» with «children: [».','Row lays children left to right.',['body: Row(','children: [']]]],
-['Add a red box','Fill the free space.',[['Add «Expanded(child: Container(height: 100, color: Colors.red)),».','Expanded takes the leftover width.',['Expanded(child: Container(height: 100, color: Colors.red)),']]]],
-['Add a wider blue box','Split the space unevenly.',[['Add «Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),».','flex: 2 gets twice the share.',['Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),']]]]],
-[['Row','Horizontal layout'],['Expanded','Shares leftover space'],['flex','Sets the ratio']]));
+[st('Place boxes side by side',
+ "Welcome! You will learn how to share the width of the screen between several boxes.\n\nA «Row» puts its items side by side, from left to right. (A Column does the same from top to bottom.)",
+ "Under the appBar line, type «body: Row(». On the next line, type «),» to close it.",
+ ['body: Row(']),
+st('Make room for the boxes',
+ "A Row keeps its items in a list called «children». A list is written with square brackets.",
+ "Inside «Row(», type «children: [». On the next line, type «],» to close it.",
+ ['children: [']),
+st('Add a red box',
+ "A «Container» is a plain rectangle. You can give it a height and a color. On its own, a Container in a Row has no width, so it would be invisible. Wrapping it in «Expanded» tells it: \"take all the free width\".",
+ "Inside the «children» list, type «Expanded(child: Container(height: 100, color: Colors.red)),».",
+ ['Expanded(child: Container(height: 100, color: Colors.red)),']),
+st('Add a bigger blue box',
+ "When several «Expanded» boxes are in a Row, they share the free width. «flex» is the number of shares a box gets. The default is 1. With «flex: 2», the blue box gets 2 shares, so it is twice as wide as the red one.",
+ "Under the red box, type «Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),».",
+ ['Expanded(flex: 2, child: Container(height: 100, color: Colors.blue)),']),
+st('Add a third box',
+ "A green box with the default share of 1. Now the boxes share the width in the ratio 1 : 2 : 1.",
+ "Under the blue box, type «Expanded(child: Container(height: 100, color: Colors.green)),».",
+ ['Expanded(child: Container(height: 100, color: Colors.green)),'])],
+[['Row','Puts widgets side by side'],['Container','A rectangle with a size and a color'],['Expanded','Takes a share of the free space'],['flex','How many shares a box gets']]));
 
 ACTS.push(mini('act-future','Waiting for data','Async: show a spinner until data arrives.',
 `0|import 'package:flutter/material.dart';
@@ -2696,12 +2873,12 @@ ACTS.push(mini('act-future','Waiting for data','Async: show a spinner until data
 0|void main() => runApp(const MaterialApp(home: LoadPage()));
 0|
 1|Future<String> loadMessage() async {
-1|  await Future.delayed(const Duration(seconds: 2));
-1|  return 'Data loaded';
+2|  await Future.delayed(const Duration(seconds: 2));
+3|  return 'Data loaded';
 1|}
 1|
-1|final message = loadMessage();
-1|
+4|final message = loadMessage();
+4|
 0|class LoadPage extends StatelessWidget {
 0|  const LoadPage({super.key});
 0|
@@ -2709,30 +2886,464 @@ ACTS.push(mini('act-future','Waiting for data','Async: show a spinner until data
 0|  Widget build(BuildContext context) {
 0|    return Scaffold(
 0|      appBar: AppBar(title: const Text('Loading')),
-2|      body: Center(
-2|        child: FutureBuilder<String>(
-2|          future: message,
-2|          builder: (context, snapshot) {
-3|            if (snapshot.connectionState != ConnectionState.done) {
-3|              return const CircularProgressIndicator();
-3|            }
-2|            return Text(snapshot.data ?? '');
-2|          },
-2|        ),
-2|      ),
+5|      body: Center(
+6|        child: FutureBuilder<String>(
+7|          future: message,
+8|          builder: (context, snapshot) {
+10|            if (snapshot.connectionState != ConnectionState.done) {
+10|              return const CircularProgressIndicator();
+10|            }
+9|            return Text(snapshot.data ?? '');
+8|          },
+6|        ),
+5|      ),
 0|    );
 0|  }
 0|}`,
-[['Fake a download','Create a value that arrives later.',[["Create «Future<String> loadMessage() async {» that waits with «await Future.delayed(const Duration(seconds: 2));» and does «return 'Data loaded';».",'async functions can wait without freezing the app.',['Future<String> loadMessage() async {','await Future.delayed(const Duration(seconds: 2));',"return 'Data loaded';"]],['Below it, add «final message = loadMessage();».','Starting it once avoids restarting on rebuilds.',['final message = loadMessage();']]]],
-['Show the result','Rebuild when the data arrives.',[['Add a centered «FutureBuilder<String>(» with «future: message,».','FutureBuilder watches the Future.',['child: FutureBuilder<String>(','future: message,']],["Add «builder: (context, snapshot) {» that does «return Text(snapshot.data ?? '');».",'snapshot carries the result.',['builder: (context, snapshot) {',"return Text(snapshot.data ?? '');"]]]],
-['Add a spinner','Tell the user to wait.',[['Before the return, check «if (snapshot.connectionState != ConnectionState.done) {» and «return const CircularProgressIndicator();».','Show progress until the work is done.',['if (snapshot.connectionState != ConnectionState.done) {','return const CircularProgressIndicator();']]]]],
-[['Future','A value that arrives later'],['async / await','Waits for it'],['FutureBuilder','Rebuilds with the result']]));
+[st('Pretend to download something',
+ "Welcome! In real apps, some data takes time to arrive, like a picture from the internet. You will fake that with a two second wait, and show a spinner while the app waits.\n\nA «Future» is a value that arrives later, like ordering food: you get a receipt now and the meal later. «Future<String>» is a future that will hold a piece of text. «async» marks a function that is allowed to wait.",
+ "Under the «void main()» line, leave one empty line. Then type «Future<String> loadMessage() async {». On the next line, type «}» to close it.",
+ ['Future<String> loadMessage() async {']),
+st('Wait two seconds',
+ "«await» means: wait here until this finishes. «Future.delayed» just waits for a set time, here «Duration(seconds: 2)».",
+ "Inside «loadMessage», type «await Future.delayed(const Duration(seconds: 2));».",
+ ['await Future.delayed(const Duration(seconds: 2));']),
+st('Return the message',
+ "«return» sends the result back to whoever asked. After two seconds, «loadMessage» gives back the text Data loaded.",
+ "Under the await line, type «return 'Data loaded';».",
+ ["return 'Data loaded';"]),
+st('Start loading once',
+ "Calling the function starts the wait. We do it once, outside the screen class, and keep the future in a variable called «message».",
+ "Under the closing «}» of loadMessage, leave one empty line. Then type «final message = loadMessage();».",
+ ['final message = loadMessage();']),
+st('Add a body',
+ "The screen needs somewhere to show the result. «Center» puts it in the middle of the body.",
+ "In LoadPage, under the appBar line, type «body: Center(». On the next line, type «),» to close it.",
+ ['body: Center(']),
+st('Watch the Future',
+ "A «FutureBuilder» is a widget that watches a Future and redraws when it finishes. «<String>» says the future holds text.",
+ "Inside «Center», type «child: FutureBuilder<String>(». On the next line, type «),» to close it.",
+ ['child: FutureBuilder<String>(']),
+st('Say which Future',
+ "The FutureBuilder needs to know which future to watch. Give it the variable from step 4.",
+ "Inside «FutureBuilder<String>(», type «future: message,».",
+ ['future: message,']),
+st('Say what to draw',
+ "«builder» is code that Flutter runs every time the status of the future changes. «snapshot» holds that status, and the result once it has arrived.",
+ "Under «future: message,», type «builder: (context, snapshot) {». On the next line, type «},» to close it.",
+ ['builder: (context, snapshot) {']),
+st('Show the result',
+ "«snapshot.data» is the message once it has arrived. «?? ''» means \"or empty text if it has not arrived yet\".",
+ "Inside «builder», type «return Text(snapshot.data ?? '');».",
+ ["return Text(snapshot.data ?? '');"]),
+st('Show a spinner while waiting',
+ "«snapshot.connectionState» tells if the work is finished. «!=» means \"is not\". So the «if» below reads: \"if the work is not done yet\". A «CircularProgressIndicator» is a spinning circle.",
+ "Above the «return Text(» line, type «if (snapshot.connectionState != ConnectionState.done) {». Inside it, type «return const CircularProgressIndicator();». Then type «}» on its own line.",
+ ['if (snapshot.connectionState != ConnectionState.done) {','return const CircularProgressIndicator();'])],
+[['Future','A value that arrives later'],['async / await','A function that can wait'],['FutureBuilder','Redraws when the future finishes'],['snapshot','The status and result of the future']]));
+
+ACTS.push(mini('act-sunflower','Sunflower','Animation: grow a sunflower seed by seed with a slider.',
+`0|// Copyright 2019 the Dart project authors. All rights reserved.
+0|// Use of this source code is governed by a BSD-style license
+0|// that can be found in the LICENSE file.
+0|
+0|import 'dart:math' as math;
+0|
+0|import 'package:flutter/material.dart';
+0|
+3|const int maxSeeds = 250;
+3|
+0|void main() {
+0|  runApp(const Sunflower());
+0|}
+0|
+0|class Sunflower extends StatefulWidget {
+0|  const Sunflower({super.key});
+0|
+0|  @override
+0|  State<StatefulWidget> createState() {
+0|    return _SunflowerState();
+0|  }
+0|}
+0|
+0|class _SunflowerState extends State<Sunflower> {
+5|  int seeds = maxSeeds ~/ 2;
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+5|    return MaterialApp(
+5|      theme: ThemeData(
+5|        brightness: Brightness.dark,
+5|        appBarTheme: const AppBarTheme(elevation: 2),
+5|      ),
+5|      debugShowCheckedModeBanner: false,
+5|      home: Scaffold(
+5|        appBar: AppBar(title: const Text('Sunflower')),
+6|        body: Center(
+6|          child: Column(
+6|            crossAxisAlignment: CrossAxisAlignment.center,
+6|            children: [
+6|              Expanded(child: SunflowerWidget(seeds)),
+6|              const SizedBox(height: 20),
+6|              Text('Showing \${seeds.round()} seeds'),
+6|              SizedBox(
+6|                width: 300,
+6|                child: Slider(
+6|                  min: 1,
+6|                  max: maxSeeds.toDouble(),
+6|                  value: seeds.toDouble(),
+6|                  onChanged: (val) {
+6|                    setState(() => seeds = val.round());
+6|                  },
+6|                ),
+6|              ),
+6|              const SizedBox(height: 20),
+6|            ],
+6|          ),
+6|        ),
+5|      ),
+5|    );
+0|  }
+0|}
+0|
+0|class SunflowerWidget extends StatelessWidget {
+2|  static const tau = math.pi * 2;
+2|  static const scaleFactor = 1 / 40;
+2|  static const size = 600.0;
+2|  static final phi = (math.sqrt(5) + 1) / 2;
+2|  static final rng = math.Random();
+2|
+0|  final int seeds;
+0|
+0|  const SunflowerWidget(this.seeds, {super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+2|    final seedWidgets = <Widget>[];
+2|
+2|    for (var i = 0; i < seeds; i++) {
+2|      final theta = i * tau / phi;
+2|      final r = math.sqrt(i) * scaleFactor;
+2|
+2|      seedWidgets.add(
+2|        AnimatedAlign(
+2|          key: ValueKey(i),
+2|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
+2|          curve: Curves.easeInOut,
+2|          alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),
+2|          child: const Dot(lit: true),
+2|        ),
+2|      );
+2|    }
+2|
+3|    for (var j = seeds; j < maxSeeds; j++) {
+3|      final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;
+3|      final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;
+3|
+3|      seedWidgets.add(
+3|        AnimatedAlign(
+3|          key: ValueKey(j),
+3|          duration: Duration(milliseconds: rng.nextInt(500) + 250),
+3|          curve: Curves.easeInOut,
+3|          alignment: Alignment(x, y),
+3|          child: const Dot(lit: false),
+3|        ),
+3|      );
+3|    }
+3|
+4|    return FittedBox(
+4|      fit: BoxFit.contain,
+4|      child: SizedBox(
+4|        height: size,
+4|        width: size,
+4|        child: Stack(children: seedWidgets),
+4|      ),
+4|    );
+0|  }
+0|}
+0|
+0|class Dot extends StatelessWidget {
+1|  static const size = 5.0;
+1|  static const radius = 3.0;
+1|
+0|  final bool lit;
+0|
+0|  const Dot({required this.lit, super.key});
+0|
+0|  @override
+0|  Widget build(BuildContext context) {
+1|    return DecoratedBox(
+1|      decoration: BoxDecoration(
+1|        color: lit ? Colors.orange : Colors.grey.shade700,
+1|        borderRadius: BorderRadius.circular(radius),
+1|      ),
+1|      child: const SizedBox(height: size, width: size),
+1|    );
+0|  }
+0|}`,
+[['Draw one seed','A seed is a tiny rounded square. Lit seeds are orange; unlit seeds are grey.',[
+ ['Inside «Dot», add «static const size = 5.0;» and «static const radius = 3.0;».','static const values are fixed numbers shared by every Dot.',['static const size = 5.0;','static const radius = 3.0;']],
+ ['In «build», return a «DecoratedBox(» with «decoration: BoxDecoration(». Set «color: lit ? Colors.orange : Colors.grey.shade700,» and «borderRadius: BorderRadius.circular(radius),».','The ? : picks orange when lit is true and grey when it is false.',['return DecoratedBox(','decoration: BoxDecoration(','color: lit ? Colors.orange : Colors.grey.shade700,','borderRadius: BorderRadius.circular(radius),']],
+ ['Add «child: const SizedBox(height: size, width: size),» to give the box its size.','A DecoratedBox only paints. The SizedBox gives it something to paint on.',['child: const SizedBox(height: size, width: size),']]]],
+['Place the lit seeds','Seeds grow on a spiral. Each one turns by the golden ratio, so they never line up.',[
+ ['Inside «SunflowerWidget», add «static const tau = math.pi * 2;», «static const scaleFactor = 1 / 40;» and «static const size = 600.0;».','tau is one full turn in radians. scaleFactor shrinks the spiral to fit.',['static const tau = math.pi * 2;','static const scaleFactor = 1 / 40;','static const size = 600.0;']],
+ ['Add «static final phi = (math.sqrt(5) + 1) / 2;» and «static final rng = math.Random();».','phi is the golden ratio. rng gives random numbers for the animation timing.',['static final phi = (math.sqrt(5) + 1) / 2;','static final rng = math.Random();']],
+ ['At the top of «build», add «final seedWidgets = <Widget>[];» and start «for (var i = 0; i < seeds; i++) {».','The list collects one widget per seed.',['final seedWidgets = <Widget>[];','for (var i = 0; i < seeds; i++) {']],
+ ['In the loop, add «final theta = i * tau / phi;» and «final r = math.sqrt(i) * scaleFactor;».','theta is the angle and r is the distance from the center. The square root spreads the seeds evenly.',['final theta = i * tau / phi;','final r = math.sqrt(i) * scaleFactor;']],
+ ['Add «seedWidgets.add(» with an «AnimatedAlign(». Give it «key: ValueKey(i),», «duration: Duration(milliseconds: rng.nextInt(500) + 250),» and «curve: Curves.easeInOut,».','AnimatedAlign glides a seed to its new place when seeds changes.',['seedWidgets.add(','AnimatedAlign(','key: ValueKey(i),','duration: Duration(milliseconds: rng.nextInt(500) + 250),','curve: Curves.easeInOut,']],
+ ['Set «alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),» and «child: const Dot(lit: true),». Close the add and the loop.','cos and sin turn angle and distance into x and y. The minus flips y because the screen y axis points down.',['alignment: Alignment(r * math.cos(theta), -1 * r * math.sin(theta)),','child: const Dot(lit: true),']]]],
+['Add the unlit seeds','Seeds that are not shown yet wait on a grey ring around the flower.',[
+ ['Near the top of the file, add «const int maxSeeds = 250;».','The most seeds the flower can ever show.',['const int maxSeeds = 250;']],
+ ['After the first loop, start «for (var j = seeds; j < maxSeeds; j++) {». Add «final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;» and «final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;».','These seeds sit on a circle. The 0.9 keeps the ring near the edge.',['for (var j = seeds; j < maxSeeds; j++) {','final x = math.cos(tau * j / (maxSeeds - 1)) * 0.9;','final y = math.sin(tau * j / (maxSeeds - 1)) * 0.9;']],
+ ['Add a second «seedWidgets.add(» with an «AnimatedAlign(». Use «key: ValueKey(j),», the same «duration» and «curve» as before, «alignment: Alignment(x, y),» and «child: const Dot(lit: false),».','Same animation, but the dot is unlit. Close the add and the loop.',['seedWidgets.add(','AnimatedAlign(','key: ValueKey(j),','duration: Duration(milliseconds: rng.nextInt(500) + 250),','curve: Curves.easeInOut,','alignment: Alignment(x, y),','child: const Dot(lit: false),']]]],
+['Fit it in a box','Return one square canvas that scales to any screen.',[
+ ['After the loops, return a «FittedBox(» with «fit: BoxFit.contain,».','FittedBox shrinks its child so all of it stays visible.',['return FittedBox(','fit: BoxFit.contain,']],
+ ['Set its child to a «SizedBox(» with «height: size,», «width: size,» and «child: Stack(children: seedWidgets),». Close it with «);».','A Stack puts every seed on top of the same square.',['child: SizedBox(','height: size,','width: size,','child: Stack(children: seedWidgets),']]]],
+['Start the app and its state','Keep the seed count in the State and wrap the page in a dark Material app.',[
+ ['In «_SunflowerState», add «int seeds = maxSeeds ~/ 2;».','~/ is integer division. The flower starts with half the seeds lit.',['int seeds = maxSeeds ~/ 2;']],
+ ['In «build», return a «MaterialApp(» with «theme: ThemeData(». Set «brightness: Brightness.dark,» and «appBarTheme: const AppBarTheme(elevation: 2),».','The theme turns the whole app dark.',['return MaterialApp(','theme: ThemeData(','brightness: Brightness.dark,','appBarTheme: const AppBarTheme(elevation: 2),']],
+ ["Add «debugShowCheckedModeBanner: false,», then «home: Scaffold(» with «appBar: AppBar(title: const Text('Sunflower')),».",'Scaffold is the page. AppBar is its title bar.',['debugShowCheckedModeBanner: false,','home: Scaffold(',"appBar: AppBar(title: const Text('Sunflower')),"]]]],
+['Show the flower and a slider','Draw the flower, a label and a slider that changes seeds.',[
+ ['Add «body: Center(» with «child: Column(», «crossAxisAlignment: CrossAxisAlignment.center,» and «children: [».','Center places the Column. The Column stacks flower, label and slider.',['body: Center(','child: Column(','crossAxisAlignment: CrossAxisAlignment.center,','children: [']],
+ ["In children, add «Expanded(child: SunflowerWidget(seeds)),», «const SizedBox(height: 20),» and «Text('Showing ${seeds.round()} seeds'),».",'Expanded gives the flower all the free height. ${...} puts the number inside the text.',['Expanded(child: SunflowerWidget(seeds)),','const SizedBox(height: 20),',"Text('Showing ${seeds.round()} seeds'),"]],
+ ['Add a «SizedBox(» with «width: 300,» and «child: Slider(». Set «min: 1,», «max: maxSeeds.toDouble(),» and «value: seeds.toDouble(),».','A Slider works with doubles, so seeds is converted.',['width: 300,','child: Slider(','min: 1,','max: maxSeeds.toDouble(),','value: seeds.toDouble(),']],
+ ['Add «onChanged: (val) {» that runs «setState(() => seeds = val.round());». Finish with another «const SizedBox(height: 20),» below the slider.','setState rebuilds the page with the new seeds, and each seed glides to its new spot.',['onChanged: (val) {','setState(() => seeds = val.round());','const SizedBox(height: 20),']]]]],
+[['StatefulWidget + setState','Rebuilds when seeds changes'],['AnimatedAlign','Glides each seed to its new place'],['math.sqrt, cos, sin','Place seeds on a golden-angle spiral'],['FittedBox + Stack','Scale one square canvas of layered seeds'],['Slider','Changes seeds from 1 to 250']]));
+
+ACTS.push(mini('act-todo','To-do list','State: add and remove tasks in a list.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: TodoPage()));
+0|
+0|class TodoPage extends StatefulWidget {
+0|  const TodoPage({super.key});
+0|
+0|  @override
+0|  State<TodoPage> createState() => _TodoPageState();
+0|}
+0|
+0|class _TodoPageState extends State<TodoPage> {
+1|  final List<String> tasks = ['Buy milk', 'Learn Flutter'];
+1|  final controller = TextEditingController();
+0|
+2|  void addTask() {
+2|    if (controller.text.isEmpty) return;
+2|    setState(() => tasks.add(controller.text));
+2|    controller.clear();
+2|  }
+2|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('To do')),
+0|      body: Column(
+0|        children: [
+3|          Padding(
+3|            padding: const EdgeInsets.all(12),
+3|            child: Row(
+3|              children: [
+3|                Expanded(child: TextField(controller: controller)),
+3|                IconButton(icon: const Icon(Icons.add), onPressed: addTask),
+3|              ],
+3|            ),
+3|          ),
+4|          Expanded(
+4|            child: ListView.builder(
+4|              itemCount: tasks.length,
+4|              itemBuilder: (context, i) => ListTile(
+4|                title: Text(tasks[i]),
+4|                trailing: IconButton(
+4|                  icon: const Icon(Icons.delete),
+4|                  onPressed: () => setState(() => tasks.removeAt(i)),
+4|                ),
+4|              ),
+4|            ),
+4|          ),
+0|        ],
+0|      ),
+0|    );
+0|  }
+0|}`,
+[['Store the tasks','Keep a list of tasks and a controller that reads the text box.',[
+ ["In «_TodoPageState», add «final List<String> tasks = ['Buy milk', 'Learn Flutter'];».",'A growable list holds the tasks that are shown.',["final List<String> tasks = ['Buy milk', 'Learn Flutter'];"]],
+ ['Add «final controller = TextEditingController();».','A controller lets code read and clear what the user typed.',['final controller = TextEditingController();']]]],
+['Add a task','Write the function that adds the typed text.',[
+ ['Create «void addTask() {» and start with «if (controller.text.isEmpty) return;».','Do nothing when the box is empty.',['void addTask() {','if (controller.text.isEmpty) return;']],
+ ['Add «setState(() => tasks.add(controller.text));» and then «controller.clear();». Close the function.','setState redraws the list. clear empties the box.',['setState(() => tasks.add(controller.text));','controller.clear();']]]],
+['Add the input row','A text box with an add button beside it.',[
+ ['In the Column children, add a «Padding(» with «padding: const EdgeInsets.all(12),» and «child: Row(».','Padding keeps the row away from the screen edge.',['Padding(','padding: const EdgeInsets.all(12),','child: Row(']],
+ ['In the Row, add «children: [» with «Expanded(child: TextField(controller: controller)),».','Expanded makes the text box take the free width.',['children: [','Expanded(child: TextField(controller: controller)),']],
+ ['Add «IconButton(icon: const Icon(Icons.add), onPressed: addTask),».','Pass addTask without parentheses so it runs on tap.',['IconButton(icon: const Icon(Icons.add), onPressed: addTask),']]]],
+['Show the list','Build one row per task, with a delete button.',[
+ ['After the input row, add an «Expanded(» with «child: ListView.builder(» and «itemCount: tasks.length,».','ListView.builder makes rows only as they are needed.',['Expanded(','child: ListView.builder(','itemCount: tasks.length,']],
+ ['Add «itemBuilder: (context, i) => ListTile(» with «title: Text(tasks[i]),».','i is the position of the row in the list.',['itemBuilder: (context, i) => ListTile(','title: Text(tasks[i]),']],
+ ['Add «trailing: IconButton(» with «icon: const Icon(Icons.delete),» and «onPressed: () => setState(() => tasks.removeAt(i)),».','removeAt takes the task out and setState redraws.',['trailing: IconButton(','icon: const Icon(Icons.delete),','onPressed: () => setState(() => tasks.removeAt(i)),']]]]],
+[['List<String>','Holds the tasks'],['TextEditingController','Reads and clears the text box'],['setState','Redraws after the list changes'],['ListView.builder','Builds one row per task'],['removeAt','Deletes a task by position']]));
+
+ACTS.push(mini('act-tip','Tip calculator','Input: work out a tip from a bill and a slider.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: TipPage()));
+0|
+0|class TipPage extends StatefulWidget {
+0|  const TipPage({super.key});
+0|
+0|  @override
+0|  State<TipPage> createState() => _TipPageState();
+0|}
+0|
+0|class _TipPageState extends State<TipPage> {
+1|  double bill = 0;
+1|  double percent = 15;
+1|
+2|  double get tip => bill * percent / 100;
+2|  double get total => bill + tip;
+2|
+0|  @override
+0|  Widget build(BuildContext context) {
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Tip calculator')),
+0|      body: Padding(
+0|        padding: const EdgeInsets.all(16),
+0|        child: Column(
+0|          crossAxisAlignment: CrossAxisAlignment.start,
+0|          children: [
+3|            TextField(
+3|              keyboardType: TextInputType.number,
+3|              decoration: const InputDecoration(labelText: 'Bill amount'),
+3|              onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),
+3|            ),
+3|            const SizedBox(height: 16),
+4|            Text('Tip: \${percent.round()}%'),
+4|            Slider(
+4|              min: 0,
+4|              max: 30,
+4|              divisions: 30,
+4|              value: percent,
+4|              onChanged: (v) => setState(() => percent = v),
+4|            ),
+4|            const SizedBox(height: 16),
+5|            Text('Tip: \${tip.toStringAsFixed(2)}'),
+5|            Text('Total: \${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+0|          ],
+0|        ),
+0|      ),
+0|    );
+0|  }
+0|}`,
+[['Store the numbers','Two values change over time: the bill and the tip percent.',[
+ ['In «_TipPageState», add «double bill = 0;» and «double percent = 15;».','State variables remember values between rebuilds.',['double bill = 0;','double percent = 15;']]]],
+['Calculate','Compute the tip and the total from the state.',[
+ ['Add «double get tip => bill * percent / 100;».','A getter is a calculated value: it recomputes whenever it is read.',['double get tip => bill * percent / 100;']],
+ ['Add «double get total => bill + tip;».','total builds on the tip getter.',['double get total => bill + tip;']]]],
+['Read the bill','A number field that updates bill as the user types.',[
+ ['In children, add a «TextField(» with «keyboardType: TextInputType.number,».','The number keyboard is shown.',['TextField(','keyboardType: TextInputType.number,']],
+ ["Add «decoration: const InputDecoration(labelText: 'Bill amount'),».",'The label floats above the typed text.',["decoration: const InputDecoration(labelText: 'Bill amount'),"]],
+ ['Add «onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),», close the field, then add «const SizedBox(height: 16),».','tryParse gives null for bad text, and ?? 0 turns that into zero.',['onChanged: (v) => setState(() => bill = double.tryParse(v) ?? 0),','const SizedBox(height: 16),']]]],
+['Pick the percent','A slider from 0 to 30 percent.',[
+ ["Add «Text('Tip: ${percent.round()}%'),».",'The label shows the current percent.',["Text('Tip: ${percent.round()}%'),"]],
+ ['Add a «Slider(» with «min: 0,», «max: 30,», «divisions: 30,» and «value: percent,».','divisions makes it snap to whole numbers.',['Slider(','min: 0,','max: 30,','divisions: 30,','value: percent,']],
+ ['Add «onChanged: (v) => setState(() => percent = v),», close the slider, then add another «const SizedBox(height: 16),».','Every drag redraws with the new percent.',['onChanged: (v) => setState(() => percent = v),','const SizedBox(height: 16),']]]],
+['Show the result','Print the tip and the total.',[
+ ["Add «Text('Tip: ${tip.toStringAsFixed(2)}'),».",'toStringAsFixed(2) keeps two decimals.',["Text('Tip: ${tip.toStringAsFixed(2)}'),"]],
+ ["Add «Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),».",'A bigger bold style makes the total stand out.',["Text('Total: ${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),"]]]]],
+[['double get','A value calculated from state'],['TextField onChanged','Reads each change as the user types'],['double.tryParse','Turns text into a number safely'],['Slider','Picks a number in a range'],['toStringAsFixed','Shows a fixed number of decimals']]));
+
+ACTS.push(mini('act-quiz','Quiz','Data: ask questions and keep score.',
+`0|import 'package:flutter/material.dart';
+0|
+0|void main() => runApp(const MaterialApp(home: QuizPage()));
+0|
+1|class Question {
+1|  final String text;
+1|  final List<String> options;
+1|  final int answer;
+1|
+1|  const Question(this.text, this.options, this.answer);
+1|}
+1|
+1|const questions = [
+1|  Question('Which language does Flutter use?', ['Dart', 'Java'], 0),
+1|  Question('What is everything in Flutter?', ['Widget', 'Class'], 0),
+1|  Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),
+1|];
+1|
+0|class QuizPage extends StatefulWidget {
+0|  const QuizPage({super.key});
+0|
+0|  @override
+0|  State<QuizPage> createState() => _QuizPageState();
+0|}
+0|
+0|class _QuizPageState extends State<QuizPage> {
+2|  int index = 0;
+2|  int score = 0;
+2|
+3|  void answer(int choice) {
+3|    setState(() {
+3|      if (choice == questions[index].answer) score++;
+3|      index++;
+3|    });
+3|  }
+3|
+0|  @override
+0|  Widget build(BuildContext context) {
+5|    if (index >= questions.length) {
+5|      return Scaffold(
+5|        body: Center(child: Text('Score: $score of \${questions.length}')),
+5|      );
+5|    }
+4|    final q = questions[index];
+0|    return Scaffold(
+0|      appBar: AppBar(title: const Text('Quiz')),
+0|      body: Center(
+0|        child: Column(
+0|          mainAxisAlignment: MainAxisAlignment.center,
+0|          children: [
+4|            Text(q.text, style: const TextStyle(fontSize: 22)),
+4|            const SizedBox(height: 16),
+4|            for (var i = 0; i < q.options.length; i++)
+4|              Padding(
+4|                padding: const EdgeInsets.all(4),
+4|                child: ElevatedButton(
+4|                  onPressed: () => answer(i),
+4|                  child: Text(q.options[i]),
+4|                ),
+4|              ),
+0|          ],
+0|        ),
+0|      ),
+0|    );
+0|  }
+0|}`,
+[['Write the questions','Describe a question as a small class, then list three of them.',[
+ ['Create «class Question {» with «final String text;», «final List<String> options;» and «final int answer;».','answer is the position of the right option.',['class Question {','final String text;','final List<String> options;','final int answer;']],
+ ['Add «const Question(this.text, this.options, this.answer);» and close the class.','A const constructor lets us build a const list.',['const Question(this.text, this.options, this.answer);']],
+ ["Create «const questions = [» with «Question('Which language does Flutter use?', ['Dart', 'Java'], 0),», «Question('What is everything in Flutter?', ['Widget', 'Class'], 0),» and «Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),». Close it with «];».",'The last number says which option is right, counting from 0.',['const questions = [',"Question('Which language does Flutter use?', ['Dart', 'Java'], 0),","Question('What is everything in Flutter?', ['Widget', 'Class'], 0),","Question('Which widget can change its look?', ['Stateless', 'Stateful'], 1),"]]]],
+['Track progress','Remember which question is showing and the score.',[
+ ['In «_QuizPageState», add «int index = 0;» and «int score = 0;».','index is the question number, starting at zero.',['int index = 0;','int score = 0;']]]],
+['Handle an answer','Check the choice, add a point if it is right, and move on.',[
+ ['Create «void answer(int choice) {» that calls «setState(() {».','Both changes must happen inside setState.',['void answer(int choice) {','setState(() {']],
+ ['Inside, add «if (choice == questions[index].answer) score++;» and «index++;». Close «});» and the function.','The score only goes up for a right answer.',['if (choice == questions[index].answer) score++;','index++;']]]],
+['Show a question','Display the text and one button per option.',[
+ ['At the top of «build», add «final q = questions[index];».','q is the current question.',['final q = questions[index];']],
+ ['In the Column children, add «Text(q.text, style: const TextStyle(fontSize: 22)),» and «const SizedBox(height: 16),».','The question sits above the buttons.',['Text(q.text, style: const TextStyle(fontSize: 22)),','const SizedBox(height: 16),']],
+ ['Add «for (var i = 0; i < q.options.length; i++)» followed by a «Padding(» with «padding: const EdgeInsets.all(4),».','A for inside a list makes one child per option.',['for (var i = 0; i < q.options.length; i++)','Padding(','padding: const EdgeInsets.all(4),']],
+ ['Set the child to «ElevatedButton(» with «onPressed: () => answer(i),» and «child: Text(q.options[i]),».','() => answer(i) remembers which button was pressed.',['child: ElevatedButton(','onPressed: () => answer(i),','child: Text(q.options[i]),']]]],
+['Show the score','When the questions run out, show the final score.',[
+ ['Above «final q», add «if (index >= questions.length) {».','When index passes the last question, the quiz is over.',['if (index >= questions.length) {']],
+ ["Inside, add «return Scaffold(» with «body: Center(child: Text('Score: $score of ${questions.length}')),». Close the Scaffold and the if.",'Returning early means the question code below never runs with a bad index.',['return Scaffold(',"body: Center(child: Text('Score: $score of ${questions.length}')),"]]]]],
+[['class Question','Groups a question, its options and its answer'],['const list','Holds the quiz data'],['setState','Updates index and score together'],['for inside a list','Makes one button per option'],['early return','Shows the score at the end']]));
+
+var LEVEL={fcl:'medium','act-todo':'medium','act-tip':'medium','act-quiz':'medium','act-sunflower':'hard'},RANK={easy:0,medium:1,hard:2};
+ACTS.forEach(function(a){a.level=LEVEL[a.key]||'easy'});
+ACTS=ACTS.map(function(a,i){return [a,i]}).sort(function(x,y){return RANK[x[0].level]-RANK[y[0].level]||(x[0].key==='fcl')-(y[0].key==='fcl')||x[1]-y[1]}).map(function(x){return x[0]});
 var $=function(i){return document.getElementById('ac-'+i)},A,cur,done,saved,marks=[],ta=$('code');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function rich(s){return s.split(/[«»]/).map(function(p,i){return i%2?'<code>'+dartHi(p)+'</code>':esc(p)}).join('')}
+function rich(s){return s.split(/[«»]/).map(function(p,i){if(i%2)return p.indexOf('\n')>=0?'<pre class="ac-ex">'+p.split('\n').map(dartHi).join('\n')+'</pre>':'<code>'+dartHi(p)+'</code>';return esc(p).replace(/\n/g,'<br>')}).join('')}
 function store(){try{localStorage.setItem(A.key+'-done',JSON.stringify(done));localStorage.setItem(A.key+'-code',JSON.stringify(saved));localStorage.setItem(A.key+'-cur',cur)}catch(e){}}
 function paint(){$('hl').innerHTML=ta.value.split('\n').map(function(t,i){return '<span class="ln'+(marks[i]?' hl':'')+'"><i>'+(i+1)+'</i>'+(dartHi(t)||' ')+'</span>'}).join('');ta.scrollTop=ta.scrollLeft=0}
-function steps(){$('steps').innerHTML=A.labs.map(function(l,i){var t='Part '+(i+1)+': '+l[0]+(done[i]?' (finished)':'');return '<button data-i="'+i+'" class="'+(done[i]?'ok':'')+'"'+(i===cur?' aria-current="step"':'')+' title="'+t+'" aria-label="'+t+'">'+(i+1)+'</button>'}).join('')}
+function steps(){$('steps').innerHTML=A.labs.map(function(l,i){var t='Step '+(i+1)+': '+l[0]+(done[i]?' (finished)':'');return '<button data-i="'+i+'" class="'+(done[i]?'ok':'')+'"'+(i===cur?' aria-current="step"':'')+' title="'+t+'" aria-label="'+t+'">'+(i+1)+'</button>'}).join('')}
 /* phone preview: [first part, last part, x, y, w, h, colour, text, css, tappable]; t counts taps */
 var tap=0,PV={
 fcl:{cap:['Import only: nothing on screen yet','main() starts the app: nothing visible yet','The root widget has nothing to draw yet','MaterialApp wraps the app: still blank','Theme colours are set, ready for later','The home screen is chosen (built next)','The screen widget exists but draws nothing','The counter value is stored, not shown yet','Scaffold: the page','AppBar added','Label and number added','Floating button added','Finished: tap + to count'],
@@ -2746,10 +3357,70 @@ fcl:{cap:['Import only: nothing on screen yet','main() starts the app: nothing v
 var bar=function(t){return [0,99,0,0,200,56,'#eee8f6',t]};
 var row=function(y,t){return [2,99,0,y,200,48,'#f7f2fa',t,'justify-content:flex-start;padding-left:44px']};
 var cart=function(y){return [3,99,10,y+12,24,24,'','🛒']};
-PV['act-list']={cap:['Items are stored, not shown yet','One row per item','Icons added','Finished list'],el:[bar('Shopping'),row(60,'Milk'),row(112,'Eggs'),row(164,'Bread'),cart(60),cart(112),cart(164)]};
-PV['act-form']={cap:['Text field added','Greet button added','Greeting text added','Finished: tap Greet'],el:[bar('Greeting'),[1,99,15,75,170,40,'#fff','Maya','border-bottom:2px solid #6750a4'],[2,99,55,130,90,36,'#eaddff','Greet','border-radius:18px',1],[3,99,20,180,160,30,'',function(t){return t?'Hello, Maya':'Hello, '}]]};
-PV['act-flex']={cap:['An empty Row: nothing visible','Red box fills the row','Blue box gets twice the width','Finished layout'],el:[bar('Boxes'),[1,1,0,168,200,100,'','Row','border:2px dashed #0f766e'],[2,2,0,168,200,100,'#f44336',''],[3,99,0,168,67,100,'#f44336',''],[3,99,67,168,133,100,'#2196f3','']]};
-PV['act-future']={cap:['The Future is ready, nothing shown yet','Text appears when data arrives','Spinner shows while waiting','Finished: tap to finish loading'],el:[bar('Loading'),[2,2,30,175,140,30,'','Data loaded'],[3,99,30,160,140,60,'',function(t){return t%2?'Data loaded':'◌ Loading…'},'',1]]};
+PV['act-sunflower']={cap:['A Dot on its own: lit (orange) and unlit (grey)','Lit seeds on a spiral (this widget drawn on its own)','Unlit seeds added on a ring (widget on its own)','FittedBox scales the canvas to fit (widget on its own)','Dark theme and app bar added: the body is still empty','Finished: tap the slider to change the seed count','Finished: tap the slider to change the seed count'],el:(function(){
+ var cx=100,cy=173,E=[[0,99,0,0,200,380,'#121212','']],
+  cnt=function(t,n){return n<6?30:[30,45,15,60][t%4]},
+  O='border-radius:50%;outline:none';
+ E.push([1,1,56,170,28,28,'#ff9800','',O],[1,1,116,170,28,28,'#616161','',O],[1,1,35,206,70,20,'','lit: true','color:#fff;font-size:11px'],[1,1,95,206,70,20,'','lit: false','color:#fff;font-size:11px']);
+ [[2,4],[6,99]].forEach(function(r){for(var i=0;i<60;i++)(function(i){var th=i*2.39996,rr=Math.sqrt(i)*4.6;
+  E.push([r[0],r[1],cx+rr*Math.cos(th)-2,cy-rr*Math.sin(th)-2,4,4,function(t,n){return i<cnt(t,n)?'#ff9800':'transparent'},'',O])})(i)});
+ [[3,4],[6,99]].forEach(function(r){for(var k=0;k<28;k++)(function(k){var a=2*Math.PI*k/27;
+  E.push([r[0],r[1],cx+80*Math.cos(a)-2,cy+80*Math.sin(a)-2,4,4,function(t,n){return k>=Math.round(28*cnt(t,n)/60)?'#757575':'transparent'},'',O])})(k)});
+ E.push([5,99,0,0,200,56,'#1f1f1f','Sunflower','color:#fff;font-weight:700;font-size:15px'],
+  [6,99,20,268,160,22,'',function(t){return 'Showing '+[125,188,63,250][t%4]+' seeds'},'color:#fff;font-size:12px'],
+  [6,99,25,300,150,28,'',function(t){var p=Math.round([30,45,15,60][t%4]/60*100)*1.5;
+   return '<span style="position:absolute;left:0;top:12px;width:150px;height:4px;border-radius:2px;background:#555"></span><span style="position:absolute;left:0;top:12px;width:'+p+'px;height:4px;border-radius:2px;background:#bb86fc"></span><span style="position:absolute;left:'+(p-7)+'px;top:7px;width:14px;height:14px;border-radius:50%;background:#bb86fc"></span>'},'',1]);
+ return E})()};
+PV['act-todo']={cap:['Tasks and a controller are stored: nothing visible yet','addTask is ready but no button calls it yet','Input row added: the + button is not wired to the list yet','Finished: tap + to add a task','Finished: tap + to add a task'],el:[bar('To do'),
+ [3,99,10,70,134,36,'#fff','New task','border-bottom:2px solid #6750a4;color:#78909c;justify-content:flex-start;padding-left:4px'],
+ [3,99,150,70,40,36,'#eaddff','+','border-radius:18px;font-size:20px',1],
+ row(116,'Buy milk'),row(164,'Learn Flutter'),
+ [4,99,0,212,200,48,function(t){return t%2?'#f7f2fa':'transparent'},function(t){return t%2?'New task':''},'justify-content:flex-start;padding-left:44px;outline:none'],
+ [4,99,12,128,24,24,'','🗑'],[4,99,12,176,24,24,'','🗑'],[4,99,12,224,24,24,'',function(t){return t%2?'🗑':''}]]};
+PV['act-tip']=(function(){var P=function(t){return [15,20,10][t%3]};
+ return {cap:['Bill and percent are stored: nothing visible yet','Tip and total are calculated: nothing visible yet','Bill field added','Tip slider added: tap it to change the percent','Finished: tap the slider to change the tip','Finished: tap the slider to change the tip'],el:[bar('Tip calculator'),
+ [3,99,16,72,168,44,'#fff','Bill amount: 100','border-bottom:2px solid #6750a4;color:#455a64;justify-content:flex-start;padding-left:8px'],
+ [4,99,16,132,168,22,'',function(t){return 'Tip: '+P(t)+'%'},'justify-content:flex-start;font-weight:700'],
+ [4,99,16,160,168,28,'',function(t){var x=P(t)/30*168;return '<span style="position:absolute;left:0;top:12px;width:168px;height:4px;border-radius:2px;background:#cfd8dc"></span><span style="position:absolute;left:0;top:12px;width:'+x+'px;height:4px;border-radius:2px;background:#6750a4"></span><span style="position:absolute;left:'+(x-7)+'px;top:7px;width:14px;height:14px;border-radius:50%;background:#6750a4"></span>'},'',1],
+ [5,99,16,214,168,24,'',function(t){return 'Tip: '+P(t).toFixed(2)},'justify-content:flex-start'],
+ [5,99,16,244,168,34,'',function(t){return 'Total: '+(100+P(t)).toFixed(2)},'justify-content:flex-start;font-size:20px;font-weight:800']]}})();
+PV['act-quiz']=(function(){var Q=[['Which language does Flutter use?','Dart','Java'],['What is everything in Flutter?','Widget','Class'],['Which widget can change its look?','Stateless','Stateful']],
+ I=function(t,n){return (n>=5?t%4:t%3)%3},end=function(t,n){return n>=5&&t%4===3};
+ return {cap:['Question class and list created: nothing visible yet','index and score are stored: nothing visible yet','answer() is ready but no button calls it yet','A question with answer buttons: tap a button to move on','Finished: answer all three, then see your score','Finished: answer all three, then see your score'],el:[bar('Quiz'),
+ [4,99,10,90,180,60,'',function(t,n){return Q[I(t,n)][0]},'font-size:17px;font-weight:700'],
+ [4,99,40,160,120,34,'#eaddff',function(t,n){return Q[I(t,n)][1]},'border-radius:17px',1],
+ [4,99,40,204,120,34,'#eaddff',function(t,n){return Q[I(t,n)][2]},'border-radius:17px',1],
+ [5,99,0,56,200,324,function(t,n){return end(t,n)?'#fff':'transparent'},function(t,n){return end(t,n)?'Score: 3 of 3':''},'font-size:22px;font-weight:800;outline:none',1]]}})();
+PV['act-profile']={cap:['Center added (dashed outline): nothing inside it yet','A Column (dashed outline) sits inside the Center','The Column is set to the middle, up and down','The children list is ready: it is still empty','The picture is added','A gap is added under the picture','The name is added','The description is added','Finished screen'],el:[bar('Profile'),
+ [1,1,20,70,160,290,'','Center','border:2px dashed #d97706;color:#d97706'],
+ [2,4,30,70,140,290,'','Column','border:2px dashed #0f766e;color:#0f766e'],
+ [5,99,68,130,64,64,'#d0bcff','☺','border-radius:50%;font-size:34px'],
+ [6,6,84,196,32,18,'','gap','border:1px dashed #78909c;color:#78909c;font-size:9px'],
+ [7,99,20,215,160,30,'','Your Name','font-size:20px;font-weight:800'],
+ [8,99,20,246,160,22,'','Flutter learner']]};
+PV['act-switch']={cap:['isOn is stored: nothing visible changes','A Center is added: still empty','A Switch appears in the middle','The switch follows isOn (it starts off)','onChanged is ready: it does nothing yet','setState is ready: it does nothing yet','The switch now flips when you tap it','The background follows isOn: tap the switch','Finished: tap the switch'],el:[
+ [8,99,0,0,200,380,function(t){return t%2?'#ffc107':'#607d8b'},'','outline:none'],
+ [3,99,70,175,60,30,'#eceff1',function(t,n){return n>=7&&t%2?'○ ●':'● ○'},'border-radius:15px',1]]};
+PV['act-nav']={cap:['The Details page now exists (nothing opens it yet)','It has a build method (nothing drawn yet)','A bare Scaffold: no title or body yet','The Details title bar is added','A Center is added: still empty','A button shape is added (no label yet)','The button says Go back','onPressed is ready: it does nothing yet','Go back is wired up (you cannot reach this page yet)','Back on the Home page: an empty Center is added','The Open details button is added','onPressed is ready on the Home button','push is ready: it needs to know which page','Finished: tap the button to move between pages','Finished: tap the button to move between pages'],el:[
+ [0,99,0,0,200,56,'#eee8f6',function(t,n){return n>=14?(t%2?'Details':'Home'):n>=10?'Home':n>=4?'Details':n>=3?'':'Home'}],
+ [6,9,35,170,130,40,'#eaddff',function(t,n){return n>=7?'Go back':''},'border-radius:20px'],
+ [11,99,35,170,130,40,'#eaddff',function(t,n){return n>=14&&t%2?'Go back':'Open details'},'border-radius:20px',1]]};
+PV['act-list']={cap:['The items are stored: nothing on screen yet','A scrolling list is added: no rows yet','It knows there are 3 rows','The row builder is ready','Each row is a ListTile: still empty','Each row shows its item name','An icon is added to every row','Finished list'],el:[bar('Shopping'),
+ [6,99,0,60,200,48,'#f7f2fa','Milk','justify-content:flex-start;padding-left:44px'],
+ [6,99,0,112,200,48,'#f7f2fa','Eggs','justify-content:flex-start;padding-left:44px'],
+ [6,99,0,164,200,48,'#f7f2fa','Bread','justify-content:flex-start;padding-left:44px'],
+ [7,99,10,72,24,24,'','🛒'],[7,99,10,124,24,24,'','🛒'],[7,99,10,176,24,24,'','🛒']]};
+PV['act-form']={cap:['The controller is stored: nothing visible yet','A text box is added','The name variable is stored: nothing visible yet','A button is added (no label yet)','The button says Greet','onPressed is ready: it does nothing yet','setState is ready: it does nothing yet','The typed text is saved (not shown yet)','Finished: tap Greet','Finished: tap Greet'],el:[bar('Greeting'),
+ [2,99,15,75,170,40,'#fff','Maya','border-bottom:2px solid #6750a4'],
+ [4,99,55,130,90,36,'#eaddff',function(t,n){return n>=5?'Greet':''},'border-radius:18px',1],
+ [9,99,20,180,160,30,'',function(t){return t?'Hello, Maya':'Hello, '}]]};
+PV['act-flex']={cap:['A Row (dashed outline): nothing inside yet','The children list is ready: still empty','The red box fills the whole row','The blue box gets twice the width of the red one','Three boxes share the width 1 : 2 : 1','Finished layout'],el:[bar('Boxes'),
+ [1,2,0,168,200,100,'','Row','border:2px dashed #0f766e;color:#0f766e'],
+ [3,3,0,168,200,100,'#f44336',''],
+ [4,4,0,168,67,100,'#f44336',''],[4,4,67,168,133,100,'#2196f3',''],
+ [5,99,0,168,50,100,'#f44336',''],[5,99,50,168,100,100,'#2196f3',''],[5,99,150,168,50,100,'#4caf50','']]};
+PV['act-future']={cap:['The Future function exists: nothing runs yet','It waits two seconds','It returns the message','Loading starts once','An empty Center is added','FutureBuilder is added: nothing to draw yet','It watches message','builder is ready: it draws nothing yet','The text appears when the data arrives (tap = two seconds pass)','A spinner shows while waiting: tap to finish loading','Finished: tap to finish loading'],el:[bar('Loading'),
+ [9,99,30,160,140,60,'',function(t,n){var done=t%2;return n>=10?(done?'Data loaded':'◌ Loading…'):(done?'Data loaded':'')},'',1]]};
 function phone(){var p=PV[A.key],n=cur+1,box=$('phone');if(!p){box.innerHTML='';return}
  box.innerHTML='<div class="ac-ph">'+p.el.filter(function(e){return n>=e[0]&&n<=e[1]}).map(function(e){var v=function(x){return typeof x==='function'?x(tap,n):x};
   return '<div class="'+(e[0]===n?'new ':'')+(e[9]?'tap':'')+'" style="left:'+e[2]+'px;top:'+e[3]+'px;width:'+e[4]+'px;height:'+e[5]+'px;background:'+v(e[6])+';'+(e[8]||'')+'">'+v(e[7])+'</div>'}).join('')+'</div><p class="ac-cap">'+p.cap[cur]+'</p>';
@@ -2768,7 +3439,7 @@ function term(src,br,ok){var err=[];
  if(ok&&err.length)out+='\nYour tasks are correct. Later parts add what is missing.';
  return '<div class="ac-term">'+out+'</div>'}
 function show(i){cur=i;marks=[];var l=A.labs[i],last=!l[2].length;
- $('ins').innerHTML='<h3>'+l[0]+'</h3><p>'+rich(l[1])+'</p>'+(last?'<div class="tw">'+A.review+'</div>':'<ol>'+l[2].map(function(s){return '<li>'+rich(s[0])+'<div class="ac-why">Why: '+esc(s[1])+'</div></li>'}).join('')+'</ol>');
+ $('ins').innerHTML='<h3>'+(last?'':'Step '+(i+1)+': ')+l[0]+'</h3><div class="ac-p">'+rich(l[1])+'</div>'+(last?'<div class="tw">'+A.review+'</div>':'<div class="ac-do">Your turn</div><ol>'+l[2].map(function(s){return '<li>'+rich(s[0])+(s[1]?'<div class="ac-why">Why: '+esc(s[1])+'</div>':'')+'</li>'}).join('')+'</ol>');
  ta.value=last?A.file(i):(saved[i]!=null?saved[i]:A.file(i));ta.readOnly=last;
  $('chk').hidden=$('sol').hidden=$('rst').hidden=last;
  $('con').textContent=last?'Run the finished code with flutter run.':'Results appear here after you check your code.';
@@ -2816,7 +3487,7 @@ function menu(){$('play').hidden=true;$('pick').hidden=false;$('pick').innerHTML
  ACTS.forEach(function(a,k){var n=0,total=a.labs.length;
   try{var o=JSON.parse(localStorage.getItem(a.key+'-done')||'{}');n=Object.keys(o).filter(function(x){return o[x]}).length}catch(e){}
   var b=document.createElement('button');b.className='card';
-  b.innerHTML='<h3>'+(k+1)+'. '+a.name+'</h3><span>'+a.desc+'</span><progress max="'+total+'" value="'+n+'"></progress><span>'+n+' of '+total+' parts finished</span>';
+  b.innerHTML='<em class="ac-lv '+a.level+'">'+a.level+'</em><h3>'+(k+1)+'. '+a.name+'</h3><span>'+a.desc+'</span><progress max="'+total+'" value="'+n+'"></progress><span>'+n+' of '+total+' steps finished</span>';
   b.onclick=function(){load(k)};$('pick').appendChild(b)})}
 $('back').onclick=menu;
 var ICON={side:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M5.5 8h2M5.5 11h2"/>',
