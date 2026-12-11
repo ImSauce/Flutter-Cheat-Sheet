@@ -65,7 +65,8 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:10px;
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;min-width:0}
 .card>p{color:var(--mute)}
 .demo{background:var(--stage);border-radius:10px;padding:12px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .3s}
-.card details{margin-top:auto;padding-top:12px}
+.card details{margin-top:0;padding-top:12px}
+.card{align-self:start}
 .bx{background:var(--blue);color:var(--onblue);border-radius:6px;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .bx.o{background:#c9482a;color:#fff}.bx.g{background:#1d7a4d;color:#fff}
 .row{display:flex;gap:6px}.col{display:flex;flex-direction:column;gap:6px}
@@ -521,6 +522,61 @@ header .tabs{flex-wrap:wrap}
 #ac-con{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
 #ac-con .p{color:#2e9e64}#ac-con .f{color:var(--c5)}
 @media(max-width:860px){#activities .ac-out{height:320px}}
+/* ===== Demonstrate (widgets tab) ===== */
+.dm-btn{align-self:flex-start;margin-top:10px;padding:6px 14px;border-radius:99px;border:1px solid var(--blue);color:var(--blue);background:var(--surface);font-weight:600;font-size:.9rem;transition:background .15s,color .15s}
+.dm-btn:hover{background:var(--blue);color:var(--onblue)}
+.dm{position:fixed;inset:0;z-index:2000;background:var(--bg);overflow:auto}
+.dm-in{max-width:1300px;margin:0 auto;padding:18px 20px 48px}
+.dm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dm-top h2{margin:0}.dm-top div{display:flex;gap:8px}
+.dm-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.dm-left{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
+.dm-stage{display:flex;justify-content:center;padding:22px 10px;border-radius:14px;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 68%)}
+.dm-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dm-ctl .bd-seg{margin-bottom:6px}
+.dm-g3{display:grid!important;grid-template-columns:repeat(3,40px)}
+.dm-code{padding:0;overflow:hidden}
+.dm-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:8px 12px;background:var(--code);color:var(--codeink);border-bottom:1px solid #263a4b;font:600 .8rem "JetBrains Mono",monospace}
+#dm-code{margin:0;padding:12px 0;border-radius:0;max-height:540px;overflow:auto;display:grid;grid-template-columns:minmax(max-content,1fr);align-content:start;position:relative}
+.dl{display:block;white-space:pre;padding-right:14px}
+.dl i{display:inline-block;width:34px;text-align:right;margin-right:12px;color:#5d7487;font-style:normal;user-select:none}
+.dl.new{background:rgba(255,210,63,.18);box-shadow:inset 3px 0 #ffd23f}
+#dm-screen{display:flex;flex-direction:column}
+.dm-appbar{height:52px;flex:none;display:flex;align-items:center;padding:0 16px;background:#E3E8F4;color:#1d2b36;font:600 16px system-ui}
+#dm-screen.nobar .dm-appbar{display:none}
+.dm-body{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.dm-bx{display:flex;align-items:center;justify-content:center;box-sizing:border-box;color:#1d2b36;font:600 13px system-ui;border-radius:2px;overflow:hidden}
+.dm-fx{display:flex;position:relative;background:#ECEFF1;box-sizing:border-box}
+.dm-ovf{position:absolute;z-index:3;pointer-events:none;background:repeating-linear-gradient(-45deg,#e6c34a 0 7px,#37474f 7px 14px);opacity:.85}
+.dm-ovf.x{top:0;bottom:0;right:0;width:8px}.dm-ovf.y{left:0;right:0;bottom:0;height:8px}
+.dm-mid{height:100%;display:flex;align-items:center;justify-content:center}
+.dm-mg{display:flex;background:repeating-linear-gradient(45deg,rgba(217,138,108,.2) 0 6px,rgba(217,138,108,.08) 6px 12px);outline:1px dashed rgba(190,110,80,.8);outline-offset:-1px}
+.dm-ct{display:flex;overflow:hidden}
+.dm-chd{background:rgba(255,255,255,.8);padding:6px 10px;border-radius:2px;font-size:13px;color:#1d2b36;white-space:nowrap}
+.dm-pd{background:repeating-linear-gradient(45deg,rgba(77,182,172,.28) 0 6px,rgba(77,182,172,.12) 6px 12px);outline:1px dashed #26A69A;outline-offset:-1px}
+.dm-gap{align-self:stretch;display:flex;align-items:center;justify-content:center;font:600 11px system-ui;color:#4a6072;background:repeating-linear-gradient(45deg,rgba(144,164,174,.3) 0 6px,rgba(144,164,174,.12) 6px 12px)}
+.dm-slot{display:flex;min-width:0}.dm-slot.fx{outline:1px dashed #78909c;outline-offset:-1px}
+.dm-stk{position:relative;width:200px;height:200px;outline:1px dashed #b0bec5}
+.dm-li{height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #e0e6ea;flex:none;color:#1d2b36}
+.dm-img{display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:linear-gradient(135deg,#cfd8dc,#eceff1);color:#546e7a;font:600 12px system-ui;border:1px solid #b0bec5}
+.dm-card{position:relative;overflow:hidden;margin:4px;border-radius:12px;background:#fff;color:#1d2b36}
+.dm-card[data-tap]{cursor:pointer}
+.dm-lt2{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:56px}
+.dm-av{width:40px;height:40px;border-radius:50%;background:#C5CAE9;color:#283593;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.dm-tt{flex:1;display:flex;flex-direction:column;line-height:1.3}.dm-tt small{color:#607d8b;font-size:13px}.dm-chv{color:#607d8b;font-size:22px}
+.dm-rip{position:absolute;border-radius:50%;background:rgba(92,107,192,.3);pointer-events:none;animation:rip .7s ease-out forwards}
+.dm-col16{padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dm-fld{align-self:stretch;padding:8px 12px 6px;box-sizing:border-box}
+.dm-fld.o{border:1px solid #78909c;border-radius:4px}.dm-fld.u{border-bottom:1px solid #78909c;background:#f3f5f7}
+.dm-fld label{display:block;font-size:12px;color:#546e7a}
+.dm-fld input{display:block;width:100%;border:0;outline:0;background:transparent;font:16px system-ui;color:#1d2b36;padding:2px 0}
+.dm-fld:focus-within{border-color:#5C6BC0;box-shadow:0 0 0 1px #5C6BC0}
+.dm-bt{padding:10px 24px;border-radius:20px;font:600 14px system-ui;color:#3949AB;transition:transform .15s}
+.dm-b1{background:#F1F3FA;box-shadow:0 1px 3px rgba(0,0,0,.3)}.dm-b2{background:#5C6BC0;color:#fff}.dm-b3{border:1px solid #9FA8DA}
+.dm-bt:disabled{background:rgba(0,0,0,.08);color:rgba(0,0,0,.38);box-shadow:none;border-color:transparent;cursor:not-allowed}
+.dm-us{position:absolute;left:0;right:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;font:600 10px system-ui;color:#fff;background:repeating-linear-gradient(45deg,rgba(38,50,56,.62) 0 6px,rgba(38,50,56,.5) 6px 12px)}
+.dm-us.t{top:0;height:34px}.dm-us.b{bottom:0;height:22px}
+@media(max-width:900px){.dm-grid{grid-template-columns:minmax(0,1fr)}.dm-left{position:static}}
 </style>
 </head>
 <body>
@@ -667,6 +723,50 @@ ElevatedButton(
 <pre>SafeArea(
   child: SingleChildScrollView(
     child: Column(children: [ /* ... */ ])))</pre></div>
+  <div class="card"><h3>Scaffold</h3><p>The page frame: top bar, body, floating button, bottom tabs, drawer.</p>
+    <div class="demo"><div class="frame" style="width:150px;height:96px;display:flex;flex-direction:column;justify-content:space-between"><div class="bx">appBar</div><div class="bx">body</div></div></div>
+<pre>Scaffold(
+  appBar: AppBar(title: Text('Home')),
+  body: Center(child: Text('Hi')),
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {}, child: Icon(Icons.add)),
+)</pre></div>
+
+  <div class="card"><h3>Wrap</h3><p>Like a Row, but continues on the next line instead of overflowing.</p>
+    <div class="demo"><div class="row" style="width:150px;flex-wrap:wrap;gap:6px"><div class="bx">1</div><div class="bx">2</div><div class="bx">3</div><div class="bx">4</div><div class="bx">5</div></div></div>
+<pre>Wrap(
+  spacing: 8,
+  runSpacing: 8,
+  children: [chip1, chip2, chip3],
+)</pre></div>
+
+  <div class="card"><h3>GridView</h3><p>A scrolling grid with a fixed number of columns.</p>
+    <div class="demo"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:150px"><div class="bx">1</div><div class="bx">2</div><div class="bx">3</div><div class="bx">4</div><div class="bx">5</div><div class="bx">6</div></div></div>
+<pre>GridView.count(
+  crossAxisCount: 3,
+  mainAxisSpacing: 8,
+  crossAxisSpacing: 8,
+  children: [a, b, c, d, e, f],
+)</pre></div>
+
+  <div class="card"><h3>AspectRatio / ClipRRect</h3><p>Keep a width : height ratio. Round the corners of a child.</p>
+    <div class="demo"><div class="bx" style="width:140px;height:79px;border-radius:12px">16 : 9</div></div>
+<pre>ClipRRect(
+  borderRadius: BorderRadius.circular(16),
+  child: AspectRatio(
+    aspectRatio: 16 / 9,
+    child: Image.network(url, fit: BoxFit.cover)),
+)</pre></div>
+
+  <div class="card"><h3>Spacer / Divider</h3><p>Fill free space, or draw a thin line between children.</p>
+    <div class="demo"><div class="col" style="width:120px;height:110px;justify-content:space-between"><div class="bx">A</div><div style="border-top:1px solid var(--c5)"></div><div class="bx">B</div></div></div>
+<pre>Column(children: [
+  Text('A'),
+  Divider(),
+  Spacer(),      // pushes B to the bottom
+  Text('B'),
+])</pre></div>
+
 </div>
 <h2>Which widget do I need?</h2>
 <div class="tw"><table>
@@ -4258,6 +4358,317 @@ pal.addEventListener('pointerleave',hide);pal.addEventListener('pointerdown',hid
 restore();
 refresh(true);
 [].forEach.call(document.querySelectorAll('#builder select.bd-act'),function(x){x._sync&&x._sync()});
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var PAL=[['Colors.indigo.shade200','#9FA8DA'],['Colors.teal.shade200','#80CBC4'],['Colors.orange.shade200','#FFCC80'],['Colors.purple.shade100','#E1BEE7'],['Colors.lightBlue.shade200','#81D4FA']],BGC='Colors.blueGrey.shade50';
+function bx(i,w,h,x,t,nk){return '<div class="dm-bx"'+(nk?'':' data-k="b'+i+'"')+' style="'+(w==null?'':'width:'+w+'px;')+(h==null?'':'height:'+h+'px;')+'background:'+PAL[i%5][1]+';'+(x||'')+'">'+esc(t==null?i+1:t)+'</div>'}
+function B(i,w,h,l){return "Box('"+(l==null?i+1:l)+"'"+(w!=null?', width: '+w:'')+(h!=null?', height: '+h:'')+', color: '+PAL[i%5][0]+')'}
+function cl(a){return a.filter(function(x){return x!=null&&x!==false})}
+function wrap(nm,l){var r=[nm+'(','  child: '+l[0]],i;for(i=1;i<l.length;i++)r.push('  '+l[i]);r[r.length-1]+=',';r.push(')');return r}
+var JC={start:'flex-start',center:'center',end:'flex-end',spaceBetween:'space-between',spaceAround:'space-around',spaceEvenly:'space-evenly',stretch:'stretch'},
+MA=['start','center','end','spaceBetween','spaceAround','spaceEvenly'],CA=['start','center','end','stretch'],
+MW={start:'Children are packed at the start.',center:'Free space is split equally before and after the group.',end:'Children are packed at the end.',spaceBetween:'All free space goes between the children.',spaceAround:'Free space surrounds every child (half of it at each edge).',spaceEvenly:'The gaps between children and at both edges are identical.'};
+
+function flexDef(row){
+ var H=[56,88,40,72,64],Wd=[96,150,70,120,100],T=row?'Row':'Column';
+ function ms(s){return row?(s.big?90:48):(s.big?190:44)}
+ return{title:T,box:1,
+ intro:row?'Children go left to right. The main axis is horizontal, the cross axis is vertical.':'Children go top to bottom. The main axis is vertical, the cross axis is horizontal.',
+ init:function(){return{n:3,main:'start',cross:'center',size:'max',exp:0,big:0}},
+ ctl:[['Children',[{b:'+ Add another child',d:function(s){return s.n>=5},f:function(s){s.n++;return 'Added child '+s.n+' to children: [ ]'}},{b:'\u2212 Remove last child',d:function(s){return s.n<=1},f:function(s){s.n--;return 'Removed the last child'}},{t:'exp',l:'Wrap 1st child in Expanded'},{t:'big',l:'Very '+(row?'wide':'tall')+' children (overflow)'}]],
+ ['mainAxisAlignment ('+(row?'left to right':'top to bottom')+')',[{k:'main',o:MA}]],
+ ['crossAxisAlignment ('+(row?'up and down':'left and right')+')',[{k:'cross',o:CA}]],
+ ['mainAxisSize',[{k:'size',o:['max','min']}]]],
+ view:function(s){var h='',i,m=ms(s),c,w,hh,x,min=s.size==='min'&&!s.exp,st=s.cross==='stretch';
+  for(i=0;i<s.n;i++){c=row?H[i]:Wd[i];w=row?m:c;hh=row?c:m;x='flex:none';
+   if(st){if(row)hh=null;else w=null}
+   if(i===0&&s.exp){if(row)w=null;else hh=null;x='flex:1 1 0;min-width:0;min-height:0'}
+   h+=bx(i,w,hh,x)}
+  return '<div class="dm-fx" data-ovf="'+(row?'x':'y')+'" style="flex-direction:'+(row?'row':'column')+';justify-content:'+JC[s.main]+';align-items:'+JC[s.cross]+';width:'+((row&&min)?'fit-content':'100%')+';height:'+(row?'200px':(min?'fit-content':'100%'))+'">'+h+'</div>'},
+ code:function(s){var a=[],i,m=ms(s),c,b;
+  for(i=0;i<s.n;i++){c=row?H[i]:Wd[i];b=row?B(i,m,c):B(i,c,m);a.push(i===0&&s.exp?'      Expanded(child: '+b+'),':'      '+b+',')}
+  return['Container(',row?'  height: 200,':'  width: double.infinity,','  color: '+BGC+',','  child: '+T+'(','    mainAxisAlignment: MainAxisAlignment.'+s.main+',','    crossAxisAlignment: CrossAxisAlignment.'+s.cross+',','    mainAxisSize: MainAxisSize.'+s.size+',','    children: ['].concat(a,['    ],','  ),',')'])},
+ why:function(s){
+  if(s.exp)return 'Expanded takes all the free '+(row?'width':'height')+', so mainAxisAlignment has nothing left to distribute.';
+  if(s.size==='min')return 'mainAxisSize.min: the '+T+' is only as '+(row?'wide':'tall')+' as its children, so there is no free space and mainAxisAlignment does nothing. The grey Container shrinks with it.';
+  if(s.cross==='stretch')return 'CrossAxisAlignment.stretch makes every child fill the '+(row?'full height of the Row':'full width of the Column')+', so their own '+(row?'height':'width')+' is ignored.';
+  return MW[s.main]}}}
+
+var AL=['topLeft','topCenter','topRight','centerLeft','center','centerRight','bottomLeft','bottomCenter','bottomRight'],
+PS={tl:'top: 8, left: 8',tr:'top: 8, right: 8',bl:'bottom: 8, left: 8',br:'bottom: 8, right: 8'};
+function pin(l,k){return{b:l,d:function(s){return s.n<2},f:function(s){s.pin[s.n-1]=k;return 'Wrapped child '+s.n+' in Positioned('+PS[k]+')'}}}
+function ei(s){var p=s.pad,t=s.side;return t==='all'?'const EdgeInsets.all('+p+')':t==='horizontal'?'const EdgeInsets.symmetric(horizontal: '+p+')':t==='vertical'?'const EdgeInsets.symmetric(vertical: '+p+')':'const EdgeInsets.only(left: '+p+')'}
+function pds(s){var p=s.pad,t=s.side;return t==='all'?[p,p,p,p]:t==='horizontal'?[0,p,0,p]:t==='vertical'?[p,0,p,0]:[0,0,0,p]}
+function ripple(t,e){var r=t.getBoundingClientRect(),d=document.createElement('span'),z=Math.max(r.width,r.height)*1.6;d.className='dm-rip';d.style.cssText='width:'+z+'px;height:'+z+'px;left:'+((e.clientX||r.left+r.width/2)-r.left-z/2)+'px;top:'+((e.clientY||r.top+r.height/2)-r.top-z/2)+'px';t.appendChild(d);setTimeout(function(){d.remove()},750)}
+
+var DEFS=[
+{title:'Container',intro:'A box. Give it a size, color, padding, margin, border or rounded corners.',
+ init:function(){return{ch:1,w:'auto',h:'auto',col:0,pad:0,mar:0,rad:0,bor:0,al:'none'}},
+ ctl:[['Content',[{t:'ch',l:'Has a child (Text)'}]],['width',[{k:'w',o:['auto','120','200','infinity']}]],['height',[{k:'h',o:['auto','100','200','infinity']}]],['color',[{k:'col',o:[0,1,2,3],l:['indigo','teal','orange','purple']}]],['padding (inside the box)',[{k:'pad',o:[0,8,16,32]}]],['margin (outside the box)',[{k:'mar',o:[0,8,16,32]}]],['borderRadius',[{k:'rad',o:[0,16,40]}]],['border',[{t:'bor',l:'Border.all(width: 3)'}]],['alignment (child inside the box)',[{k:'al',o:['none','topLeft','center','bottomRight']}]]],
+ view:function(s){var fill=s.al!=='none'||!s.ch,AW=256-2*s.mar,AH=484-2*s.mar,
+  f=function(v,A){return v==='infinity'?A:v!=='auto'?Math.min(+v,A):fill?A:null},iw=f(s.w,AW),ih=f(s.h,AH),a=s.al,
+  jc=/Right$/.test(a)?'flex-end':a==='center'?'center':'flex-start',ai=/^bottom/.test(a)?'flex-end':a==='center'?'center':'flex-start';
+  return '<div class="dm-mid"><div class="dm-mg" style="padding:'+s.mar+'px"><div class="dm-ct" data-k="c" style="box-sizing:border-box;width:'+(iw==null?'auto':iw+'px')+';height:'+(ih==null?'auto':ih+'px')+';background:'+PAL[s.col][1]+';padding:'+s.pad+'px;border-radius:'+s.rad+'px;'+(s.bor?'border:3px solid #37474f;':'')+'justify-content:'+jc+';align-items:'+ai+'">'+(s.ch?'<div class="dm-chd">child</div>':'')+'</div></div></div>'},
+ code:function(s){var a=['Center(','  child: Container('];
+  if(s.w!=='auto')a.push('    width: '+(s.w==='infinity'?'double.infinity':s.w)+',');
+  if(s.h!=='auto')a.push('    height: '+(s.h==='infinity'?'double.infinity':s.h)+',');
+  if(s.mar)a.push('    margin: const EdgeInsets.all('+s.mar+'),');
+  if(s.pad)a.push('    padding: const EdgeInsets.all('+s.pad+'),');
+  if(s.al!=='none')a.push('    alignment: Alignment.'+s.al+',');
+  a.push('    decoration: BoxDecoration(','      color: '+PAL[s.col][0]+',');
+  if(s.rad)a.push('      borderRadius: BorderRadius.circular('+s.rad+'),');
+  if(s.bor)a.push('      border: Border.all(width: 3),');
+  a.push('    ),');if(s.ch)a.push("    child: const Text('child'),");
+  a.push('  ),',')');return a},
+ why:function(s){
+  if(!s.ch&&s.w==='auto'&&s.h==='auto')return 'A Container with no child and no size grows to fill all the space it is given.';
+  if(s.al!=='none')return 'Setting alignment makes the Container expand to the space it is given, then it places the child inside.';
+  if(s.w==='infinity'||s.h==='infinity')return 'double.infinity means as big as the parent allows, never bigger than the screen.';
+  if(s.mar&&s.pad)return 'Margin is empty space OUTSIDE the box (hatched orange). Padding is empty space INSIDE it, around the child.';
+  return 'With a child and no size, the Container shrinks to wrap its child plus the padding.'}},
+
+{title:'Padding / SizedBox',box:1,intro:'Padding adds space inside a widget. SizedBox is an invisible box that makes a gap or fixes a size.',
+ init:function(){return{pad:16,side:'all',gap:16,pb:0}},
+ ctl:[['Padding amount',[{k:'pad',o:[0,8,16,32]}]],['EdgeInsets type',[{k:'side',o:['all','horizontal','vertical','left']}]],['SizedBox height (gap between A and B)',[{k:'gap',o:[0,16,32,64]}]],['More',[{t:'pb',l:'Also wrap B in Padding'}]]],
+ view:function(s){var p=pds(s),pd=function(k,i,t){return '<div class="dm-pd" data-k="'+k+'" style="padding:'+p[0]+'px '+p[1]+'px '+p[2]+'px '+p[3]+'px">'+bx(i,120,48,'',t,1)+'</div>'};
+  return '<div class="dm-fx" style="height:100%;flex-direction:column;align-items:flex-start">'+pd('pa',0,'A')+(s.gap?'<div class="dm-gap" data-k="g" style="height:'+s.gap+'px">SizedBox height: '+s.gap+'</div>':'')+(s.pb?pd('pb',1,'B'):bx(1,120,48,'','B'))+'</div>'},
+ code:function(s){var a=['Container(','  width: double.infinity,','  color: '+BGC+',','  child: Column(','    crossAxisAlignment: CrossAxisAlignment.start,','    children: [','      Padding(','        padding: '+ei(s)+',','        child: '+B(0,120,48,'A')+',','      ),'];
+  if(s.gap)a.push('      const SizedBox(height: '+s.gap+'),');
+  if(s.pb)a.push('      Padding(','        padding: '+ei(s)+',','        child: '+B(1,120,48,'B')+',','      ),');else a.push('      '+B(1,120,48,'B')+',');
+  return a.concat(['    ],','  ),',')'])},
+ why:function(s){return s.pad?'Padding adds space inside its own bounds, around its child (hatched teal). The SizedBox is just an invisible box here, used as a vertical gap.':'Padding(0) changes nothing. Try a bigger amount.'}},
+
+{title:'Center / Align',box:1,intro:'Center puts one child in the middle. Align puts it anywhere you choose.',
+ init:function(){return{w:'Center',al:'center',sz:80}},
+ ctl:[['Widget',[{k:'w',o:['Center','Align'],set:function(s,v){s.w=v;if(v==='Center')s.al='center';return 'Now using '+v+(v==='Center'?', which is always in the middle':'')}}]],
+ ['alignment (Align only)',[{k:'al',o:AL,l:['\u2196','\u2191','\u2197','\u2190','\u25CF','\u2192','\u2199','\u2193','\u2198'],grid:1,set:function(s,v){s.al=v;if(v!=='center'&&s.w==='Center'){s.w='Align';return 'Center has no alignment property, so it became Align(alignment: Alignment.'+v+')'}return 'alignment \u2192 Alignment.'+v}}]],
+ ['child size',[{k:'sz',o:[48,80,120]}]]],
+ view:function(s){var a=s.al;return '<div class="dm-fx" style="height:100%;justify-content:'+(/Left$/.test(a)?'flex-start':/Right$/.test(a)?'flex-end':'center')+';align-items:'+(/^top/.test(a)?'flex-start':/^bottom/.test(a)?'flex-end':'center')+'">'+bx(0,s.sz,s.sz,'','child')+'</div>'},
+ code:function(s){var a=['Container(','  color: '+BGC+',','  child: '+(s.w==='Center'?'Center(':'Align(')];
+  if(s.w==='Align')a.push('    alignment: Alignment.'+s.al+',');
+  return a.concat(['    child: '+B(0,s.sz,s.sz,'child')+',','  ),',')'])},
+ why:function(s){return s.w==='Center'?'Center is Align(alignment: Alignment.center). It fills the space it is given and puts the child in the middle.':'Align fills the space it is given, then places the child at Alignment.'+s.al+'.'}},
+
+flexDef(1),flexDef(0),
+
+{title:'Expanded / Flexible',box:1,intro:'Inside a Row or Column, they share the leftover space. flex sets the ratio.',
+ init:function(){return{bk:'Expanded',bf:2,ck:'Flexible',cf:1}},
+ ctl:[['B is','' ].length?['B is',[{k:'bk',o:['Expanded','Flexible','fixed']}]]:0,['B flex',[{k:'bf',o:[1,2,3]}]],['C is',[{k:'ck',o:['Expanded','Flexible','fixed']}]],['C flex',[{k:'cf',o:[1,2,3]}]]],
+ view:function(s){function part(i,k,f,l){if(k==='fixed')return bx(i,70,64,'flex:none',l);var ex=k==='Expanded';return '<div class="dm-slot'+(ex?'':' fx')+'" style="flex:'+f+' 1 0">'+bx(i,ex?null:50,64,ex?'width:100%':'flex:none',l+(ex?' '+Math.round(sh(s,i))+'px':''),0)+'</div>'}
+  return '<div class="dm-fx" style="width:100%">'+bx(0,60,64,'flex:none','A')+part(1,s.bk,s.bf,'B')+part(2,s.ck,s.cf,'C')+'</div>'},
+ code:function(s){function part(i,k,f,l){return k==='fixed'?['      '+B(i,70,64,l)+',']:['      '+k+'(','        flex: '+f+',','        child: '+B(i,k==='Flexible'?50:null,64,l)+',','      ),']}
+  return['Container(','  color: '+BGC+',','  child: Row(','    children: ['].concat(['      '+B(0,60,64,'A')+','],part(1,s.bk,s.bf,'B'),part(2,s.ck,s.cf,'C'),['    ],','  ),',')'])},
+ why:function(s){var fx=60+(s.bk==='fixed'?70:0)+(s.ck==='fixed'?70:0),fr=256-fx,tf=(s.bk!=='fixed'?s.bf:0)+(s.ck!=='fixed'?s.cf:0);
+  if(!tf)return 'Nothing is flexible, so the leftover '+fr+'px stays empty.';
+  return 'Free space = 256 \u2212 '+fx+' = '+fr+'px, split by flex ('+(s.bk!=='fixed'?s.bf:0)+' : '+(s.ck!=='fixed'?s.cf:0)+'). Expanded forces its child to fill its share. Flexible only allows it; the dashed area is the share its child may use.'}},
+
+{title:'Stack + Positioned',box:1,intro:'Children pile on top of each other. Positioned pins a child to an edge of the Stack.',
+ init:function(){return{n:2,al:'topLeft',pin:{}}},
+ ctl:[['Children',[{b:'+ Add child on top',d:function(s){return s.n>=4},f:function(s){s.n++;return 'Added child '+s.n+' to the Stack'}},{b:'\u2212 Remove top child',d:function(s){return s.n<=1},f:function(s){delete s.pin[s.n-1];s.n--;return 'Removed the top child'}}]],
+ ['Pin the top child with Positioned',[pin('top-left','tl'),pin('top-right','tr'),pin('bottom-left','bl'),pin('bottom-right','br'),{b:'Unpin',d:function(s){return !s.pin[s.n-1]},f:function(s){delete s.pin[s.n-1];return 'Removed Positioned from child '+s.n}}]],
+ ['alignment (for children that are not Positioned)',[{k:'al',o:['topLeft','center','bottomRight']}]]],
+ view:function(s){var h='',i,p,pos,fx={topLeft:[0,0],center:[.5,.5],bottomRight:[1,1]}[s.al];
+  for(i=0;i<s.n;i++){p=s.pin[i];var z=i?72:200;
+   pos=i===0?'left:0;top:0':p?(p[1]==='l'?'left:8px':'right:8px')+';'+(p[0]==='t'?'top:8px':'bottom:8px'):'left:'+fx[0]*128+'px;top:'+fx[1]*128+'px';
+   h+=bx(i,z,z,'position:absolute;z-index:'+(i+1)+';'+pos+(p?';box-shadow:0 0 0 2px #37474f':''))}
+  return '<div class="dm-mid"><div class="dm-stk">'+h+'</div></div>'},
+ code:function(s){var a=['Center(','  child: Stack(','    alignment: Alignment.'+s.al+',','    children: ['],i,p,b;
+  for(i=0;i<s.n;i++){b=i?B(i,72,72):B(i,200,200);p=s.pin[i];
+   if(p)a.push('      Positioned(','        '+(p[0]==='t'?'top':'bottom')+': 8,','        '+(p[1]==='l'?'left':'right')+': 8,','        child: '+b+',','      ),');else a.push('      '+b+',')}
+  return a.concat(['    ],','  ),',')'])},
+ why:function(s){return 'Children are painted in list order, so the last one is in front. '+(Object.keys(s.pin).length?'A Positioned child (dark outline) measures from the Stack edges and ignores alignment.':'Without Positioned, each small child just follows the Stack alignment.')}},
+
+{title:'ListView',box:1,intro:'A scrolling column (or row). Use .builder for long lists.',
+ init:function(){return{n:6,dir:'vertical',ctor:'children'}},
+ ctl:[['Items',[{b:'+ Add item',d:function(s){return s.n>=12},f:function(s){s.n++;return 'Added item '+(s.n-1)}},{b:'\u2212 Remove item',d:function(s){return s.n<=1},f:function(s){s.n--;return 'Removed the last item'}}]],['scrollDirection',[{k:'dir',o:['vertical','horizontal']}]],['Constructor',[{k:'ctor',o:['children','builder']}]],
+ ['Try scrolling the phone',[{b:'Scroll to end',noDraw:1,f:function(){var e=$('dm-body').querySelector('.dm-sc');e.scrollTo({top:9999,left:9999,behavior:'smooth'});return 'Scrolled to the end. Scrolling is user input, so the code does not change.'}},{b:'Scroll to start',noDraw:1,f:function(){$('dm-body').querySelector('.dm-sc').scrollTo({top:0,left:0,behavior:'smooth'});return 'Scrolled to the start.'}}]]],
+ view:function(s){var h='',i,hz=s.dir==='horizontal';
+  for(i=0;i<s.n;i++)h+=hz?bx(i,90,null,'flex:none;height:100%;background:'+PAL[0][1],i+1):'<div class="dm-li" data-k="i'+i+'">Item '+i+'</div>';
+  return hz?'<div class="dm-sc" style="height:110px;overflow-x:auto;display:flex">'+h+'</div>':'<div class="dm-sc" style="height:100%;overflow-y:auto">'+h+'</div>'},
+ code:function(s){var hz=s.dir==='horizontal',lv,i,r;
+  if(s.ctor==='builder'){lv=['ListView.builder('];if(hz)lv.push('  scrollDirection: Axis.horizontal,');lv.push('  itemCount: '+s.n+',','  itemBuilder: (context, i) => '+(hz?"Box('${i + 1}', width: 90, color: "+PAL[0][0]+')':"ListTile(title: Text('Item $i'))")+',',')')}
+  else{lv=['ListView('];if(hz)lv.push('  scrollDirection: Axis.horizontal,');lv.push('  children: [');for(i=0;i<s.n;i++)lv.push('    '+(hz?B(0,90,null,i+1):"ListTile(title: Text('Item "+i+"'))")+',');lv.push('  ],',')')}
+  if(hz){r=['SizedBox(','  height: 110,','  child: '+lv[0]];for(i=1;i<lv.length;i++)r.push('  '+lv[i]);r[r.length-1]+=',';r.push(')');return r}
+  return lv},
+ why:function(s){var v=s.dir==='vertical'?Math.min(s.n,Math.ceil(484/48)):Math.min(s.n,Math.ceil(256/90)),t=s.ctor==='builder'?'ListView.builder creates only the items on screen (about '+v+' of '+s.n+' now) and builds more while you scroll.':'ListView(children: [...]) creates all '+s.n+' items up front. Fine for a short list.';
+  return t+(s.dir==='horizontal'?' A horizontal list needs a bounded height, so it sits in SizedBox(height: 110).':'')}},
+
+{title:'Text / Icon / Image',intro:'The leaves. They show content and have no children.',
+ init:function(){return{ic:1,tx:1,im:1,fs:22,bd:0,tc:0,is:40,icl:0,iw:72}},
+ ctl:[['Show',[{t:'ic',l:'Icon'},{t:'tx',l:'Text'},{t:'im',l:'Image'}]],['Text fontSize',[{k:'fs',o:[14,22,32]}]],['Text style',[{t:'bd',l:'FontWeight.bold'}]],['Text color',[{k:'tc',o:[0,1,2],l:['default','indigo','teal']}]],['Icon size',[{k:'is',o:[24,40,56]}]],['Icon color',[{k:'icl',o:[0,1,2],l:['amber','pink','teal']}]],['Image width',[{k:'iw',o:[48,72,90]}]]],
+ view:function(s){var TC=['#1d2b36','#3949AB','#00897B'],IC=['#FFA000','#F06292','#26A69A'],it=[];
+  if(s.ic)it.push('<div data-k="ic" style="font-size:'+s.is+'px;line-height:1;color:'+IC[s.icl]+'">\u2605</div>');
+  if(s.tx)it.push('<div data-k="tx" style="font-size:'+s.fs+'px;font-weight:'+(s.bd?700:400)+';color:'+TC[s.tc]+'">Hello</div>');
+  if(s.im)it.push('<div class="dm-img" data-k="im" style="width:'+s.iw+'px;height:'+s.iw+'px">Image</div>');
+  return '<div class="dm-mid"><div style="display:flex;align-items:center;gap:12px">'+it.join('')+'</div></div>'},
+ code:function(s){var it=[],IC=['amber.shade700','pink.shade300','teal.shade400'],TC=[0,'indigo','teal'],a=['Center(','  child: Row(','    mainAxisSize: MainAxisSize.min,','    children: ['],i;
+  if(s.ic)it.push(['      Icon(Icons.star, size: '+s.is+', color: Colors.'+IC[s.icl]+'),']);
+  if(s.tx)it.push(cl(["      Text(","        'Hello',","        style: TextStyle(","          fontSize: "+s.fs+",",s.bd&&"          fontWeight: FontWeight.bold,",s.tc?"          color: Colors."+TC[s.tc]+",":0,"        ),","      ),"]));
+  if(s.im)it.push(["      Image.network('https://picsum.photos/200', width: "+s.iw+', height: '+s.iw+'),']);
+  for(i=0;i<it.length;i++){if(i)a.push('      const SizedBox(width: 12),');a=a.concat(it[i])}
+  return a.concat(['    ],','  ),',')'])},
+ why:function(){return 'Icon, Text and Image have no child. The SizedBox(width: 12) between them is just a gap. fontSize, fontWeight and color all live inside TextStyle.'}},
+
+{title:'Card + ListTile',intro:'A raised surface plus a ready-made row (leading, title, subtitle, trailing).',
+ init:function(){return{n:2,ld:1,sub:1,tr:1,tap:0,el:4}},
+ ctl:[['Cards',[{b:'+ Add another card',d:function(s){return s.n>=4},f:function(s){s.n++;return 'The for loop now builds '+s.n+' cards'}},{b:'\u2212 Remove a card',d:function(s){return s.n<=1},f:function(s){s.n--;return 'The for loop now builds '+s.n+' card'+(s.n>1?'s':'')}}]],['ListTile slots',[{t:'ld',l:'leading'},{t:'sub',l:'subtitle'},{t:'tr',l:'trailing'},{t:'tap',l:'onTap (then tap a card)'}]],['elevation',[{k:'el',o:[0,4,12]}]]],
+ view:function(s){var h='<div class="dm-sc" style="height:100%;overflow:auto;padding:8px">',i,sh=s.el===0?'0 0 0 1px #cfd8dc':s.el===4?'0 2px 6px rgba(0,0,0,.25)':'0 6px 16px rgba(0,0,0,.3)';
+  for(i=1;i<=s.n;i++)h+='<div class="dm-card" data-k="cd'+i+'"'+(s.tap?' data-tap="1"':'')+' style="box-shadow:'+sh+'"><div class="dm-lt2">'+(s.ld?'<span class="dm-av">T</span>':'')+'<span class="dm-tt"><b>Trip '+i+'</b>'+(s.sub?'<small>3 days</small>':'')+'</span>'+(s.tr?'<span class="dm-chv">\u203A</span>':'')+'</div></div>';
+  return h+'</div>'},
+ code:function(s){return cl(['ListView(','  padding: const EdgeInsets.all(8),','  children: [','    for (var i = 1; i <= '+s.n+'; i++)','      Card(','        elevation: '+s.el+',','        child: ListTile(',s.ld&&"          leading: const CircleAvatar(child: Text('T')),","          title: Text('Trip $i'),",s.sub&&"          subtitle: const Text('3 days'),",s.tr&&'          trailing: const Icon(Icons.chevron_right),',s.tap&&'          onTap: () {},','        ),','      ),','  ],',')'])},
+ why:function(){return 'Card gives the raised surface. ListTile lays out leading, title, subtitle and trailing for you. The for inside the list repeats the Card.'}},
+
+{title:'Buttons + TextField',intro:'Interaction widgets. A button needs onPressed. A TextField is usually given a controller.',
+ init:function(){return{ty:'Elevated',en:1,fw:0,fs:'outline',ob:0,lab:'Email',txt:''}},
+ ctl:[['Button type',[{k:'ty',o:['Elevated','Filled','Outlined','Text']}]],['Button options',[{t:'en',l:'onPressed given (enabled)'},{t:'fw',l:'Full width'}]],['TextField border',[{k:'fs',o:['outline','underline']}]],['TextField options',[{t:'ob',l:'obscureText'}]],['labelText',[{k:'lab',o:['Email','Password']}]],
+ ['Try it',[{b:'Press the button',noDraw:1,f:function(s){var b=$('dm-body').querySelector('[data-bt]');if(b&&!b.disabled&&!RM)b.animate([{transform:'scale(.92)'},{transform:'none'}],{duration:220});return s.en?'onPressed ran: your code goes inside () { }':'Nothing happens. onPressed is null, so the button is disabled.'}}]]],
+ view:function(s){var c={Elevated:'dm-b1',Filled:'dm-b2',Outlined:'dm-b3',Text:'dm-b4'}[s.ty];
+  return '<div class="dm-col16"><div class="dm-fld '+(s.fs==='outline'?'o':'u')+'" data-k="fld"><label>'+s.lab+'</label><input id="dm-txt" type="'+(s.ob?'password':'text')+'" value="'+esc(s.txt)+'" autocomplete="off"></div><div data-k="btn" style="'+(s.fw?'align-self:stretch;display:flex':'')+'"><button type="button" class="dm-bt '+c+'" data-bt="1"'+(s.en?'':' disabled')+(s.fw?' style="flex:1"':'')+'>Save</button></div></div>'},
+ code:function(s){var bn=s.ty+(s.ty==='Text'?'Button':'Button'),a=['Padding(','  padding: const EdgeInsets.all(16),','  child: Column(','    children: ['],b=['ElevatedButton(','  onPressed: '+(s.en?'() {}':'null')+',',"  child: const Text('Save'),",')'];
+  b[0]={Elevated:'ElevatedButton',Filled:'FilledButton',Outlined:'OutlinedButton',Text:'TextButton'}[s.ty]+'(';
+  if(s.fw)b=['SizedBox(','  width: double.infinity,','  child: '+b[0]].concat(b.slice(1,3).map(function(x){return '  '+x}),['  ),','),']);else b[3]='),';
+  if(s.fw)b[b.length-1]='),';
+  a.push('      TextField(');if(s.ob)a.push('        obscureText: true,');
+  if(s.fs==='outline')a.push('        decoration: const InputDecoration(',"          labelText: '"+s.lab+"',",'          border: OutlineInputBorder(),','        ),');else a.push("        decoration: const InputDecoration(labelText: '"+s.lab+"'),");
+  a.push('      ),','      const SizedBox(height: 12),');
+  b.forEach(function(x){a.push('      '+x)});
+  return a.concat(['    ],','  ),',')'])},
+ why:function(s){return s.en?'A button is enabled when onPressed holds a function.':'onPressed: null disables the button. Flutter greys it out for you.'}},
+
+{title:'SafeArea + SingleChildScrollView',box:1,nobar:1,intro:'SafeArea avoids the notch and gesture bar. The scroll view lets a Column be taller than the screen.',
+ init:function(){return{safe:0,scroll:0,n:4}},
+ ctl:[['Wrap the Column in',[{t:'safe',l:'SafeArea'},{t:'scroll',l:'SingleChildScrollView'}]],['Content',[{b:'+ Add tall item',d:function(s){return s.n>=8},f:function(s){s.n++;return 'Added Item '+s.n+' (100 tall)'}},{b:'\u2212 Remove item',d:function(s){return s.n<=1},f:function(s){s.n--;return 'Removed the last item'}}]]],
+ view:function(s){var h='',i;for(i=0;i<s.n;i++)h+=bx(i,null,100,'width:100%;flex:none','Item '+(i+1));
+  return '<div class="dm-us t">status bar / notch</div><div class="dm-us b">gesture bar</div><div class="dm-sc" data-ovf="y" style="position:relative;box-sizing:border-box;height:100%;overflow:'+(s.scroll?'auto':'hidden')+';padding:'+(s.safe?'34px 0 22px':'0')+'">'+h+'</div>'},
+ code:function(s){var a=['Column(','  children: ['],i;for(i=0;i<s.n;i++)a.push('    '+B(i,'double.infinity',100,'Item '+(i+1))+',');a.push('  ],',')');
+  if(s.scroll)a=wrap('SingleChildScrollView',a);if(s.safe)a=wrap('SafeArea',a);return a},
+ why:function(s){return (s.safe?'SafeArea pads the content by the notch (34) and gesture bar (22), so nothing is hidden.':'Without SafeArea the first item sits under the status bar and the last one under the gesture bar.')+' '+(s.scroll?'SingleChildScrollView lets the Column grow taller than the screen. Scroll the phone with your wheel or by dragging.':'Without a scroll view, items beyond the screen overflow.')}}
+,
+{title:'Scaffold',own:1,nobar:1,intro:'The page frame: top bar, body, floating button, bottom tabs and a side drawer.',
+ init:function(){return{bar:1,fab:1,nav:1,dr:0,op:0,tab:0}},
+ ctl:[['Parts of the page',[{t:'bar',l:'appBar'},{t:'fab',l:'floatingActionButton'},{t:'nav',l:'bottomNavigationBar'},{t:'dr',l:'drawer',},{t:'op',l:'Preview the drawer open',d:function(s){return !s.dr}}]],['currentIndex (needs the bottom bar)',[{k:'tab',o:[0,1,2],l:['Home','Search','Profile'],d:function(s){return !s.nav}}]]],
+ view:function(s){var N=['Home','Search','Profile'],I=['\u2302','\u2315','\u263A'],h='',tp=s.bar?56:0,bt=s.nav?56:0,i;
+  h+='<div style="position:absolute;top:'+tp+'px;bottom:'+bt+'px;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#1d2b36">'+N[s.tab]+' page</div>';
+  if(s.bar)h+='<div data-k="ab" style="position:absolute;top:0;left:0;right:0;height:56px;background:#E3E8F4;display:flex;align-items:center;gap:16px;padding:0 16px;font:600 18px system-ui;color:#1d2b36;z-index:2">'+(s.dr?'<span>\u2630</span>':'')+N[s.tab]+'</div>';
+  if(s.fab)h+='<div data-k="fab" style="position:absolute;right:16px;bottom:'+(bt+16)+'px;width:56px;height:56px;border-radius:16px;background:#C5CAE9;color:#283593;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:2">+</div>';
+  if(s.nav){h+='<div data-k="nav" style="position:absolute;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #dde3e8;display:flex;z-index:2">';for(i=0;i<3;i++)h+='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:'+(i===s.tab?'#3949AB':'#78909c')+'"><span style="font-size:20px;line-height:1">'+I[i]+'</span>'+N[i]+'</div>';h+='</div>'}
+  if(s.dr&&s.op)h+='<div style="position:absolute;inset:0;background:rgba(0,0,0,.3);z-index:6"></div><div style="position:absolute;left:0;top:0;bottom:0;width:200px;background:#fff;z-index:7;display:flex;align-items:center;justify-content:center;color:#1d2b36">Menu</div>';
+  return h},
+ code:function(s){var N=['Home','Search','Profile'],a=['Scaffold('];
+  if(s.bar)a.push("  appBar: AppBar(title: const Text('"+N[s.tab]+"')),");
+  a.push("  body: const Center(child: Text('"+N[s.tab]+" page')),");
+  if(s.dr)a.push("  drawer: const Drawer(child: Center(child: Text('Menu'))),");
+  if(s.fab)a.push('  floatingActionButton: FloatingActionButton(','    onPressed: () {},','    child: const Icon(Icons.add),','  ),');
+  if(s.nav)a.push('  bottomNavigationBar: BottomNavigationBar(','    currentIndex: '+s.tab+',','    items: const [',"      BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),","      BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),","      BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),",'    ],','  ),');
+  a.push(')');return a},
+ why:function(s){return 'Scaffold arranges each named slot for you. '+(s.dr?'With a drawer, the AppBar adds the menu icon automatically. ':'')+(s.nav?'To switch tabs for real you also add onTap and setState; this demo only shows currentIndex.':'')}},
+
+{title:'Wrap',box:1,intro:'Like a Row, but children continue on the next line instead of overflowing.',
+ init:function(){return{n:6,sp:8,rs:8,al:'start',dir:'horizontal'}},
+ ctl:[['Children',[{b:'+ Add child',d:function(s){return s.n>=10},f:function(s){s.n++;return 'Added child '+s.n}},{b:'\u2212 Remove child',d:function(s){return s.n<=1},f:function(s){s.n--;return 'Removed the last child'}}]],['spacing (gap along a line)',[{k:'sp',o:[0,8,16]}]],['runSpacing (gap between lines)',[{k:'rs',o:[0,8,16]}]],['alignment',[{k:'al',o:['start','center','end','spaceBetween']}]],['direction',[{k:'dir',o:['horizontal','vertical']}]]],
+ view:function(s){var W=[70,50,90,60,80,56,100,64,72,84],h='',i,v=s.dir==='vertical';
+  for(i=0;i<s.n;i++)h+=bx(i,W[i],32,'flex:none');
+  return '<div class="dm-fx" style="width:100%;height:200px;flex-wrap:wrap;flex-direction:'+(v?'column':'row')+';align-content:flex-start;justify-content:'+JC[s.al]+';gap:'+(v?s.sp+'px '+s.rs+'px':s.rs+'px '+s.sp+'px')+'">'+h+'</div>'},
+ code:function(s){var W=[70,50,90,60,80,56,100,64,72,84],a=['Container(','  width: double.infinity,','  height: 200,','  color: '+BGC+',','  child: Wrap('],i;
+  if(s.dir==='vertical')a.push('    direction: Axis.vertical,');
+  a.push('    spacing: '+s.sp+',','    runSpacing: '+s.rs+',','    alignment: WrapAlignment.'+s.al+',','    children: [');
+  for(i=0;i<s.n;i++)a.push('      '+B(i,W[i],32)+',');return a.concat(['    ],','  ),',')'])},
+ why:function(s){return 'When the next child does not fit on the line, Wrap starts a new '+(s.dir==='vertical'?'column':'line')+'. spacing is the gap inside a line, runSpacing the gap between lines.'}},
+
+{title:'GridView',box:1,intro:'A scrolling grid. GridView.count fixes the number of columns.',
+ init:function(){return{n:6,cols:2,sp:8,ar:1}},
+ ctl:[['Items',[{b:'+ Add item',d:function(s){return s.n>=12},f:function(s){s.n++;return 'Added item '+s.n}},{b:'\u2212 Remove item',d:function(s){return s.n<=1},f:function(s){s.n--;return 'Removed the last item'}}]],['crossAxisCount (columns)',[{k:'cols',o:[2,3,4]}]],['spacing (main and cross)',[{k:'sp',o:[0,8,16]}]],['childAspectRatio (width / height)',[{k:'ar',o:[1,1.5,0.75]}]]],
+ view:function(s){var h='',i;for(i=0;i<s.n;i++)h+=bx(i,null,null,'aspect-ratio:'+s.ar);
+  return '<div class="dm-sc" style="height:100%;overflow:auto;padding:8px;box-sizing:border-box"><div style="display:grid;grid-template-columns:repeat('+s.cols+',1fr);gap:'+s.sp+'px">'+h+'</div></div>'},
+ code:function(s){var a=['GridView.count(','  crossAxisCount: '+s.cols+',','  mainAxisSpacing: '+s.sp+',','  crossAxisSpacing: '+s.sp+',','  childAspectRatio: '+s.ar+',','  padding: const EdgeInsets.all(8),','  children: ['],i;
+  for(i=0;i<s.n;i++)a.push('    '+B(i)+',');return a.concat(['  ],',')'])},
+ why:function(s){return 'The width is shared by '+s.cols+' columns, and childAspectRatio gives every cell its height. More items than fit just scroll.'}},
+
+{title:'AspectRatio / ClipRRect',intro:'AspectRatio keeps width : height fixed. ClipRRect rounds the corners of whatever is inside.',
+ init:function(){return{r:'16 / 9',w:200,clip:0}},
+ ctl:[['aspectRatio',[{k:'r',o:['1 / 1','4 / 3','16 / 9','9 / 16']}]],['Parent SizedBox width',[{k:'w',o:[120,200,256]}]],['ClipRRect',[{t:'clip',l:'Round the corners'}]]],
+ view:function(s){var p=s.r.split(' / '),h=Math.round(s.w*p[1]/p[0]);
+  return '<div class="dm-mid"><div data-k="ar" style="width:'+s.w+'px;height:'+h+'px;background:'+PAL[0][1]+';border-radius:'+(s.clip?16:0)+'px;display:flex;align-items:center;justify-content:center;color:#1d2b36;font:600 13px system-ui">'+s.r.replace(/ /g,'')+'<br>'+s.w+' x '+h+'</div></div>'},
+ code:function(s){var I=function(x){return '  '+x},nm=s.r.replace(/ /g,''),ar=['AspectRatio(','  aspectRatio: '+s.r+',','  child: Container(','    color: '+PAL[0][0]+',','    alignment: Alignment.center,',"    child: const Text('"+nm+"'),",'  ),',')'],q;
+  function wr(top,l){l[l.length-1]+=',';return top.concat(['  child: '+l[0]],l.slice(1).map(I),[')'])}
+  q=s.clip?wr(['ClipRRect(','  borderRadius: BorderRadius.circular(16),'],ar):ar;q=wr(['SizedBox(','  width: '+s.w+','],q);return wr(['Center('],q)},
+ why:function(s){return 'The width comes from the parent ('+s.w+'), and AspectRatio works out the height from '+s.r+'. ClipRRect only clips; it does not change the size.'}},
+
+{title:'Spacer / Divider',box:1,intro:'Ways to fill or mark the space between children of a Column.',
+ init:function(){return{g1:'SizedBox',g2:'Divider'}},
+ ctl:[['Gap between A and B',[{k:'g1',o:['none','SizedBox','Spacer','Divider']}]],['Gap between B and C',[{k:'g2',o:['none','SizedBox','Spacer','Divider']}]]],
+ view:function(s){function g(k){return k==='none'?'':k==='SizedBox'?'<div class="dm-gap" style="height:16px;flex:none">SizedBox 16</div>':k==='Spacer'?'<div class="dm-gap" style="flex:1">Spacer()</div>':'<div style="height:16px;flex:none;display:flex;align-items:center"><div style="height:1px;width:100%;background:#78909c"></div></div>'}
+  return '<div class="dm-fx" style="width:100%;height:100%;flex-direction:column;align-items:flex-start">'+bx(0,120,48,'flex:none','A')+g(s.g1)+bx(1,120,48,'flex:none','B')+g(s.g2)+bx(2,120,48,'flex:none','C')+'</div>'},
+ code:function(s){function g(k){return k==='none'?null:'      const '+(k==='SizedBox'?'SizedBox(height: 16)':k+'()')+','}
+  return cl(['Container(','  width: double.infinity,','  color: '+BGC+',','  child: Column(','    crossAxisAlignment: CrossAxisAlignment.start,','    children: [','      '+B(0,120,48,'A')+',',g(s.g1),'      '+B(1,120,48,'B')+',',g(s.g2),'      '+B(2,120,48,'C')+',','    ],','  ),',')'])},
+ why:function(s){var a=[s.g1,s.g2].filter(function(x){return x==='Spacer'}).length;return a?'Spacer is an Expanded with nothing inside: it takes all the free height'+(a>1?' and shares it between the two Spacers.':'.'):'SizedBox is a fixed gap. Divider is a thin line with a little space (16) around it. Try Spacer to push C to the bottom.'}}
+
+];
+function sh(s,i){var fx=60+(s.bk==='fixed'?70:0)+(s.ck==='fixed'?70:0),tf=(s.bk!=='fixed'?s.bf:0)+(s.ck!=='fixed'?s.cf:0);return (256-fx)*(i===1?s.bf:s.cf)/tf}
+DEFS[5].ctl=DEFS[5].ctl.filter(Boolean);
+
+var BOXC=['','class Box extends StatelessWidget {','  const Box(this.label, {super.key, this.width, this.height, required this.color});','  final String label;','  final double? width, height;','  final Color color;','','  @override','  Widget build(BuildContext context) => Container(','        width: width,','        height: height,','        color: color,','        alignment: Alignment.center,','        child: Text(label),','      );','}'];
+var cur,idx,s,btns=[],mode='full',prev={},firstDraw=true,opener=null,built=false;
+
+var modal=document.createElement('div');modal.id='dm';modal.className='dm';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','dm-t');
+modal.innerHTML='<div class="dm-in"><div class="dm-top"><h2 id="dm-t"></h2><div><button class="bd-act" id="dm-reset" type="button">Reset</button><button class="bd-act" id="dm-x" type="button">Close</button></div></div><div class="picker" id="dm-pick" aria-label="Choose a widget"></div><p class="sub" id="dm-intro"></p><div class="dm-grid"><div class="dm-left"><div class="dm-stage"><div class="bd-phone"><i class="bd-cam"></i><div class="bd-screen" id="dm-screen"><div class="dm-appbar" id="dm-bar">Demo</div><div class="dm-body" id="dm-body"></div></div></div></div><div class="bd-expl" id="dm-note" aria-live="polite"></div></div><div class="dm-right"><div class="panel dm-ctl bd-right" id="dm-ctl"></div><div class="panel dm-code"><div class="dm-ch"><span>main.dart</span><span class="bd-seg" id="dm-mode"><button type="button" data-m="full" aria-pressed="true">Full file</button><button type="button" data-m="wid" aria-pressed="false">Widget only</button></span><button class="bd-act" id="dm-copy" type="button">Copy</button></div><pre id="dm-code" aria-label="Flutter code"></pre></div></div></div></div>';
+document.body.appendChild(modal);
+
+function setNote(n,w){$('dm-note').innerHTML='<b>'+esc(n)+'</b>'+(w?'<p>'+esc(w)+'</p>':'')}
+function diff(a,b){var n=a.length,m=b.length,t=[],i,j,o={};for(i=0;i<=n;i++)t[i]=new Array(m+1).fill(0);
+ for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+ i=0;j=0;while(j<m){if(i<n&&a[i]===b[j]){i++;j++}else if(i<n&&t[i+1][j]>=t[i][j+1])i++;else{o[j]=1;j++}}return o}
+function lines(){var c=cl(cur.code(s)),wid=(cur.box?["// Box is a tiny helper widget. See 'Full file' (bottom)."]:[]).concat(c),
+ f=["import 'package:flutter/material.dart';",'','void main() => runApp(const MyApp());','','class MyApp extends StatelessWidget {','  const MyApp({super.key});','','  @override','  Widget build(BuildContext context) {','    return MaterialApp(','      debugShowCheckedModeBanner: false,'];
+ if(cur.own){c.forEach(function(x,j){f.push(j?'      '+x:'      home: '+x)});f[f.length-1]+=',';f.push('    );','  }','}')}
+ else{f.push('      home: Scaffold(');if(!cur.nobar)f.push("        appBar: AppBar(title: const Text('"+cur.title+" demo')),");
+ c.forEach(function(x,j){f.push(j?(x?'        '+x:x):'        body: '+x)});f[f.length-1]+=',';
+ f.push('      ),','    );','  }','}')}if(cur.box)f=f.concat(BOXC);return{full:f,wid:wid}}
+function drawCode(){var L=lines(),a=L[mode],p=prev[mode],nw=p?diff(p,a):{},pre=$('dm-code'),first;
+ prev.full=L.full;prev.wid=L.wid;
+ pre.innerHTML=a.map(function(l,j){return '<span class="dl'+(nw[j]?' new':'')+'"><i>'+(j+1)+'</i>'+dartHi(l)+'</span>'}).join('');
+ first=pre.querySelector('.new');if(first)pre.scrollTop=Math.max(0,first.offsetTop-pre.clientHeight/3)}
+function draw(note){var body=$('dm-body'),old={},sc=body.querySelector('.dm-sc'),st=sc?sc.scrollTop:0,sl=sc?sc.scrollLeft:0,ov=[],w;
+ [].forEach.call(body.querySelectorAll('[data-k]'),function(e){old[e.getAttribute('data-k')]=e.getBoundingClientRect()});
+ body.innerHTML=cur.view(s);$('dm-screen').classList.toggle('nobar',!!cur.nobar);$('dm-bar').textContent=cur.title+' demo';
+ sc=body.querySelector('.dm-sc');if(sc){sc.scrollTop=st;sc.scrollLeft=sl}
+ [].forEach.call(body.querySelectorAll('[data-ovf]'),function(e){var x=e.getAttribute('data-ovf')==='x',d=x?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight,z;
+  if(d>1){z=document.createElement('i');z.className='dm-ovf '+(x?'x':'y');e.appendChild(z);ov.push('A RenderFlex overflowed by '+d+' pixels on the '+(x?'right':'bottom')+'. In a real app Flutter paints this yellow and black stripe.')}});
+ if(!RM&&!firstDraw)[].forEach.call(body.querySelectorAll('[data-k]'),function(e){var o=old[e.getAttribute('data-k')],n=e.getBoundingClientRect();
+  if(o){var dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'})}
+  else e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})});
+ firstDraw=false;w=cur.why?cur.why(s):'';setNote(note,[w].concat(ov).filter(Boolean).join(' '))}
+function sync(){btns.forEach(function(b){var it=b._it;if(it.k!==undefined)b.setAttribute('aria-pressed',s[it.k]===it.o[b._v]);else if(it.t)b.setAttribute('aria-pressed',!!s[it.t]);if(it.d)b.disabled=!!it.d(s)})}
+function buildCtl(){var h=$('dm-ctl');h.innerHTML='';btns=[];
+ cur.ctl.forEach(function(g){var gl=document.createElement('div'),w=document.createElement('div');gl.className='bd-grp';gl.textContent=g[0];w.className='bd-seg';h.appendChild(gl);h.appendChild(w);
+  g[1].forEach(function(it){function mk(t,v){var b=document.createElement('button');b.type='button';b.textContent=t;b._it=it;b._v=v;b._g=g[0];w.appendChild(b);btns.push(b)}
+   if(it.k!==undefined){it.o.forEach(function(v,j){mk(it.l?it.l[j]:v,j)});if(it.grid)w.classList.add('dm-g3')}else mk(it.t?it.l:it.b)})})}
+function act(note,nd){if(nd)setNote(note,'');else draw(note);sync();drawCode()}
+$('dm-ctl').onclick=function(e){var b=e.target.closest('button'),it,v,n;if(!b||b.disabled||!b._it)return;it=b._it;
+ if(it.k!==undefined){v=it.o[b._v];n=it.set?it.set(s,v):(s[it.k]=v,b._g.split(' ')[0]+' \u2192 '+(it.l?it.l[b._v]:v))}
+ else if(it.t){s[it.t]=s[it.t]?0:1;n=it.l+': '+(s[it.t]?'on':'off')}else n=it.f(s);
+ act(n,it.noDraw)};
+$('dm-body').addEventListener('click',function(e){var t=e.target.closest('[data-tap]');if(t){ripple(t,e);setNote('onTap ran','The () { } body runs now. Put your own code there, for example Navigator.push(...).')}});
+$('dm-body').addEventListener('input',function(e){if(e.target.id==='dm-txt')s.txt=e.target.value});
+$('dm-mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');[].forEach.call($('dm-mode').children,function(x){x.setAttribute('aria-pressed',x===b)});drawCode()};
+$('dm-copy').onclick=function(){var t=lines()[mode].join('\n'),b=$('dm-copy'),ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok);else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}};
+function reset(){s=cur.init();prev={};firstDraw=true;draw('Starting point');sync();drawCode()}
+function open(i,from){if(from)opener=from;cur=DEFS[i];idx=i;
+ if(!built){DEFS.forEach(function(d,j){var b=document.createElement('button');b.type='button';b.textContent=d.title;b.onclick=function(){open(j)};$('dm-pick').appendChild(b)});built=true}
+ [].forEach.call($('dm-pick').children,function(b,j){b.setAttribute('aria-pressed',j===i)});
+ $('dm-t').textContent='Demonstrate: '+cur.title;$('dm-intro').textContent=cur.intro;buildCtl();reset();
+ if(modal.hidden){modal.hidden=false;document.documentElement.style.overflow='hidden';$('dm-x').focus()}modal.scrollTop=0}
+function close(){modal.hidden=true;document.documentElement.style.overflow='';if(opener)opener.focus()}
+$('dm-x').onclick=close;$('dm-reset').onclick=reset;
+document.addEventListener('keydown',function(e){if(modal.hidden)return;if(e.key==='Escape'){e.preventDefault();close()}
+ else if(e.key==='Tab'){var f=[].filter.call(modal.querySelectorAll('button,input,select'),function(x){return !x.disabled&&x.offsetParent}),a=f[0],z=f[f.length-1];
+  if(!modal.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.querySelectorAll('#widgets .grid .card').forEach(function(card,i){if(!DEFS[i])return;var b=document.createElement('button');b.type='button';b.className='dm-btn';b.textContent='Demonstrate';b.setAttribute('aria-label','Demonstrate '+DEFS[i].title);b.onclick=function(){open(i,b)};(card.querySelector('.cap')||card.querySelector('.demo')).after(b)});
 })();
 </script>
 </body>
