@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "spark-lab", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "--directory", "iot-arduino-lab"], "port": 8765 }
+  ]
+}
